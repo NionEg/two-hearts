@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#12121a">
+  <title>НАШ 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu-active">
+  <!-- Главное меню (по макету two hearts): скрапбук с полароидами и кнопками.
+       Музыка меню — assets/audio/two_hearts.mp3 (зациклена, см. js/menu.js). -->
+  <div id="menu-screen" class="menu-screen no-stick" role="region" aria-label="Главное меню">
+    <div id="menu-board" class="menu-board">
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <section class="f" aria-hidden="true"><div class="f-inner"></div></section>
+      <span class="d" aria-hidden="true" style="left:36%;top:3%;font-size:5cqw">♥</span>
+      <span class="d" aria-hidden="true" style="left:43%;top:2%;font-size:4cqw">☆</span>
+      <span class="d" aria-hidden="true" style="left:55%;top:2%;font-size:6cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:48%;top:12%;font-size:2cqw">✦</span>
+      <span class="d" aria-hidden="true" style="left:1%;top:27%;font-size:4cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:2%;top:13%;font-size:3cqw">✧</span>
+      <span class="d" aria-hidden="true" style="left:33%;top:55%;font-size:5cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:37%;top:66%;font-size:2cqw">✦</span>
+      <span class="d" aria-hidden="true" style="left:50%;top:79%;font-size:10cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:55%;top:85%;font-size:6cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:61%;top:82%;font-size:5cqw">✧</span>
+      <span class="d" aria-hidden="true" style="left:61%;top:70%;font-size:4cqw">♥</span>
+      <span class="d" aria-hidden="true" style="left:58%;top:64%;font-size:2cqw">✦</span>
+      <span class="d" aria-hidden="true" style="left:96%;top:4%;font-size:6cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:89%;top:46%;font-size:3cqw">☆</span>
+      <span class="d" aria-hidden="true" style="left:94%;top:48%;font-size:4cqw">♡</span>
+      <span class="d" aria-hidden="true" style="left:31%;top:45%;font-size:2cqw">✧</span>
+      <nav class="menu-nav" aria-label="Пункты меню">
+        <h1 class="menu-title">two<br>hearts♡<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17Q110 2 185 4T150 18" fill="none" stroke="#f58cc0" stroke-width="3" stroke-linecap="round"/></svg></h1>
+        <button id="go" class="menu-btn menu-btn-go" type="button">Начать игру</button>
+        <button id="set" class="menu-btn" type="button">Настройки</button>
+        <button id="au" class="menu-btn" type="button">Авторы</button>
+        <button id="ex" class="menu-btn" type="button">Выход</button>
+      </nav>
+    </div>
+
+    <!-- Модальные панели меню (настройки, авторы, подтверждение выхода) -->
+    <div id="menu-dialog" class="menu-dialog" hidden>
+      <div id="menu-dialog-card" class="menu-dialog-card" role="dialog" aria-modal="true" aria-labelledby="menu-dialog-title" tabindex="-1">
+        <button id="menu-dialog-close" class="menu-dialog-close" type="button" aria-label="Закрыть">×</button>
+        <h2 id="menu-dialog-title" class="menu-dialog-title"></h2>
+        <div id="menu-dialog-body" class="menu-dialog-body"></div>
+        <button id="menu-dialog-back" class="menu-btn menu-dialog-back" type="button">Назад</button>
+      </div>
+    </div>
+
+    <!-- Экран прощания после подтверждения «Выход» -->
+    <div id="menu-goodbye" class="menu-goodbye" hidden>
+      <div class="menu-goodbye-card">
+        <div class="menu-goodbye-heart" aria-hidden="true">♥</div>
+        <h2 class="menu-goodbye-title">До встречи ♥</h2>
+        <p class="menu-goodbye-text">14.02.2026 · спасибо, что заглянули</p>
+        <button id="menu-return" class="menu-btn menu-btn-go" type="button">Вернуться в меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Интро перед первой главой: тёмный экран, посимвольная печать белых букв -->
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-box">
+      <div id="intro-date" class="intro-line intro-date"></div>
+      <div id="intro-question" class="intro-line intro-question"></div>
+    </div>
+  </div>
+
+  <!-- Заставка перехода в эпизод 2 (js/episode2.js): когда пара в эпизоде 1
+       проходит через ворота забора — чёрный экран, посимвольная печать
+       «26.04.2026» / «Помнишь эту атмосферу?» и саундтрек «Line Outside». -->
+  <div id="ep2-intro-overlay" class="intro-overlay no-stick" aria-hidden="true">
+    <div class="intro-box">
+      <div id="ep2-intro-date" class="intro-line intro-date"></div>
+      <div id="ep2-intro-question" class="intro-line intro-question"></div>
+    </div>
+  </div>
+
+  <!-- Заставка перехода в эпизод 3 (js/episode3.js): когда в финале эпизода 2
+       пара доходит до правого края зала (после подписи «Выставка»),
+       появляется чёрный экран и печатается «26.07.2026» / «Лето жара и...».
+       Затем один тёмный экран сменяет другой с надписью «Друзья» — с этого
+       момента играет зацикленный саундтрек «Pixel Morning» (assets/audio/
+       pixel_morning.mp3). После паузы экран тает и появляется карта «Дом».
+       Этот же оверлей используется после сцены 1 как пустой чёрный экран
+       без надписей — только для смены саундтрека на «Sunny Stroll» перед
+       сценой 2. -->
+  <div id="ep3-intro-overlay" class="intro-overlay ep3-intro no-stick" aria-hidden="true">
+    <div id="ep3-intro-first" class="ep3-intro-screen ep3-intro-first">
+      <div id="ep3-intro-date" class="intro-line intro-date"></div>
+      <div id="ep3-intro-sub" class="intro-line intro-question"></div>
+    </div>
+    <div id="ep3-intro-second" class="ep3-intro-screen ep3-intro-second">
+      <div id="ep3-intro-title" class="intro-line intro-date ep3-intro-title"></div>
+    </div>
+  </div>
+
+  <!-- Первая локация эпизода 2 — очередь у павильона (js/episode2.js):
+       фон assets/bg/street_queue.jpg (1168×784) и герои в ОБЫЧНОМ наряде из
+       листа «Пиксельные эмоции зимних героев» (assets/dialog/ep2/queue/).
+       Слой лежит поверх канваса мира, но под диалогом (#vn-overlay) и
+       заставкой (#ep2-intro-overlay). Показывается под затухающим чёрным
+       экраном заставки, когда печать 26.04.2026 закончена. -->
+  <div id="ep2-queue" class="ep2-queue no-stick" aria-hidden="true">
+    <div id="ep2-queue-frame" class="ep2-queue-frame">
+      <img class="ep2-queue-bg" src="assets/bg/street_queue.jpg" alt="" draggable="false">
+      <div id="ep2-actor-vanya" class="ep2-actor ep2-actor-vanya" style="left:25.34%;bottom:25.51%">
+        <img class="ep2-actor-stand" src="assets/dialog/ep2/queue/queue_vanya.png" alt="" draggable="false">
+        <div class="ep2-actor-walk" aria-hidden="true"></div>
+      </div>
+      <div id="ep2-actor-ira" class="ep2-actor ep2-actor-ira" style="left:29.11%;bottom:25.26%">
+        <img class="ep2-actor-stand" src="assets/dialog/ep2/queue/queue_ira.png" alt="" draggable="false">
+        <img class="ep2-actor-back" src="assets/dialog/ep2/queue/queue_ira_back.png" alt="" draggable="false">
+        <div class="ep2-actor-walk" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="ep2-queue-shade" aria-hidden="true"></div>
+  </div>
+
+  <!-- Вторая локация эпизода 2 — «Выставка» (js/episode2.js): зал с огромной
+       конструкцией (assets/bg/hall.jpg, 2048×768), Ира и Ваня в обычном наряде
+       (те же фигуры и полосы ходьбы, что в очереди). Показывается под чёрным
+       экраном после слов «Наконец-то. Пойдём?»; пара заходит в зал, идёт
+       сцена 2, затем игрок сам ведёт героев вглубь зала (WASD/стрелки/стик)
+       до сцены 3 с фото-стикерами. После сцены 3 и совместного фото остаётся
+       подпись «Выставка» (только название локации, без подзаголовка — .no-sub),
+       и пара снова может свободно ходить по
+       залу влево и вправо (WASD/стрелки/стик). Вверху слева — подпись-трекер,
+       внизу — подсказка об управлении (в фазе done показывается на 5 с или до
+       первого шага и плавно пропадает). -->
+  <div id="ep2-hall" class="ep2-hall" aria-hidden="true">
+    <div id="ep2-hall-frame" class="ep2-hall-frame">
+      <img class="ep2-hall-bg" src="assets/bg/hall.jpg" alt="" draggable="false">
+      <div id="ep2-hall-vanya" class="ep2-actor ep2-actor-vanya ep2-hall-actor" style="left:6%;bottom:9.5%">
+        <img class="ep2-actor-stand" src="assets/dialog/ep2/queue/queue_vanya.png" alt="" draggable="false">
+        <div class="ep2-actor-walk" aria-hidden="true"></div>
+      </div>
+      <div id="ep2-hall-ira" class="ep2-actor ep2-actor-ira ep2-hall-actor" style="left:9%;bottom:9.5%">
+        <img class="ep2-actor-stand" src="assets/dialog/ep2/queue/queue_ira.png" alt="" draggable="false">
+        <div class="ep2-actor-walk" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="ep2-hall-shade" aria-hidden="true"></div>
+    <div id="ep2-hall-caption" class="ep2-caption ep2-hall-caption" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep2-hall-caption-title" class="ep2-caption-title">Выставка</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep2-hall-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+    <div id="ep2-hall-hint" class="ep2-hall-hint" aria-hidden="true">WASD / стрелки — идти вправо →</div>
+  </div>
+
+  <!-- Совместное фото после фотосессии (сцена 3 «Фотографируемся»):
+       два перекрывающихся полароида БЕЗ ФОНА (assets/dialog/ep2/photo/photo_session.png,
+       RGBA 1536×1024; серый градиент вырезан tools/ep2_photo.py) показываются
+       поверх зала на 5 секунд (PHOTO_REVEAL_MS = 5000 в js/episode2.js)
+       и плавно пропадают; затем — подпись «Выставка». -->
+  <div id="ep2-photo-reveal" class="ep2-photo-reveal no-stick" aria-hidden="true">
+    <figure class="ep2-photo-reveal-card">
+      <img id="ep2-photo-reveal-img" class="ep2-photo-reveal-img" src="assets/dialog/ep2/photo/photo_session.png" alt="Два перекрывающихся полароида без фона: Ваня в красном свете и Ира в синем" draggable="false">
+    </figure>
+  </div>
+
+  <!-- Затемнение между локациями эпизода 2 (js/episode2.js): после сцены 1
+       экран темнеет 3 секунды (FADE_TO_BLACK = 3000 мс), звучит «Bio-Mechanical
+       Core», под чёрным экраном очередь сменяется выставкой. -->
+  <div id="ep2-fade" class="ep2-fade" aria-hidden="true"></div>
+
+  <!-- Карта эпизода 3 — «Дом» (js/episode3.js): уютная пиксельная спальня с
+       медалями (assets/bg/ep3_bedroom.png, 1672×941). Появляется под тающим
+       чёрным экраном заставки после второго экрана «Друзья»; на ней идёт
+       сцена 1 (N.dialogStory3, летний VN: Ваня слева, Ира справа над окном
+       диалога, лицом друг к другу, позы из гифки «Пиксельная пара: летние
+       позы и эмоции», assets/dialog/ep3/). После сцены 1 карта на короткую
+       паузу остаётся (пара в летних образах стоит в комнате, вверху слева —
+       подпись «Дом»), затем уходит под чёрный экран без надписей (смена
+       саундтрека на «Sunny Stroll») и сменяется сценой 2 «Встреча у метро»
+       (#ep3-metro). -->
+  <div id="ep3-map" class="ep3-map" aria-hidden="true">
+    <div id="ep3-map-frame" class="ep3-map-frame">
+      <img id="ep3-map-bg" class="ep3-map-bg" src="assets/bg/ep3_bedroom.png" alt="" draggable="false">
+    </div>
+    <div class="ep3-map-shade" aria-hidden="true"></div>
+    <div class="ep3-map-pair" aria-hidden="true">
+      <img id="ep3-map-vanya" class="ep3-map-actor ep3-map-vanya" src="assets/dialog/ep3/vanya_5.png" alt="" draggable="false">
+      <img id="ep3-map-ira" class="ep3-map-actor ep3-map-ira" src="assets/dialog/ep3/ira_5.png" alt="" draggable="false">
+    </div>
+    <div id="ep3-caption" class="ep2-caption ep3-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep3-caption-title" class="ep2-caption-title">Дом</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep3-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцены 2–3 эпизода 3 «Встреча у метро» и «Ожидание такси» (js/episode3.js):
+       пиксельная остановка у станции «Канавинская» (assets/bg/ep3_metro_stop.png,
+       1671×941). Показывается под тающим чёрным экраном без надписей перехода
+       со сцены 1 (чёрный экран нужен только для смены саундтрека на «Sunny
+       Stroll»). На фоне идут диалоги ep3_scene2 (Ваня и Ира ждут Андрея и
+       Настю) и ep3_scene3 (компания решает вызвать такси, Андрей заказывает
+       машину) в летнем VN на четырёх героев: слева Ваня и Ира, справа Андрей
+       и Настя (класс vn-quartet у #vn-overlay). После сцены 2 — подпись
+       «Остановка у метро» (без подзаголовка) на паузу SCENE_PAUSE, затем
+       сцена 3; после сцены 3 — затемнение #ep3-fade и переход к сцене 4. -->
+  <div id="ep3-metro" class="ep3-metro" aria-hidden="true">
+    <div id="ep3-metro-frame" class="ep3-metro-frame">
+      <img id="ep3-metro-bg" class="ep3-metro-bg" src="assets/bg/ep3_metro_stop.png" alt="" draggable="false">
+    </div>
+    <div class="ep3-metro-shade" aria-hidden="true"></div>
+    <div id="ep3-metro-caption" class="ep2-caption ep3-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep3-metro-caption-title" class="ep2-caption-title">Остановка у метро</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep3-metro-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 4 эпизода 3 «Погрузка вещей» (js/episode3.js): фон — станция
+       «Канавинская» без нарисованной машины (assets/bg/ep3_metro_stop.png,
+       1671×941 — тот же фон, что в сценах 2–3). Само жёлтое такси «Яндекс
+       Такси» с открытым багажником — отдельный вырезанный слой #vn-car внутри
+       #vn-overlay (assets/bg/ep3_taxi_car.png, 1669×942 RGBA): он лежит ПОВЕРХ
+       спрайтов героев, но ПОД окном диалога, поэтому Андрей стоит за машиной.
+       Слой #ep3-taxi показывается под чёрным затемнением (#ep3-fade) после
+       сцены 3 «Ожидание такси»; поверх идёт диалог ep3_scene4 в квартете
+       (Ваня, Ира, Андрей, Настя; Ваня укладывает сап и продукты, Андрей —
+       полотенца и еду, Настя спрашивает, куда положить её вещи). Прежний
+       цельный фон с нарисованным такси (assets/bg/ep3_taxi_stop.png 1670×942)
+       остаётся в assets/bg/src как архив. -->
+  <div id="ep3-taxi" class="ep3-taxi" aria-hidden="true">
+    <div id="ep3-taxi-frame" class="ep3-taxi-frame">
+      <img id="ep3-taxi-bg" class="ep3-taxi-bg" src="assets/bg/ep3_metro_stop.png" alt="" draggable="false">
+    </div>
+    <div class="ep3-taxi-shade" aria-hidden="true"></div>
+  </div>
+
+  <!-- Сцена 5 эпизода 3 «Поездка» (js/episode3.js): присланная анимированная
+       поездка на такси — вид из салона (водитель за рулём, навигатор на
+       телефоне, за окном проплывают городские улицы; assets/bg/ep3_taxi_ride.gif,
+       507×337, 9 кадров по 160 мс; копия в assets/bg/src/). Показывается под
+       чёрным затемнением (#ep3-fade) после сцены 4; диалог ep3_scene5 идёт в
+       режиме rideMode (класс vn-ride у #vn-overlay: спрайты героев скрыты,
+       поверх гифки — только окно диалога). После сцены 5 гифка продолжает
+       идти, вверху слева — подпись «Поездка» (без подзаголовка, .no-sub). -->
+  <div id="ep3-ride" class="ep3-ride" aria-hidden="true">
+    <div id="ep3-ride-frame" class="ep3-ride-frame">
+      <img id="ep3-ride-bg" class="ep3-ride-bg" src="assets/bg/ep3_taxi_ride.gif" alt="" draggable="false">
+    </div>
+    <div class="ep3-ride-shade" aria-hidden="true"></div>
+    <div id="ep3-ride-caption" class="ep2-caption ep3-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep3-ride-caption-title" class="ep2-caption-title">Поездка</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep3-ride-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Быстрое чёрное затемнение между сценами 3–5 эпизода 3 (js/episode3.js):
+       [Смена кадра] между «Ожиданием такси» и «Погрузкой вещей» и [Затемнение
+       экрана] перед «Поездкой». Лежит поверх диалога (#vn-overlay, z 60) и
+       фонов (z 45), но под заставкой #ep3-intro-overlay (z 210). -->
+  <div id="ep3-fade" class="ep3-fade" aria-hidden="true"></div>
+
+  <div id="app">
+    <canvas id="game" width="480" height="270" aria-label="Игровое поле"></canvas>
+  </div>
+
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div id="brand">НАШ 2026</div>
+    <div id="hint">WASD / стрелки — идти</div>
+    <div id="hud-month"></div>
+    <div id="hud-counter"></div>
+  </div>
+
+  <!-- M3: cutscene overlay -->
+  <div id="cutscene-overlay" style="position:fixed; inset:0; pointer-events:none; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:100;">
+    <div id="cutscene-content" style="position:relative; width:90%; max-width:360px; text-align:center; color:#f2eee6;">
+      <div id="cs-photo-frame" style="position:relative; width:100%; height:auto; margin:20px 0; background:#fff; padding:4px; box-shadow:0 0 12px rgba(0,0,0,0.5); display:none;">
+        <img id="cs-photo" style="width:100%; height:auto; display:none;" alt="фото">
+      </div>
+      <!-- M3:Portrait areas -->
+      <div id="cs-portrait-him" style="position:absolute; left:10px; top:10px; width:32px; height:40px; display:none;"></div>
+      <div id="cs-portrait-her" style="position:absolute; left:10px; top:10px; width:32px; height:40px; display:none;"></div>
+      <div id="cs-text" style="margin:20px 0; display:none; font-size:12px; line-height:1.4; min-height:3em;"></div>
+      <div id="cs-dialog" style="margin:20px 0; display:none; font-size:11px; color:#e0e0e0; min-height:3em;"></div>
+      <button id="cs-skip" style="padding:6px 12px; font-size:11px;">Далее</button>
+    </div>
+  </div>
+
+  <!-- Визуально-новеллический сюжетный диалог (эпизоды 1 и 2, все сцены).
+       Оверлей полупрозрачный: под ним продолжает жить мир (каток, люди, снег).
+       Окно — по присланному референсу: тёмная фактурная панель, имя по центру
+       серым, реплика по центру розовым в кавычках, внизу по центру — шеврон
+       (CSS ::after). Кнопки «далее» и полосы-напоминания об управлении нет.
+       Картинки — из папки «Диалог/», тексты — из «Диалог/spisok.txt». -->
+  <div id="vn-overlay" class="no-stick" role="dialog" aria-modal="true" aria-label="Сюжетный диалог" aria-hidden="true">
+    <div class="vn-scrim" aria-hidden="true"></div>
+    <div id="vn-stage">
+      <!-- Пары героев: в обычном и летнем VN (эпизоды 1–3, сцена 1) обёртки
+           .vn-pair прозрачны для раскладки (display: contents) — актёры
+           позиционируются как раньше; в сцене 2 эпизода 3 (класс vn-quartet
+           у #vn-overlay) пары становятся flex-рядами по краям экрана:
+           слева Ваня и Ира, справа Андрей и Настя. -->
+      <div id="vn-pair-left" class="vn-pair vn-pair-left" aria-hidden="true">
+        <div id="vn-actor-vanya" class="vn-actor vn-actor-vanya">
+          <img id="vn-img-vanya" alt="" draggable="false">
+        </div>
+        <div id="vn-actor-ira" class="vn-actor vn-actor-ira">
+          <img id="vn-img-ira" alt="" draggable="false">
+        </div>
+      </div>
+      <div id="vn-pair-right" class="vn-pair vn-pair-right" aria-hidden="true">
+        <div id="vn-actor-andrey" class="vn-actor vn-actor-andrey">
+          <img id="vn-img-andrey" alt="" draggable="false">
+        </div>
+        <div id="vn-actor-nastya" class="vn-actor vn-actor-nastya">
+          <img id="vn-img-nastya" alt="" draggable="false">
+        </div>
+      </div>
+      <div id="vn-actor-action" class="vn-actor vn-actor-action" aria-hidden="true">
+        <img id="vn-img-action" alt="" draggable="false">
+      </div>
+      <!-- Фото-сцена эпизода 2 (сцена 3, оверлей.vn-photo): вместо бюстов —
+           анимированные фото-стикеры из листа «Пиксельные фотостикеры: он и она»
+           (assets/dialog/ep2/photo/, нарезка tools/ep2_photo.py): Ира слева,
+           Ваня справа или пара одной картинкой; вспышка затвора. -->
+      <div id="vn-photo-stage" class="vn-photo-stage" aria-hidden="true">
+        <div id="vn-photo-slot-left" class="vn-photo-slot vn-photo-slot-left"><img id="vn-photo-left" alt="" draggable="false"></div>
+        <div id="vn-photo-slot-right" class="vn-photo-slot vn-photo-slot-right"><img id="vn-photo-right" alt="" draggable="false"></div>
+        <div id="vn-photo-slot-pair" class="vn-photo-slot vn-photo-slot-pair"><img id="vn-photo-pair" alt="" draggable="false"></div>
+        <div id="vn-photo-flash" class="vn-photo-flash" aria-hidden="true"></div>
+      </div>
+      <!-- Фото-момент эпизода 3, сцена 1 (летний VN, оверлей.vn-summer):
+           на репликах 12–19 вместо двух фигурок — пара одной картинкой БЕЗ ФОНА
+           (assets/dialog/ep3/pair_kiss.png в #vn-actor-action, класс action-mode),
+           на репликах 20–22 — полароид БЕЗ ФОНА (assets/dialog/ep3/polaroid.png)
+           по центру сцены (класс photo-mode на оверлее). #vn-summer-flash —
+           вспышка затвора на хуках fx: snap1 («Улыбочку!») и snap2
+           («Хорошо, фотографируемся ещё раз!»), анимация .vn-photo-flash.go. -->
+      <div id="vn-summer-photo" class="vn-summer-photo" aria-hidden="true">
+        <img id="vn-img-summer-photo" alt="" draggable="false">
+      </div>
+      <div id="vn-summer-flash" class="vn-photo-flash" aria-hidden="true"></div>
+      <!-- Сцена 4 «Погрузка вещей» (scene.carMode → класс vn-car у #vn-overlay):
+           присланное вырезанное жёлтое такси «Яндекс Такси» с открытым багажником
+           (assets/bg/ep3_taxi_car.png, 1669×942 RGBA). Слой лежит между сценой
+           (#vn-stage со спрайтами героев) и окном диалога (#vn-box): выше
+           спрайтов — Андрей оказывается ЗА машиной, — но ниже окна диалога,
+           которое остаётся поверх такси. Позиция/масштаб — CSS .vn-car-img
+           (desktop/портрет/альбом). -->
+      <div id="vn-car" class="vn-car" aria-hidden="true">
+        <img id="vn-img-car" class="vn-car-img" src="assets/bg/ep3_taxi_car.png" alt="" draggable="false">
+      </div>
+    </div>
+    <div id="vn-box" class="vn-box">
+      <div class="vn-head">
+        <div id="vn-name" class="vn-name"></div>
+      </div>
+      <div class="vn-text-wrap">
+        <div id="vn-text" class="vn-text-ghost" aria-hidden="true"></div>
+        <div id="vn-text-live" class="vn-text-live" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка действия: появляется рядом с интерактивными объектами -->
+  <button id="action-btn" class="no-stick" type="button" aria-label="Действие">
+    <span id="action-key">X</span>
+  </button>
+  <!-- Действия пары: открываются по Пробелу или кнопкой-сердечком,
+       панель появляется над кнопкой «X» -->
+  <button id="pair-btn" class="no-stick" type="button" aria-label="Действия пары" aria-expanded="false" title="Действия пары (Пробел)">♥</button>
+  <div id="pair-menu" role="group" aria-label="Действия пары">
+    <button type="button" class="pair-action" data-pair="hug">Обняться</button>
+    <button type="button" class="pair-action" data-pair="kiss">Поцеловаться</button>
+    <button type="button" class="pair-action" data-pair="hands">Взяться за ручки</button>
+  </div>
+  <!-- Квест-трекер (верхний левый угол): постоянная текущая задача.
+       Основная строка — название локации, жёлтая подстрока — что нужно сделать. -->
+  <div id="action-toast" class="quest-tracker" role="status" aria-live="polite" aria-atomic="true">
+    <span class="quest-icon" aria-hidden="true"></span>
+    <span class="quest-body">
+      <span id="quest-title" class="quest-title"></span>
+      <span class="quest-rule" aria-hidden="true"></span>
+      <span id="quest-goal" class="quest-goal"></span>
+      <!-- Субквесты: выполненные (✓) и будущие (○) шаги, кроме текущего -->
+      <span id="quest-subs" class="quest-subs" role="list" aria-label="Субквесты"></span>
+    </span>
+  </div>
+  <!-- Короткие всплывающие подсказки о действиях пары («Обнялись» и т.п.) -->
+  <div id="action-note" role="status" aria-live="polite"></div>
+
+  <div id="stick" aria-hidden="true"><div id="stick-knob"></div></div>
+
+  <script src="js/content/sprites.js"></script>
+  <script src="js/content/chapters.js"></script>
+  <script src="js/content/dialog.js"></script>
+  <script src="js/content/dialog2.js"></script>
+  <script src="js/content/dialog3.js"></script>
+  <script src="js/content/quests.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/vn.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/episode2.js"></script>
+  <script src="js/episode3.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
