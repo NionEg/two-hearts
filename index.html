@@ -624,19 +624,32 @@
   </div>
 
   <!-- Сцена 3 «Отдых у озера» (js/episode5.js + js/content/dialog5.js): пять
-       локаций по частям сценария, фон — тот же присланный «Пикниковый лагерь
-       у озера» (assets/bg/ep5_meeting.png) для берега и вода ep5_sup_water.png
-       с тремя досками ep5_sup_board.png для сапов. Столик с шашлыками,
-       овощами и чипсами — пиксельный декор assets/bg/ep5_table_food.png
-       (tools/ep5_scene3_decor.py) внутри .ep5-frame слоёв #ep5-table и
-       #ep5-music. Вечер (#ep5-evening) — тот же берег с тёплым закатным
-       градиентом .ep5-sunset (CSS). На воде (#ep5-water) две группы: пары на
-       сапах (.ep5-group-pairs: Ваня и Ира, Данил и Альбина, Вера и Максим) и
-       Андрей с Настей на переднем сапе (.ep5-group-transfer) — после ремарки
-       «Вера и Максим возвращаются к берегу и передают сап Андрею и Насте…»
-       (fx: "transfer") группа меняется классом transfer. -->
+       локаций по частям сценария. Части 1–3 и 5 идут на том же обустроенном
+       берегу, что и «Новый участок берега» (ep5_shore.png): фон
+       assets/bg/ep5_shore.png с теми же семью предметами .ep5-decor внутри
+       .ep5-frame (три сапа ep5_sup_board.png, мангал ep5_shore_grill.png и три
+       полотенца ep5_shore_towel_a/b/c.png) и всеми восемью героями; часть 4 —
+       вода ep5_sup_water.png с тремя досками ep5_sup_board.png для сапов.
+       Столик с шашлыками, овощами и чипсами — пиксельный декор
+       assets/bg/ep5_table_food.png (tools/ep5_scene3_decor.py) внутри
+       .ep5-frame слоёв #ep5-table и #ep5-music. Вечер (#ep5-evening) — тот же
+       берег с тёплым закатным градиентом .ep5-sunset (CSS). На воде
+       (#ep5-water) две группы: пары на сапах (.ep5-group-pairs: Ваня и Ира,
+       Данил и Альбина, Вера и Максим) и Андрей с Настей на переднем сапе
+       (.ep5-group-transfer) — после ремарки «Вера и Максим возвращаются к
+       берегу и передают сап Андрею и Насте…» (fx: "transfer") группа меняется
+       классом transfer. -->
   <div id="ep5-prep" class="ep5-layer ep5-loc ep5-loc-prep" aria-hidden="true">
-    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false"></div>
+    <div class="ep5-frame">
+      <img class="ep5-bg" src="assets/bg/ep5_shore.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-grill" src="assets/bg/ep5_shore_grill.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-a" src="assets/bg/ep5_shore_towel_a.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-b" src="assets/bg/ep5_shore_towel_b.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-c" src="assets/bg/ep5_shore_towel_c.png" alt="" draggable="false">
+    </div>
     <div class="ep5-shade" aria-hidden="true"></div>
     <div class="ep5-group" aria-hidden="true">
       <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
@@ -658,12 +671,20 @@
     </div>
   </div>
 
-  <!-- Сцена 3, часть 2 «Шашлыки готовы»: тот же берег, на подстилках — столик
+  <!-- Сцена 3, часть 2 «Шашлыки готовы»: тот же обустроенный берег
+       (ep5_shore.png и семь предметов .ep5-decor), на песке в центре — столик
        с шашлыками, овощами и чипсами (ep5_table_food.png); все восемь героев
        вокруг стола: парни слева, девушки справа. -->
   <div id="ep5-table" class="ep5-layer ep5-loc ep5-loc-table" aria-hidden="true">
     <div class="ep5-frame">
-      <img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false">
+      <img class="ep5-bg" src="assets/bg/ep5_shore.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-grill" src="assets/bg/ep5_shore_grill.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-a" src="assets/bg/ep5_shore_towel_a.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-b" src="assets/bg/ep5_shore_towel_b.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-c" src="assets/bg/ep5_shore_towel_c.png" alt="" draggable="false">
       <img class="ep5-decor ep5-table-food" src="assets/bg/ep5_table_food.png" alt="" draggable="false">
     </div>
     <div class="ep5-shade" aria-hidden="true"></div>
@@ -687,13 +708,20 @@
     </div>
   </div>
 
-  <!-- Сцена 3, часть 3 «Музыка и отдых»: тот же стол и берег, поверх кадра —
-       несколько музыкальных нот (.ep5-notes, чисто CSS-анимация; в
-       prefers-reduced-motion без движения). Громкость «Sunny Arrival» растёт
+  <!-- Сцена 3, часть 3 «Музыка и отдых»: тот же обустроенный берег и столик,
+       поверх кадра — несколько музыкальных нот (.ep5-notes, чисто CSS-анимация;
+       в prefers-reduced-motion без движения). Громкость «Sunny Arrival» растёт
        на ремарке «Начинает играть музыка…» (fx: "musicUp"). -->
   <div id="ep5-music" class="ep5-layer ep5-loc ep5-loc-music" aria-hidden="true">
     <div class="ep5-frame">
-      <img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false">
+      <img class="ep5-bg" src="assets/bg/ep5_shore.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-grill" src="assets/bg/ep5_shore_grill.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-a" src="assets/bg/ep5_shore_towel_a.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-b" src="assets/bg/ep5_shore_towel_b.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-c" src="assets/bg/ep5_shore_towel_c.png" alt="" draggable="false">
       <img class="ep5-decor ep5-table-food" src="assets/bg/ep5_table_food.png" alt="" draggable="false">
     </div>
     <div class="ep5-shade" aria-hidden="true"></div>
@@ -754,17 +782,27 @@
     </div>
   </div>
 
-  <!-- Сцена 3, часть 5 «Завершение отдыха»: вечерний берег — тот же
-       ep5_meeting.png с тёплым закатным градиентом .ep5-sunset; группа из
-       восьми героев, подпись «Вечер на берегу». На ремарке «Финальный кадр…»
-       (fx: "musicFade") «Sunny Arrival» плавно затихает (N.audio.fadeMusic(0, 8000),
-       отсчёт от финального кадра); строка «Конец истории.» из диалога убрана.
-       После закрытия диалога (фаза restDone) финальный кадр стоит 2,5 с
-       (THANKS_PAUSE), затем экран плавно темнеет оверлеем #ep5-thanks (1,2 с)
-       и на чёрном посимвольно печатается «Спасибо тебе за этот год!!!»
-       (фазы thanksFade → thanksTyping → thanksDone; текст остаётся). -->
+  <!-- Сцена 3, часть 5 «Завершение отдыха»: вечерний обустроенный берег — тот
+       же ep5_shore.png с семью предметами .ep5-decor и тёплым закатным
+       градиентом .ep5-sunset; группа из восьми героев, подпись «Вечер на
+       берегу». На ремарке «Финальный кадр…» (fx: "musicFade") «Sunny Arrival»
+       плавно затихает (N.audio.fadeMusic(0, 8000), отсчёт от финального кадра);
+       строка «Конец истории.» из диалога убрана. После закрытия диалога (фаза
+       restDone) финальный кадр стоит 2,5 с (THANKS_PAUSE), затем экран плавно
+       темнеет оверлеем #ep5-thanks (1,2 с) и на чёрном посимвольно печатается
+       «Спасибо тебе за этот год!!!» (фазы thanksFade → thanksTyping →
+       thanksDone; текст остаётся). -->
   <div id="ep5-evening" class="ep5-layer ep5-loc ep5-loc-evening" aria-hidden="true">
-    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false"></div>
+    <div class="ep5-frame">
+      <img class="ep5-bg" src="assets/bg/ep5_shore.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-grill" src="assets/bg/ep5_shore_grill.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-a" src="assets/bg/ep5_shore_towel_a.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-b" src="assets/bg/ep5_shore_towel_b.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-c" src="assets/bg/ep5_shore_towel_c.png" alt="" draggable="false">
+    </div>
     <div class="ep5-shade" aria-hidden="true"></div>
     <div class="ep5-sunset" aria-hidden="true"></div>
     <div class="ep5-group" aria-hidden="true">

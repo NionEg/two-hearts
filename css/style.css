@@ -4049,10 +4049,13 @@ body.vn-active .ep5-group {
 .ep5-shore-towel-c { --dx: 28.0; --dy: 85.1; --dw: 10.2; --dr: -2deg; --df: -1; --dz: 4; }
 
 /* ===== Сцена 3 «Отдых у озера» (части 1–5) =====
-   Те же кадр 1672×941 и слои .ep5-layer; фоны: ep5_meeting.png (части 1–3, 5),
-   ep5_sup_water.png + три доски (часть 4). Столик с шашлыками, овощами и
-   чипсами — .ep5-table-food (assets/bg/ep5_table_food.png, 320×168 RGBA,
-   tools/ep5_scene3_decor.py), внутри .ep5-frame (под героями). */
+   Те же кадр 1672×941 и слои .ep5-layer; фон частей 1–3 и 5 — тот же
+   обустроенный берег, что и в части 3 сцены 2 (ep5_shore.png с семью
+   предметами .ep5-decor: три сапа, мангал и три полотенца, те же --dx/--dy/--
+   dw/--dr/--dz, что у #ep5-shore); часть 4 — ep5_sup_water.png + три доски.
+   Столик с шашлыками, овощами и чипсами — .ep5-table-food
+   (assets/bg/ep5_table_food.png, 320×168 RGBA, tools/ep5_scene3_decor.py),
+   внутри .ep5-frame (под героями). */
 
 /* Столик на подстилках между левой группой парней и правой группой девушек
    (центр 50%, ширина 19% кадра; виден в просвете и на паузе после сцены). */
@@ -4264,13 +4267,27 @@ body.vn-active .ep5-group {
      мангал — у кромки воды за головами парней (y 49–67%), три больших
      полотенца — одним ковриком в нижней полосе песка под ступнями
      (y 90–99%), поэтому все семь предметов видны и не прячутся за окном. */
-  .ep5-loc-shore .ep5-shore-board-1 { --dx: 42.7; --dy: 56.2; --dw: 9.4; --dr: -10deg; }
-  .ep5-loc-shore .ep5-shore-board-2 { --dx: 50.0; --dy: 52.8; --dw: 10.2; --dr: 3deg; }
-  .ep5-loc-shore .ep5-shore-board-3 { --dx: 57.3; --dy: 56.8; --dw: 9.2; --dr: 10deg; }
-  .ep5-loc-shore .ep5-shore-grill { --dx: 50.2; --dy: 58.5; --dw: 8.0; }
-  .ep5-loc-shore .ep5-shore-towel-a { --dx: 42.0; --dy: 95.2; --dw: 9.2; --dr: -2deg; }
-  .ep5-loc-shore .ep5-shore-towel-b { --dx: 50.0; --dy: 95.0; --dw: 9.2; --dr: 1deg; }
-  .ep5-loc-shore .ep5-shore-towel-c { --dx: 58.0; --dy: 95.3; --dw: 9.2; --dr: -1.5deg; }
+  .ep5-loc-shore .ep5-shore-board-1,
+  .ep5-loc-prep .ep5-shore-board-1, .ep5-loc-table .ep5-shore-board-1,
+  .ep5-loc-music .ep5-shore-board-1, .ep5-loc-evening .ep5-shore-board-1 { --dx: 42.7; --dy: 56.2; --dw: 9.4; --dr: -10deg; }
+  .ep5-loc-shore .ep5-shore-board-2,
+  .ep5-loc-prep .ep5-shore-board-2, .ep5-loc-table .ep5-shore-board-2,
+  .ep5-loc-music .ep5-shore-board-2, .ep5-loc-evening .ep5-shore-board-2 { --dx: 50.0; --dy: 52.8; --dw: 10.2; --dr: 3deg; }
+  .ep5-loc-shore .ep5-shore-board-3,
+  .ep5-loc-prep .ep5-shore-board-3, .ep5-loc-table .ep5-shore-board-3,
+  .ep5-loc-music .ep5-shore-board-3, .ep5-loc-evening .ep5-shore-board-3 { --dx: 57.3; --dy: 56.8; --dw: 9.2; --dr: 10deg; }
+  .ep5-loc-shore .ep5-shore-grill,
+  .ep5-loc-prep .ep5-shore-grill, .ep5-loc-table .ep5-shore-grill,
+  .ep5-loc-music .ep5-shore-grill, .ep5-loc-evening .ep5-shore-grill { --dx: 50.2; --dy: 58.5; --dw: 8.0; }
+  .ep5-loc-shore .ep5-shore-towel-a,
+  .ep5-loc-prep .ep5-shore-towel-a, .ep5-loc-table .ep5-shore-towel-a,
+  .ep5-loc-music .ep5-shore-towel-a, .ep5-loc-evening .ep5-shore-towel-a { --dx: 42.0; --dy: 95.2; --dw: 9.2; --dr: -2deg; }
+  .ep5-loc-shore .ep5-shore-towel-b,
+  .ep5-loc-prep .ep5-shore-towel-b, .ep5-loc-table .ep5-shore-towel-b,
+  .ep5-loc-music .ep5-shore-towel-b, .ep5-loc-evening .ep5-shore-towel-b { --dx: 50.0; --dy: 95.0; --dw: 9.2; --dr: 1deg; }
+  .ep5-loc-shore .ep5-shore-towel-c,
+  .ep5-loc-prep .ep5-shore-towel-c, .ep5-loc-table .ep5-shore-towel-c,
+  .ep5-loc-music .ep5-shore-towel-c, .ep5-loc-evening .ep5-shore-towel-c { --dx: 58.0; --dy: 95.3; --dw: 9.2; --dr: -1.5deg; }
 
   /* Сцена 3 «Отдых у озера» в портрете: берег (части 1–3, 5) — окно 29.2–55.2%
      кадра (--ep5-sh: 0.395), два ряда по четыре: спереди парни, сзади
