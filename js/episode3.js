@@ -69,11 +69,37 @@
   // 10. После сцены 4 — снова #ep3-fade (как [Затемнение экрана] из сценария),
   //    под ним — сцена 5 «Поездка» (#ep3-ride, анимированная гифка
   //    assets/bg/ep3_taxi_ride.gif 507×337, 9 кадров по 160 мс: вид из салона
-  //    такси), затемнение тает и стартует ep3_scene5 (4 реплики + 2 ремарки) в
-  //    режиме rideMode (класс vn-ride у #vn-overlay: спрайты героев скрыты,
-  //    поверх гифки только окно диалога). После сцены 5 гифка продолжает
-  //    идти, вверху слева — подпись «Поездка» (#ep3-ride-caption, без
-  //    подзаголовка); это последняя сцена эпизода 3 из присланных.
+  //    такси); экран стал чёрным (afterRideFade) — включается зацикленный
+  //    «Sunny Drive» (assets/audio/sunny_drive.mp3, TRACK_RIDE — N.audio.syncTrack
+  //    вместо «Sunny Stroll», 29.12.2026), затемнение тает и стартует
+  //    ep3_scene5 (4 реплики + 2 ремарки) в режиме rideMode (класс vn-ride у
+  //    #vn-overlay: спрайты героев скрыты, поверх гифки только окно диалога).
+  //    После сцены 5 гифка продолжает идти, вверху слева — подпись «Поездка»
+  //    (#ep3-ride-caption, без подзаголовка); «Sunny Drive» играет до неё.
+  // 11. Сцена 6 «Остановка»: подпись «Поездка» держится SCENE_PAUSE = 1600 мс,
+  //    затем #ep3-fade (CUT_FADE = 380 мс) → под чёрным экраном показывается
+  //    пиксельная остановка в солнечный день (#ep3-stop, assets/bg/
+  //    ep3_bus_stop.png 1672×941), включается зацикленный «Sunny Arrival»
+  //    (assets/audio/sunny_arrival.mp3, N.audio.syncTrack вместо «Sunny
+  //    Drive») и стартует ep3_scene6 (22 реплики + 4 ремарки по «Диалог/
+  //    Episode 3/scene 6.txt») в том же квартете (summerMode + quartetMode;
+  //    Андрей и Настя видны с первой строки — friends: true на ремарке 0).
+  //    stopCarMode: true → класс vn-stopcar у #vn-overlay: вырезанное такси
+  //    #vn-stop-car (assets/bg/ep3_taxi_car.png) ПОД спрайтами героев стоит у
+  //    остановки с первого кадра сцены (без анимации подъезда; сдвинуто ближе
+  //    к зрителю — низ скрыт за окном диалога) и уезжает влево на ремарке 5
+  //    «Ребята выгружают вещи из машины. Ваня достаёт телефон и набирает
+  //    Максима.» (fx: "carLeave" → leaveStopCar(), класс car-leaving → CSS
+  //    vnStopCarOut). После сцены 6 на фоне остановки
+  //    остаются подпись «Остановка» (#ep3-stop-caption, без подзаголовка) и
+  //    квартет в позах последней ремарки (.ep3-stop-group, класс done).
+  // 12. Переход в эпизод 4 «Поход в «Пятёрочку»» (30.12.2026): подпись
+  //    «Остановка» с квартетом держится STOP_PAUSE = 1800 мс, затем
+  //    beginStore() включает #ep3-fade (CUT_FADE = 380 мс); в afterStoreFade()
+  //    экран уже чёрный — остановка скрывается, вызывается
+  //    N.episode4.start() (под тем же чёрным экраном показывается вход в
+  //    «Пятёрочку» и включается «Convenience Store Run»), затем #ep3-fade
+  //    тает. Эпизод 3 остаётся в фазе storeLeaving.
   // Весь эпизод 3 идёт поверх замороженного мира: N.episode2.active остаётся
   // true (HUD, кнопки и стик мира скрыты, world.update не двигает пару).
 
@@ -89,17 +115,29 @@
   const TRACK2 = 'assets/audio/sunny_stroll.mp3';
   const BLACK_HOLD = 2000;  // мс — пауза на пустом чёрном экране после смены трека
 
-  // Сцены 3–5 эпизода 3 (тот же «Sunny Stroll» до конца):
+  // Сцены 3–4 эпизода 3 (продолжает звучать «Sunny Stroll»):
   //   ep3_scene3 «Ожидание такси» — на остановке (#ep3-metro), пауза после
   //     подписи «Остановка у метро» (SCENE_PAUSE = 1600 мс);
   //   ep3_scene4 «Погрузка вещей» — такси у метро (#ep3-taxi);
-  //   ep3_scene5 «Поездка» — салон такси (#ep3-ride, анимированная гифка),
-  //     режим rideMode (класс vn-ride у #vn-overlay).
+  // Сцена 5 «Поездка» — салон такси (#ep3-ride, анимированная гифка), режим
+  // rideMode (класс vn-ride у #vn-overlay); с 29.12.2026 у неё свой саундтрек
+  // «Sunny Drive» (assets/audio/sunny_drive.mp3, TRACK_RIDE), включается под
+  // чёрным #ep3-fade в afterRideFade() вместо «Sunny Stroll».
   const SCENE3_ID = 'ep3_scene3';
   const SCENE4_ID = 'ep3_scene4';
   const SCENE5_ID = 'ep3_scene5';
-  const SCENE_PAUSE = 1600; // мс — пауза на подписи «Остановка у метро» перед сценой 3
-  const CUT_FADE = 380;     // мс — чёрное затемнение #ep3-fade между сценами 3–5 (CSS 0.38s)
+  const TRACK_RIDE = 'assets/audio/sunny_drive.mp3';
+  // Сцена 6 «Остановка» (после «Поездки»):
+  //   ep3_scene6 «Остановка» — пиксельная остановка в солнечный день
+  //     (#ep3-stop, assets/bg/ep3_bus_stop.png), квартет и такси
+  //     (#vn-stop-car, stopCarMode), которое стоит у остановки с первого кадра
+  //     и уезжает на ремарке 5; саундтрек — зацикленный «Sunny Arrival»
+  //     (assets/audio/sunny_arrival.mp3).
+  const SCENE6_ID = 'ep3_scene6';
+  const TRACK3 = 'assets/audio/sunny_arrival.mp3';
+  const SCENE_PAUSE = 1600; // мс — пауза на подписях «Остановка у метро» / «Поездка» перед следующей сценой
+  const CUT_FADE = 380;     // мс — чёрное затемнение #ep3-fade между сценами 3–6 (CSS 0.38s)
+  const STORE_PAUSE = 1800; // мс — пауза на финальной подписи «Остановка» перед переходом в эпизод 4
 
   // Тайминги печати — как у заставок эпизодов 1–2 (js/episode2.js).
   const DATE_SPEED = 150;   // мс на символ — дата печатается медленно
@@ -127,10 +165,14 @@
     SCENE3_ID: SCENE3_ID,
     SCENE4_ID: SCENE4_ID,
     SCENE5_ID: SCENE5_ID,
+    SCENE6_ID: SCENE6_ID,
     TRACK2: TRACK2,
+    TRACK3: TRACK3,
+    TRACK_RIDE: TRACK_RIDE,
     BLACK_HOLD: BLACK_HOLD,
     SCENE_PAUSE: SCENE_PAUSE,
     CUT_FADE: CUT_FADE,
+    STORE_PAUSE: STORE_PAUSE,
     DATE_SPEED: DATE_SPEED,
     SUB_SPEED: SUB_SPEED,
     FADE_IN: FADE_IN,
@@ -153,8 +195,16 @@
     // taxiFade (чёрное затемнение #ep3-fade перед сценой 4) | taxiLeaving
     // (затемнение тает, под ним такси у метро) | taxiScene (диалог сцены 4
     // «Погрузка вещей») | rideFade (чёрное затемнение перед сценой 5) |
-    // rideLeaving (затемнение тает, под ним салон такси) | rideScene (диалог
-    // сцены 5 «Поездка», rideMode) | rideDone (гифка едет, подпись «Поездка»)
+    // rideLeaving (затемнение тает, под ним салон такси, играет «Sunny Drive») |
+    // rideScene (диалог сцены 5 «Поездка», rideMode) | rideDone (гифка едет,
+    // подпись «Поездка», пауза SCENE_PAUSE; «Sunny Drive» продолжает играть) |
+    // stopFade (чёрное затемнение #ep3-fade перед сценой 6) |
+    // stopLeaving (затемнение тает, под ним остановка #ep3-stop, играет «Sunny
+    // Arrival») | stopScene (диалог сцены 6 «Остановка», stopCarMode) |
+    // stopDone (остановка с подписью «Остановка» и квартетом, пауза
+    // STORE_PAUSE) | storeFade (чёрное затемнение #ep3-fade перед эпизодом 4) |
+    // storeLeaving (экран стал чёрным: остановка скрыта, N.episode4.start()
+    // показывает вход в «Пятёрочку» и включает «Convenience Store Run»)
     phase: 'idle',
     typed: false,
     inited: false,
@@ -163,11 +213,13 @@
   };
 
   // Состояние карты «Дом» (комната #ep3-map), остановки у метро (#ep3-metro),
-  // такси у метро (#ep3-taxi) и поездки в такси (#ep3-ride).
+  // такси у метро (#ep3-taxi), поездки в такси (#ep3-ride) и остановки в
+  // солнечный день (#ep3-stop).
   const map = { shown: false };
   const metro = { shown: false };
   const taxi = { shown: false };
   const ride = { shown: false };
+  const stop = { shown: false };
 
   function byId(id) {
     return document.getElementById(id);
@@ -380,6 +432,12 @@
       el.ride.setAttribute('aria-hidden', 'true');
     }
     if (el.rideCaption) el.rideCaption.classList.remove('show');
+    if (el.stop) {
+      el.stop.classList.add('instant');
+      el.stop.classList.remove('show', 'done');
+      el.stop.setAttribute('aria-hidden', 'true');
+    }
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
     document.body.classList.remove('ep3-done', 'ep3-metro-done');
     if (el.taxi) {
       el.taxi.classList.add('instant', 'show');
@@ -392,6 +450,7 @@
     metro.shown = false;
     taxi.shown = true;
     ride.shown = false;
+    stop.shown = false;
   }
 
   // ----- Слой «Поездка» (фон сцены 5, #ep3-ride, анимированная гифка) -------
@@ -437,13 +496,20 @@
       el.ride.classList.remove('instant');
     }
     if (el.rideCaption) el.rideCaption.classList.remove('show');
+    if (el.stop) {
+      el.stop.classList.add('instant');
+      el.stop.classList.remove('show', 'done');
+      el.stop.setAttribute('aria-hidden', 'true');
+    }
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
     map.shown = false;
     metro.shown = false;
     taxi.shown = false;
     ride.shown = true;
+    stop.shown = false;
   }
 
-  // Сброс чёрного затемнения между сценами 3–5 (в начале эпизода).
+  // Сброс чёрного затемнения между сценами 3–6 (в начале эпизода).
   function resetFade() {
     const el = api.els;
     if (!el.fade) return;
@@ -497,13 +563,16 @@
   }
 
   // Экран стал чёрным: показываем салон такси (#ep3-ride, гифка «Поездка»),
-  // снимаем затемнение и открываем ep3_scene5 в режиме rideMode (rideScene).
-  // Если сцена уже пройдена — сразу финальная подпись «Поездка».
+  // переключаем саундтрек на зацикленный «Sunny Drive» (assets/audio/
+  // sunny_drive.mp3, 29.12.2026 — вместо «Sunny Stroll»), снимаем затемнение
+  // и открываем ep3_scene5 в режиме rideMode (rideScene). Если сцена уже
+  // пройдена — сразу подпись «Поездка» (rideDone; «Sunny Drive» уже играет).
   function afterRideFade() {
     if (api.phase !== 'rideFade') return;
     clearTimers();
     const el = api.els;
     showRide();
+    if (N.audio && typeof N.audio.syncTrack === 'function') N.audio.syncTrack(TRACK_RIDE);
     api.phase = 'rideLeaving';
     if (el.fade) el.fade.classList.remove('show');
     if (!startSceneById(SCENE5_ID, 'rideScene', onSceneDone5)) rideDone();
@@ -514,7 +583,9 @@
   }
 
   // Сцена 5 закрылась (или уже пройдена): гифка поездки продолжает идти,
-  // вверху слева — подпись «Поездка» (#ep3-ride-caption.no-sub).
+  // вверху слева — подпись «Поездка» (#ep3-ride-caption.no-sub) на паузу
+  // SCENE_PAUSE = 1600 мс, затем cutToStop() — затемнение и переход к сцене 6
+  // «Остановка».
   function rideDone() {
     clearTimers();
     api.phase = 'rideDone';
@@ -528,6 +599,175 @@
       if (typeof N.input.clearHeld === 'function') N.input.clearHeld();
       if (typeof N.input.clearPresses === 'function') N.input.clearPresses();
     }
+    setTimer(cutToStop, SCENE_PAUSE);
+  }
+
+  // ----- Сцена 6 «Остановка»: фон #ep3-stop, такси уезжает ------------------
+
+  function resetStop() {
+    stop.shown = false;
+    const el = api.els;
+    if (el.stop) {
+      el.stop.classList.add('instant');
+      el.stop.classList.remove('show', 'done');
+      el.stop.setAttribute('aria-hidden', 'true');
+    }
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
+  }
+
+  // Показ остановки под непрозрачным чёрным затемнением (#ep3-fade): карта,
+  // остановка у метро, такси и салон скрываются вместе с подписями; здесь же
+  // под чёрным экраном включается «Sunny Arrival» (вместо «Sunny Drive»).
+  function showStop() {
+    const el = api.els;
+    if (el.map) {
+      el.map.classList.add('instant');
+      el.map.classList.remove('show', 'done');
+      el.map.setAttribute('aria-hidden', 'true');
+    }
+    if (el.caption) el.caption.classList.remove('show');
+    if (el.metro) {
+      el.metro.classList.add('instant');
+      el.metro.classList.remove('show', 'done');
+      el.metro.setAttribute('aria-hidden', 'true');
+    }
+    if (el.metroCaption) el.metroCaption.classList.remove('show');
+    if (el.taxi) {
+      el.taxi.classList.add('instant');
+      el.taxi.classList.remove('show', 'done');
+      el.taxi.setAttribute('aria-hidden', 'true');
+    }
+    if (el.ride) {
+      el.ride.classList.add('instant');
+      el.ride.classList.remove('show', 'done');
+      el.ride.setAttribute('aria-hidden', 'true');
+    }
+    if (el.rideCaption) el.rideCaption.classList.remove('show');
+    document.body.classList.remove('ep3-done', 'ep3-metro-done');
+    if (el.stop) {
+      el.stop.classList.add('instant', 'show');
+      el.stop.classList.remove('done');
+      el.stop.setAttribute('aria-hidden', 'false');
+      void el.stop.offsetWidth;
+      el.stop.classList.remove('instant');
+    }
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
+    map.shown = false;
+    metro.shown = false;
+    taxi.shown = false;
+    ride.shown = false;
+    stop.shown = true;
+  }
+
+  // [Затемнение.] после подписи «Поездка»: экран темнеет (#ep3-fade.show за
+  // CUT_FADE), затем под чёрным экраном салон сменяется остановкой
+  // (afterStopFade).
+  function cutToStop() {
+    if (api.phase !== 'rideDone') return;
+    clearTimers();
+    const el = api.els;
+    api.phase = 'stopFade';
+    if (el.rideCaption) el.rideCaption.classList.remove('show');
+    if (!el.fade) { afterStopFade(); return; }
+    el.fade.classList.remove('instant');
+    el.fade.classList.add('show');
+    setTimer(afterStopFade, CUT_FADE);
+  }
+
+  // Экран стал чёрным: показываем остановку в солнечный день (#ep3-stop),
+  // переключаем саундтрек на зацикленный «Sunny Arrival» (assets/audio/
+  // sunny_arrival.mp3), снимаем затемнение и запускаем ep3_scene6
+  // «Остановка» в квартете (stopScene). Если сцена уже пройдена (сохранение)
+  // или движок диалога недоступен — сразу подпись «Остановка» (stopDone).
+  function afterStopFade() {
+    if (api.phase !== 'stopFade') return;
+    clearTimers();
+    const el = api.els;
+    showStop();
+    if (N.audio && typeof N.audio.syncTrack === 'function') N.audio.syncTrack(TRACK3);
+    api.phase = 'stopLeaving';
+    if (el.fade) el.fade.classList.remove('show');
+    if (!startSceneById(SCENE6_ID, 'stopScene', onSceneDone6)) stopDone();
+  }
+
+  function onSceneDone6(id) {
+    if (id === SCENE6_ID) stopDone();
+  }
+
+  // Сцена 6 закрылась (или уже пройдена): на фоне остановки остаются подпись
+  // «Остановка» (#ep3-stop-caption.no-sub) и квартет в позах последней
+  // ремарки (.ep3-stop-group, класс done у #ep3-stop). «Sunny Arrival»
+  // продолжает играть. Через STORE_PAUSE = 1800 мс beginStore() затемняет
+  // экран и передаёт управление эпизоду 4 (afterStoreFade).
+  function stopDone() {
+    clearTimers();
+    api.phase = 'stopDone';
+    const el = api.els;
+    if (el.stop) {
+      el.stop.classList.add('show', 'done');
+      el.stop.setAttribute('aria-hidden', 'false');
+    }
+    if (el.stopCaption) el.stopCaption.classList.add('show');
+    if (N.input) {
+      if (typeof N.input.clearHeld === 'function') N.input.clearHeld();
+      if (typeof N.input.clearPresses === 'function') N.input.clearPresses();
+    }
+    setTimer(beginStore, STORE_PAUSE);
+  }
+
+  // Переход в эпизод 4 «Поход в «Пятёрочку»»: подпись «Остановка» гаснет,
+  // экран темнеет (#ep3-fade.show за CUT_FADE), затем под чёрным экраном
+  // остановка сменяется входом в магазин (afterStoreFade).
+  function beginStore() {
+    if (api.phase !== 'stopDone') return;
+    clearTimers();
+    const el = api.els;
+    api.phase = 'storeFade';
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
+    if (!el.fade) { afterStoreFade(); return; }
+    el.fade.classList.remove('instant');
+    el.fade.classList.add('show');
+    setTimer(afterStoreFade, CUT_FADE);
+  }
+
+  // Экран стал чёрным: слои эпизода 3 (остановка, подпись, квартет) скрываются,
+  // вызывается N.episode4.start() — под тем же чёрным экраном показывается вход
+  // в «Пятёрочку», включается «Convenience Store Run» и стартует сцена 1
+  // эпизода 4; затем #ep3-fade тает. Если эпизод 4 недоступен, остановка с
+  // подписью возвращается (фаза stopDone).
+  function afterStoreFade() {
+    if (api.phase !== 'storeFade') return;
+    clearTimers();
+    const el = api.els;
+    if (el.stopCaption) el.stopCaption.classList.remove('show');
+    if (el.stop) {
+      el.stop.classList.add('instant');
+      el.stop.classList.remove('show', 'done');
+      el.stop.setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('ep3-done', 'ep3-metro-done');
+    stop.shown = false;
+    api.phase = 'storeLeaving';
+    const started = !!(N.episode4 && typeof N.episode4.start === 'function' && N.episode4.start());
+    if (!started) {
+      if (el.stop) {
+        el.stop.classList.add('instant', 'show', 'done');
+        el.stop.setAttribute('aria-hidden', 'false');
+      }
+      if (el.stopCaption) el.stopCaption.classList.add('show');
+      stop.shown = true;
+      api.phase = 'stopDone';
+    }
+    if (el.fade) el.fade.classList.remove('show');
+  }
+
+  // Хук реплики fx: "carLeave" (ремарка 5 сцены 6 «Ребята выгружают вещи из
+  // машины. Ваня достаёт телефон и набирает Максима.»): такси #vn-stop-car
+  // уезжает влево — класс car-leaving у #vn-overlay запускает CSS-анимацию
+  // vnStopCarOut (js/vn.js снимает класс при закрытии/старте сцены).
+  function leaveStopCar() {
+    const el = api.els;
+    if (el.vnOverlay) el.vnOverlay.classList.add('car-leaving');
   }
 
   // ----- Чёрные экраны: «26.07.2026 / Лето жара и...» → «Друзья» -----------
@@ -746,8 +986,12 @@
 
   // ----- Фото-момент сцены 1: вспышка затвора по хукам реплик --------------
 
-  // Хук VN (N.dialogStory3.onLine): fx: snap1 — «Улыбочку!» (реплика 17),
-  // fx: snap2 — «Хорошо, фотографируемся ещё раз!» (реплика 19).
+  // Хук VN (N.dialogStory3.onLine):
+  //   fx: snap1 — «Улыбочку!» (реплика 17 сцены 1),
+  //   fx: snap2 — «Хорошо, фотографируемся ещё раз!» (реплика 19 сцены 1) —
+  //     вспышка затвора;
+  //   fx: carLeave — «Ребята выгружают вещи из машины…» (реплика 5 сцены 6) —
+  //     такси уезжает влево.
   function triggerSummerFlash() {
     const f = api.els.summerFlash;
     if (!f) return;
@@ -759,6 +1003,7 @@
   function onStoryLine(line) {
     if (!line) return;
     if (line.fx === 'snap1' || line.fx === 'snap2') triggerSummerFlash();
+    else if (line.fx === 'carLeave') leaveStopCar();
   }
 
   function clearSummerFlash() {
@@ -821,16 +1066,23 @@
     el.rideFrame = byId('ep3-ride-frame');
     el.rideBg = byId('ep3-ride-bg');
     el.rideCaption = byId('ep3-ride-caption');
+    el.stop = byId('ep3-stop');
+    el.stopFrame = byId('ep3-stop-frame');
+    el.stopBg = byId('ep3-stop-bg');
+    el.stopCaption = byId('ep3-stop-caption');
+    el.vnOverlay = byId('vn-overlay');
     el.fade = byId('ep3-fade');
     el.summerFlash = byId('vn-summer-flash');
     overlay.addEventListener('click', onClick);
     window.addEventListener('keydown', onKey, true);
-    // Хук реплик сцены 1 (вспышка затвора фото-момента) — как у эпизода 2.
+    // Хук реплик: вспышка затвора сцены 1, отъезд такси в сцене 6 — как у
+    // эпизода 2.
     if (N.dialogStory3) N.dialogStory3.onLine = onStoryLine;
     resetMap();
     resetMetro();
     resetTaxi();
     resetRide();
+    resetStop();
     resetFade();
   }
 
@@ -849,6 +1101,7 @@
     resetMetro();
     resetTaxi();
     resetRide();
+    resetStop();
     resetFade();
 
     // Мир замирает: сбрасываем удержания и одиночные нажатия.
@@ -894,11 +1147,17 @@
   api.cutToTaxi = cutToTaxi;
   api.cutToRide = cutToRide;
   api.rideDone = rideDone;
+  api.cutToStop = cutToStop;
+  api.stopDone = stopDone;
+  api.beginStore = beginStore;
+  api.afterStoreFade = afterStoreFade;
+  api.leaveStopCar = leaveStopCar;
   api.isActive = function () { return api.active; };
   api.isMapShown = function () { return map.shown; };
   api.isMetroShown = function () { return metro.shown; };
   api.isTaxiShown = function () { return taxi.shown; };
   api.isRideShown = function () { return ride.shown; };
+  api.isStopShown = function () { return stop.shown; };
 
   N.episode3 = api;
   init();

@@ -2529,11 +2529,161 @@ body.vn-active .ep3-map-pair {
   }
 }
 
-/* #ep3-fade (z-index 206): быстрое чёрное затемнение между сценами 3–5
-   эпизода 3 ([Смена кадра] перед «Погрузкой вещей» и [Затемнение экрана]
-   перед «Поездкой»); длительность совпадает с CUT_FADE = 380 мс в
-   js/episode3.js. Лежит выше диалога (#vn-overlay, z 60) и фонов (z 45),
-   ниже заставки #ep3-intro-overlay (z 210). */
+/* #ep3-stop (z-index 45): фон сцены 6 «Остановка» — присланная «Пиксельная
+   остановка в солнечный день» (assets/bg/ep3_bus_stop.png, 1672×941; копия в
+   assets/bg/src/). Показывается под чёрным затемнением #ep3-fade после паузы
+   на подписи «Поездка» (SCENE_PAUSE = 1600 мс в js/episode3.js); в этот
+   момент включается зацикленный «Sunny Arrival». Лежит под оверлеем диалога
+   (#vn-overlay, z 60), затемнением #ep3-fade (z 206) и заставкой
+   (#ep3-intro-overlay, z 210). После сцены 6 (класс .done) — подпись
+   «Остановка» (#ep3-stop-caption.no-sub, без подзаголовка) и квартет в позах
+   последней ремарки (.ep3-stop-group, виден при .done; при открытом диалоге
+   body.vn-active скрыт). */
+#ep3-stop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: #8fbde4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+#ep3-stop.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+
+#ep3-stop.instant {
+  transition: none !important;
+}
+
+.ep3-stop-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.ep3-stop-bg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ep3-stop-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 42%, rgba(16, 20, 28, 0) 60%, rgba(16, 20, 28, 0.2) 100%),
+    linear-gradient(180deg, rgba(16, 20, 28, 0.12) 0%, rgba(16, 20, 28, 0) 16%, rgba(16, 20, 28, 0) 78%, rgba(16, 20, 28, 0.28) 100%);
+}
+
+/* Квартет на остановке после сцены 6: Ваня и Ира слева (лицом к правой
+   паре), Андрей и Настя справа (развёрнуты к левой паре) — та же раскладка,
+   что в квартете VN, но герои стоят на тротуаре у края остановки (ступни на
+   уровне бордюра, bottom 21%). */
+.ep3-stop-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+#ep3-stop.done .ep3-stop-group {
+  opacity: 1;
+}
+
+body.vn-active .ep3-stop-group {
+  opacity: 0;
+}
+
+.ep3-stop-pair {
+  position: absolute;
+  bottom: 21%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 1.6vw, 28px);
+  pointer-events: none;
+}
+
+.ep3-stop-pair-left {
+  left: clamp(8px, 2.2vw, 38px);
+}
+
+.ep3-stop-pair-right {
+  right: clamp(8px, 2.2vw, 38px);
+}
+
+.ep3-stop-actor {
+  display: block;
+  height: clamp(190px, 46vh, 370px);
+  width: auto;
+  aspect-ratio: 220 / 504;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 10px 14px rgba(50, 24, 12, 0.36));
+}
+
+/* Андрей и Настя — холст 246×504 (как andrey_*.png / nastya_*.png). */
+.ep3-stop-andrey,
+.ep3-stop-nastya {
+  aspect-ratio: 246 / 504;
+}
+
+/* Ира и правая пара смотрят к середине остановки (как в квартете VN). */
+.ep3-stop-ira,
+.ep3-stop-andrey,
+.ep3-stop-nastya {
+  transform: scaleX(-1);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ep3-stop-pair {
+    gap: clamp(3px, 1vw, 12px);
+  }
+
+  .ep3-stop-pair-left {
+    left: clamp(4px, 1.2vw, 24px);
+  }
+
+  .ep3-stop-pair-right {
+    right: clamp(4px, 1.2vw, 24px);
+  }
+
+  .ep3-stop-actor {
+    height: clamp(140px, 42vw, 260px);
+  }
+}
+
+@media (max-height: 480px) {
+  .ep3-stop-actor {
+    height: clamp(130px, 44vh, 220px);
+  }
+
+  .ep3-stop-pair {
+    bottom: 17%;
+  }
+}
+
+/* #ep3-fade (z-index 206): быстрое чёрное затемнение между сценами 3–6
+   эпизода 3 ([Смена кадра] перед «Погрузкой вещей», [Затемнение экрана]
+   перед «Поездкой» и перед «Остановкой»); длительность совпадает с
+   CUT_FADE = 380 мс в js/episode3.js. Лежит выше диалога (#vn-overlay, z 60)
+   и фонов (z 45), ниже заставки #ep3-intro-overlay (z 210). */
 .ep3-fade {
   position: fixed;
   inset: 0;
@@ -2801,6 +2951,77 @@ body.vn-active .ep3-map-pair {
   }
 }
 
+/* Сцена 6 «Остановка» (scene.stopCarMode → класс vn-stopcar у #vn-overlay):
+   то же вырезанное жёлтое такси «Яндекс Такси» с открытым багажником
+   (assets/bg/ep3_taxi_car.png, 1669×942 RGBA), но ПОД спрайтами героев:
+   в режиме vn-stopcar пары квартета получают z-index 2, а машина — z-index 1,
+   поэтому все четверо остаются видны на её фоне. Такси стоит с самого
+   первого кадра сцены (без анимации подъезда — сцена открывается, а машина
+   уже стоит у остановки) и только по хуку fx: "carLeave" (ремарка «Ребята
+   выгружают вещи из машины…», класс car-leaving у #vn-overlay) уезжает
+   влево за край экрана (vnStopCarOut, 1.35 с). Машина сдвинута ближе к
+   зрителю: её колёса и низ кузова уходят под окно диалога (нижний край
+   #vn-stage обрезает картинку по границе окна), поэтому она читается стоящей
+   на дороге перед тротуаром, а не на бордюре. Раскладка: desktop — ширина
+   42vw, центр 55%, bottom -11% (колёса скрыты за окном диалога); портрет
+   (max-aspect-ratio: 1/1) — 80vw, центр 50%, bottom 26% (машина видна над
+   головами героев); низкий альбом (max-height: 480px) — 46vw, центр 50%,
+   bottom -13% (в просвете между парами, колёса также скрыты за окном). */
+.vn-stop-car {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+}
+
+#vn-overlay.vn-stopcar .vn-stop-car {
+  display: block;
+}
+
+#vn-overlay.vn-stopcar .vn-pair {
+  z-index: 2;
+}
+
+.vn-stop-car-img {
+  position: absolute;
+  left: 55%;
+  bottom: -11%;
+  width: 42vw;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.32));
+  will-change: transform;
+}
+
+#vn-overlay.vn-stopcar.car-leaving .vn-stop-car-img {
+  animation: vnStopCarOut 1.35s cubic-bezier(0.45, 0.05, 0.75, 0.55) both;
+}
+
+@keyframes vnStopCarOut {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(calc(-50% - 140vw)); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .vn-stop-car-img {
+    left: 50%;
+    bottom: 26%;
+    width: 80vw;
+  }
+}
+
+@media (max-height: 480px) {
+  .vn-stop-car-img {
+    left: 50%;
+    bottom: -13%;
+    width: 46vw;
+  }
+}
+
 /* Фото-момент сцены 1 эпизода 3: пара одной картинкой БЕЗ ФОНА
    (assets/dialog/ep3/pair_kiss.png, 675×1251, нарезка tools/ep3_photo.py —
    присланная «Чиби-пара в летнем поцелуе», шахматка вырезана) на репликах
@@ -2992,6 +3213,433 @@ body.vn-active .ep3-map-pair {
   56%, 100% { opacity: 0; }
 }
 
+/* ===== Эпизод 4 «Поход в «Пятёрочку»» + дорога к месту встречи
+   (js/episode4.js, js/content/dialog4.js) =====
+   Шесть локаций-слоёв (#ep4-entrance, #ep4-hall, #ep4-veg, #ep4-coal,
+   #ep4-cash, #ep4-road; z-index 45, как слои эпизода 3): пять — присланные
+   фоны 1672×941 (assets/bg/ep4_store_*.png), шестая — дорога после магазина
+   (assets/bg/ep4_road.png, сцена 7 «По дороге к месту встречи»). Кадр локации
+   вписывается в экран как object-fit: cover: ширина max(100vw, 100vh × 1672/941),
+   высота = ширина / (1672/941); --ep4-sh / --ep4-sv (0..1) сдвигают кадр по
+   X/Y (по умолчанию центр). Персонажи (и в группе слоя .ep4-actor, и в диалоге
+   #vn-overlay.ep4-mode .vn-actor) позиционируются в процентах этого кадра:
+   --ax — центр по X, --ay — линия ступней по Y, --ah — рост в % высоты кадра;
+   поэтому на любом экране они стоят ногами на полу/проходе/дороге своей
+   локации, а не на стендах:
+     вход (entrance)      — все четверо на тротуаре перед крыльцом;
+     общий зал (hall)     — все четверо в проходе между стеллажами (плотной
+                            группой: ноги у всех в проходе; в портрете кадр
+                            сдвинут к проходу, --ep4-sh: 0.27, пара впереди и
+                            пара чуть позади — по перспективе прохода);
+     овощи и фрукты (veg) — Ира и Настя на полу перед стеллажом (в портрете
+                            кадр сдвинут к полу, --ep4-sh: 0.743);
+     уголь (coal)         — Ваня и Андрей на полу перед паллетами угля;
+     касса (cash)         — все четверо на полу перед кассами;
+     дорога (road)        — все четверо на асфальте к месту встречи (
+                            сцена 7; фон медленно плывёт внутри увеличенного
+                            кадра — ep4RoadPan, фигурки чуть покачиваются в
+                            такт шагам — ep4RoadBob; в reduced-motion выключено).
+   Раскладка задана для трёх случаев: десктоп/альбом (по умолчанию), портрет
+   (max-aspect-ratio: 1/1) и низкий альбом телефона (max-height: 480px, кадр
+   чуть сдвинут вверх, --ep4-sv: 0.7, чтобы ступни не обрезались). В диалоге
+   (#vn-overlay.ep4-mode) окно #vn-box лежит поверх ног, а актёры стоят в тех
+   же точках кадра, что и группа слоя после сцены (.done). */
+.ep4-layer,
+#vn-overlay.ep4-mode {
+  --ep4-fw: max(100vw, 100vh * 1.776833);
+  --ep4-fh: calc(var(--ep4-fw) / 1.776833);
+  --ep4-sh: 0.5;
+  --ep4-sv: 0.5;
+  --ep4-fl: calc((100vw - var(--ep4-fw)) * var(--ep4-sh));
+  --ep4-ft: calc((100vh - var(--ep4-fh)) * var(--ep4-sv));
+}
+
+.ep4-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: #14161c;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.ep4-layer.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+
+.ep4-layer.instant {
+  transition: none !important;
+}
+
+.ep4-frame {
+  position: absolute;
+  left: var(--ep4-fl);
+  top: var(--ep4-ft);
+  width: var(--ep4-fw);
+  height: var(--ep4-fh);
+}
+
+.ep4-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ep4-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 42%, rgba(16, 18, 24, 0) 58%, rgba(16, 18, 24, 0.22) 100%),
+    linear-gradient(180deg, rgba(16, 18, 24, 0.12) 0%, rgba(16, 18, 24, 0) 16%, rgba(16, 18, 24, 0) 76%, rgba(16, 18, 24, 0.3) 100%);
+}
+
+/* Группа персонажей на локации после сцены (.done); при открытом диалоге
+   (body.vn-active) скрыта — в диалоге их рисует VN в тех же точках кадра. */
+.ep4-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.ep4-layer.done .ep4-group {
+  opacity: 1;
+}
+
+body.vn-active .ep4-group {
+  opacity: 0;
+}
+
+/* Персонаж в кадре локации: якорь — середина линии ступней (--ax, --ay),
+   рост — --ah % высоты кадра. Одни и те же правила для слоя и для VN. */
+.ep4-actor,
+#vn-overlay.ep4-mode .vn-actor {
+  position: absolute;
+  left: calc(var(--ep4-fl) + var(--ep4-fw) * var(--ax) / 100);
+  top: calc(var(--ep4-ft) + var(--ep4-fh) * var(--ay) / 100);
+  right: auto;
+  bottom: auto;
+  height: calc(var(--ep4-fh) * var(--ah) / 100);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.ep4-actor {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 12px rgba(24, 18, 10, 0.36));
+}
+
+/* Разворот к собеседникам: Ваня смотрит вправо (как нарисован), Ира, Андрей
+   и Настя — влево (отзеркалены). */
+.ep4-ira,
+.ep4-andrey,
+.ep4-nastya {
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+
+/* Видимый состав локаций на слоях (в овощном отделе — только девушки, у угля —
+   только парни; в разметке остальные в группы и не входят). */
+.ep4-loc-veg .ep4-vanya,
+.ep4-loc-veg .ep4-andrey,
+.ep4-loc-coal .ep4-ira,
+.ep4-loc-coal .ep4-nastya {
+  display: none;
+}
+
+/* --- Диалог эпизода 4 (#vn-overlay.ep4-mode + ep4-loc-<loc>) --- */
+#vn-overlay.ep4-mode #vn-stage {
+  /* Актёры стоят на полу локации (низ кадра — за окном диалога), поэтому
+     сцену не обрезаем по верху окна: #vn-box (позже в разметке) сам ложится
+     поверх ног. */
+  overflow: visible;
+}
+
+#vn-overlay.ep4-mode .vn-box {
+  /* Окно диалога поверх персонажей: у героев в общем зале задан z-index
+     1..4 (порядок перекрытия соседей), поэтому окну нужен z-index выше. */
+  z-index: 5;
+}
+
+#vn-overlay.ep4-mode .vn-actor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 1;
+  z-index: auto;
+}
+
+#vn-overlay.ep4-mode .vn-actor-vanya,
+#vn-overlay.ep4-mode .vn-actor-ira {
+  aspect-ratio: 220 / 504;
+}
+
+#vn-overlay.ep4-mode .vn-actor-andrey,
+#vn-overlay.ep4-mode .vn-actor-nastya {
+  aspect-ratio: 246 / 504;
+  display: flex;
+}
+
+#vn-overlay.ep4-mode .vn-actor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 12px rgba(24, 18, 10, 0.42));
+}
+
+#vn-overlay.ep4-mode #vn-actor-ira img,
+#vn-overlay.ep4-mode #vn-actor-andrey img,
+#vn-overlay.ep4-mode #vn-actor-nastya img {
+  transform: scaleX(-1);
+}
+
+/* В овощном отделе в кадре только Ира и Настя, у угля — только Ваня и Андрей. */
+#vn-overlay.ep4-mode.ep4-loc-veg .vn-actor-vanya,
+#vn-overlay.ep4-mode.ep4-loc-veg .vn-actor-andrey,
+#vn-overlay.ep4-mode.ep4-loc-coal .vn-actor-ira,
+#vn-overlay.ep4-mode.ep4-loc-coal .vn-actor-nastya {
+  display: none;
+}
+
+/* Активный говорящий ярче, остальные приглушены (как в квартете эпизода 3). */
+#vn-overlay.ep4-mode.who-ira .vn-actor:not(.vn-actor-ira),
+#vn-overlay.ep4-mode.who-vanya .vn-actor:not(.vn-actor-vanya),
+#vn-overlay.ep4-mode.who-andrey .vn-actor:not(.vn-actor-andrey),
+#vn-overlay.ep4-mode.who-nastya .vn-actor:not(.vn-actor-nastya) {
+  filter: brightness(0.74) saturate(0.9);
+}
+
+/* --- Координаты персонажей в % кадра 1672×941: десктоп / альбом --- */
+/* Вход в «Пятёрочку» (и финал «Возле магазина»): все четверо на тротуаре
+   перед крыльцом, знак «5» и двери над ними открыты. */
+.ep4-loc-entrance .ep4-vanya, #vn-overlay.ep4-loc-entrance .vn-actor-vanya { --ax: 33.5; --ay: 97; --ah: 42; }
+.ep4-loc-entrance .ep4-ira, #vn-overlay.ep4-loc-entrance .vn-actor-ira { --ax: 44.5; --ay: 97; --ah: 42; }
+.ep4-loc-entrance .ep4-andrey, #vn-overlay.ep4-loc-entrance .vn-actor-andrey { --ax: 55.5; --ay: 97; --ah: 42; }
+.ep4-loc-entrance .ep4-nastya, #vn-overlay.ep4-loc-entrance .vn-actor-nastya { --ax: 66.5; --ay: 97; --ah: 42; }
+
+/* Общий зал: все четверо плотной группой в проходе между стеллажами; ступни
+   каждого — в пределах полосы прохода (26–48% кадра). Впереди по z-index —
+   Ира (z 4), затем Андрей (3), Настя (2) и Ваня (1): так лица соседей не
+   перекрываются, хотя группа стоит плечом к плечу. */
+.ep4-loc-hall .ep4-vanya, #vn-overlay.ep4-loc-hall .vn-actor-vanya { --ax: 29.2; --ay: 98.5; --ah: 40; z-index: 1; }
+.ep4-loc-hall .ep4-ira, #vn-overlay.ep4-loc-hall .vn-actor-ira { --ax: 34.6; --ay: 98; --ah: 39.5; z-index: 4; }
+.ep4-loc-hall .ep4-andrey, #vn-overlay.ep4-loc-hall .vn-actor-andrey { --ax: 40; --ay: 98.5; --ah: 40; z-index: 3; }
+.ep4-loc-hall .ep4-nastya, #vn-overlay.ep4-loc-hall .vn-actor-nastya { --ax: 45.4; --ay: 99; --ah: 41; z-index: 2; }
+
+/* Овощной отдел: Ира и Настя на полу (пол — справа от передних ящиков
+   с фруктами и ниже основания стеллажа). */
+.ep4-loc-veg .ep4-ira, #vn-overlay.ep4-loc-veg .vn-actor-ira { --ax: 56.5; --ay: 96; --ah: 42; }
+.ep4-loc-veg .ep4-nastya, #vn-overlay.ep4-loc-veg .vn-actor-nastya { --ax: 71.5; --ay: 96; --ah: 43; }
+
+/* Отдел с углём: Ваня и Андрей на полу перед паллетами (ниже основания
+   паллет, цена 249 ₽ и вывеска «УГОЛЬ» остаются видны). */
+.ep4-loc-coal .ep4-vanya, #vn-overlay.ep4-loc-coal .vn-actor-vanya { --ax: 51; --ay: 96; --ah: 42; }
+.ep4-loc-coal .ep4-andrey, #vn-overlay.ep4-loc-coal .vn-actor-andrey { --ax: 65; --ay: 96; --ah: 43; }
+
+/* Касса: все четверо на полу перед кассами (ниже прилавка и ограждения). */
+.ep4-loc-cash .ep4-vanya, #vn-overlay.ep4-loc-cash .vn-actor-vanya { --ax: 34; --ay: 96.5; --ah: 42; }
+.ep4-loc-cash .ep4-ira, #vn-overlay.ep4-loc-cash .vn-actor-ira { --ax: 44.5; --ay: 96.5; --ah: 42; }
+.ep4-loc-cash .ep4-andrey, #vn-overlay.ep4-loc-cash .vn-actor-andrey { --ax: 55; --ay: 96.5; --ah: 42; }
+.ep4-loc-cash .ep4-nastya, #vn-overlay.ep4-loc-cash .vn-actor-nastya { --ax: 65.5; --ay: 96.5; --ah: 42; }
+
+/* Дорога к месту встречи (сцена 7): все четверо на асфальте в перспективе
+   дороги (левее — кузов фургона, правее — бордюр у газона; ступни на
+   асфальте, не на бордюре). Пары разнесены: Ваня и Ира левее (35.5 / 46.5%),
+   Андрей и Настя правее (59.5 / 70.5%) — между Ирой и Андреем зазор ~5%
+   кадра, она не прижата к нему; внутри пар шаг 11%. Впереди по z-index —
+   Ира и Андрей. */
+.ep4-loc-road .ep4-vanya, #vn-overlay.ep4-loc-road .vn-actor-vanya { --ax: 35.5; --ay: 96.5; --ah: 42; }
+.ep4-loc-road .ep4-ira, #vn-overlay.ep4-loc-road .vn-actor-ira { --ax: 46.5; --ay: 96.5; --ah: 42; }
+.ep4-loc-road .ep4-andrey, #vn-overlay.ep4-loc-road .vn-actor-andrey { --ax: 59.5; --ay: 96.5; --ah: 42; }
+.ep4-loc-road .ep4-nastya, #vn-overlay.ep4-loc-road .vn-actor-nastya { --ax: 70.5; --ay: 96.5; --ah: 42; }
+
+/* Дорога: лёгкое движение — фон медленно плывёт внутри чуть увеличенного
+   кадра (масштаб 1.08 даёт запас 4% с каждой стороны, сдвиг ±1.4% — без
+   пустых краёв), фигурки слегка покачиваются в такт шагам; разные периоды
+   у героев дают «шаг вразнобой». В reduced-motion анимации выключены. */
+.ep4-loc-road .ep4-bg {
+  transform: scale(1.08);
+  animation: ep4RoadPan 6.4s ease-in-out infinite alternate;
+}
+
+.ep4-loc-road .ep4-actor,
+#vn-overlay.ep4-mode.ep4-loc-road .vn-actor {
+  animation: ep4RoadBob 0.86s ease-in-out infinite alternate;
+}
+
+.ep4-loc-road .ep4-ira,
+#vn-overlay.ep4-mode.ep4-loc-road .vn-actor-ira {
+  animation-duration: 0.8s;
+}
+
+.ep4-loc-road .ep4-andrey,
+#vn-overlay.ep4-mode.ep4-loc-road .vn-actor-andrey {
+  animation-duration: 0.92s;
+}
+
+.ep4-loc-road .ep4-nastya,
+#vn-overlay.ep4-mode.ep4-loc-road .vn-actor-nastya {
+  animation-duration: 0.84s;
+}
+
+@keyframes ep4RoadPan {
+  from { translate: -1.4% 0; }
+  to { translate: 1.4% 0; }
+}
+
+@keyframes ep4RoadBob {
+  from { translate: 0 0; }
+  to { translate: 0 -1.2%; }
+}
+
+/* Ремарка 47 сцены 7 «Настя смеётся и слегка толкает Андрея плечом.»
+   (fx: "nudge" → класс vn-nudge у #vn-overlay, js/episode4.js onStoryLine):
+   Настя (спрайт развёрнут влево, стоит правее Андрея) на мгновение
+   подаётся плечом к нему. */
+#vn-overlay.ep4-mode.ep4-loc-road.vn-nudge .vn-actor-nastya img {
+  animation: vnNudgeNastya 0.55s ease-in-out 1;
+}
+
+@keyframes vnNudgeNastya {
+  0%, 100% { translate: 0 0; }
+  35% { translate: -2.4% 0; }
+  65% { translate: -0.9% 0; }
+}
+
+/* --- Портрет (телефон вертикально): видна центральная часть кадра --- */
+@media (max-aspect-ratio: 1/1) {
+  /* Кадр сдвинут к проходу (общий зал) и к полу перед стеллажом (овощи). */
+  #vn-overlay.ep4-loc-hall, .ep4-layer.ep4-loc-hall { --ep4-sh: 0.27; }
+  #vn-overlay.ep4-loc-veg, .ep4-layer.ep4-loc-veg { --ep4-sh: 0.743; }
+
+  /* Вход: все четверо в ряд на тротуаре (видимая часть кадра 37–63%). */
+  .ep4-loc-entrance .ep4-vanya, #vn-overlay.ep4-loc-entrance .vn-actor-vanya { --ax: 40.7; --ay: 96; --ah: 28; }
+  .ep4-loc-entrance .ep4-ira, #vn-overlay.ep4-loc-entrance .vn-actor-ira { --ax: 46.8; --ay: 96; --ah: 28; }
+  .ep4-loc-entrance .ep4-andrey, #vn-overlay.ep4-loc-entrance .vn-actor-andrey { --ax: 52.9; --ay: 96; --ah: 28; }
+  .ep4-loc-entrance .ep4-nastya, #vn-overlay.ep4-loc-entrance .vn-actor-nastya { --ax: 59; --ay: 96; --ah: 28; }
+
+  /* Общий зал: пара впереди (Ваня и Ира, z-index 2) и пара позади (Андрей и
+     Настя, z-index 1) — все четверо в проходе, задние выглядывают из-за
+     передних; передние стоят чуть выше нижней кромки (ay 94.5), чтобы окно
+     диалога не закрывало их лица. */
+  .ep4-loc-hall .ep4-vanya, #vn-overlay.ep4-loc-hall .vn-actor-vanya { --ax: 29.5; --ay: 94.5; --ah: 29; z-index: 2; }
+  .ep4-loc-hall .ep4-ira, #vn-overlay.ep4-loc-hall .vn-actor-ira { --ax: 42.1; --ay: 94.5; --ah: 28.5; z-index: 2; }
+  .ep4-loc-hall .ep4-andrey, #vn-overlay.ep4-loc-hall .vn-actor-andrey { --ax: 33.5; --ay: 86.5; --ah: 23; z-index: 1; }
+  .ep4-loc-hall .ep4-nastya, #vn-overlay.ep4-loc-hall .vn-actor-nastya { --ax: 39; --ay: 86.5; --ah: 23; z-index: 1; }
+
+  /* Овощной отдел: Ира и Настя на полу (видимая часть кадра 55–81%). */
+  .ep4-loc-veg .ep4-ira, #vn-overlay.ep4-loc-veg .vn-actor-ira { --ax: 61.5; --ay: 96; --ah: 28; }
+  .ep4-loc-veg .ep4-nastya, #vn-overlay.ep4-loc-veg .vn-actor-nastya { --ax: 75.5; --ay: 96; --ah: 29; }
+
+  /* Отдел с углём: Ваня и Андрей на полу перед паллетами. */
+  .ep4-loc-coal .ep4-vanya, #vn-overlay.ep4-loc-coal .vn-actor-vanya { --ax: 46; --ay: 95; --ah: 28; }
+  .ep4-loc-coal .ep4-andrey, #vn-overlay.ep4-loc-coal .vn-actor-andrey { --ax: 56; --ay: 95; --ah: 29; }
+
+  /* Касса: все четверо в ряд на полу перед кассами. */
+  .ep4-loc-cash .ep4-vanya, #vn-overlay.ep4-loc-cash .vn-actor-vanya { --ax: 40.7; --ay: 96; --ah: 28; }
+  .ep4-loc-cash .ep4-ira, #vn-overlay.ep4-loc-cash .vn-actor-ira { --ax: 46.8; --ay: 96; --ah: 28; }
+  .ep4-loc-cash .ep4-andrey, #vn-overlay.ep4-loc-cash .vn-actor-andrey { --ax: 52.9; --ay: 96; --ah: 28; }
+  .ep4-loc-cash .ep4-nastya, #vn-overlay.ep4-loc-cash .vn-actor-nastya { --ax: 59; --ay: 96; --ah: 28; }
+
+  /* Дорога: все четверо в ряд на асфальте (видимая часть кадра 37–63%;
+     рост 26% и разнесённые пары — Ваня/Ира 40.3 / 45.6%, Андрей/Настя
+     54.4 / 59.4% — дают зазор между Ирой и Андреем ~8.8% шага и запас у
+     кромок на 390×844; на 360×800 бокс крайнего спрайта выходит за кромку
+     на ~3–4 px прозрачного поля — расчётно, живым прогоном не проверялось). */
+  .ep4-loc-road .ep4-vanya, #vn-overlay.ep4-loc-road .vn-actor-vanya { --ax: 40.3; --ay: 96; --ah: 26; }
+  .ep4-loc-road .ep4-ira, #vn-overlay.ep4-loc-road .vn-actor-ira { --ax: 45.6; --ay: 96; --ah: 26; }
+  .ep4-loc-road .ep4-andrey, #vn-overlay.ep4-loc-road .vn-actor-andrey { --ax: 54.4; --ay: 96; --ah: 26; }
+  .ep4-loc-road .ep4-nastya, #vn-overlay.ep4-loc-road .vn-actor-nastya { --ax: 59.4; --ay: 96; --ah: 26; }
+}
+
+/* --- Низкий альбом (телефон боком, max-height: 480px): кадр сдвинут вверх
+   (--ep4-sv: 0.7), нижний край кадра почти у нижней кромки экрана --- */
+@media (max-height: 480px) {
+  .ep4-layer,
+  #vn-overlay.ep4-mode {
+    --ep4-sv: 0.7;
+  }
+
+  .ep4-loc-entrance .ep4-vanya, #vn-overlay.ep4-loc-entrance .vn-actor-vanya { --ax: 33.5; --ay: 93.5; --ah: 42; }
+  .ep4-loc-entrance .ep4-ira, #vn-overlay.ep4-loc-entrance .vn-actor-ira { --ax: 44.5; --ay: 93.5; --ah: 42; }
+  .ep4-loc-entrance .ep4-andrey, #vn-overlay.ep4-loc-entrance .vn-actor-andrey { --ax: 55.5; --ay: 93.5; --ah: 42; }
+  .ep4-loc-entrance .ep4-nastya, #vn-overlay.ep4-loc-entrance .vn-actor-nastya { --ax: 66.5; --ay: 93.5; --ah: 42; }
+
+  .ep4-loc-hall .ep4-vanya, #vn-overlay.ep4-loc-hall .vn-actor-vanya { --ax: 29.2; --ay: 94; --ah: 40; }
+  .ep4-loc-hall .ep4-ira, #vn-overlay.ep4-loc-hall .vn-actor-ira { --ax: 34.6; --ay: 94.5; --ah: 39.5; }
+  .ep4-loc-hall .ep4-andrey, #vn-overlay.ep4-loc-hall .vn-actor-andrey { --ax: 40; --ay: 94; --ah: 40; }
+  .ep4-loc-hall .ep4-nastya, #vn-overlay.ep4-loc-hall .vn-actor-nastya { --ax: 45.2; --ay: 94.5; --ah: 41; }
+
+  .ep4-loc-veg .ep4-ira, #vn-overlay.ep4-loc-veg .vn-actor-ira { --ax: 56.5; --ay: 94; --ah: 42; }
+  .ep4-loc-veg .ep4-nastya, #vn-overlay.ep4-loc-veg .vn-actor-nastya { --ax: 71.5; --ay: 94; --ah: 43; }
+
+  .ep4-loc-coal .ep4-vanya, #vn-overlay.ep4-loc-coal .vn-actor-vanya { --ax: 51; --ay: 94; --ah: 42; }
+  .ep4-loc-coal .ep4-andrey, #vn-overlay.ep4-loc-coal .vn-actor-andrey { --ax: 65; --ay: 94; --ah: 43; }
+
+  .ep4-loc-cash .ep4-vanya, #vn-overlay.ep4-loc-cash .vn-actor-vanya { --ax: 34; --ay: 94; --ah: 42; }
+  .ep4-loc-cash .ep4-ira, #vn-overlay.ep4-loc-cash .vn-actor-ira { --ax: 44.5; --ay: 94; --ah: 42; }
+  .ep4-loc-cash .ep4-andrey, #vn-overlay.ep4-loc-cash .vn-actor-andrey { --ax: 55; --ay: 94; --ah: 42; }
+  .ep4-loc-cash .ep4-nastya, #vn-overlay.ep4-loc-cash .vn-actor-nastya { --ax: 65.5; --ay: 94; --ah: 42; }
+
+  .ep4-loc-road .ep4-vanya, #vn-overlay.ep4-loc-road .vn-actor-vanya { --ax: 35.5; --ay: 94; --ah: 42; }
+  .ep4-loc-road .ep4-ira, #vn-overlay.ep4-loc-road .vn-actor-ira { --ax: 46.5; --ay: 94; --ah: 42; }
+  .ep4-loc-road .ep4-andrey, #vn-overlay.ep4-loc-road .vn-actor-andrey { --ax: 59.5; --ay: 94; --ah: 42; }
+  .ep4-loc-road .ep4-nastya, #vn-overlay.ep4-loc-road .vn-actor-nastya { --ax: 70.5; --ay: 94; --ah: 42; }
+}
+
+/* --- Широкие экраны (21:9 и шире, высота > 480px): кадр 16:9 обрезается по
+   высоте — сдвигаем его вверх (--ep4-sv: 0.96), чтобы пол и ступни героев
+   (--ay до 99%) остались в кадре; сверху обрезается потолок/вывески. --- */
+@media (min-aspect-ratio: 19/10) and (min-height: 481px) {
+  .ep4-layer,
+  #vn-overlay.ep4-mode {
+    --ep4-sv: 0.96;
+  }
+}
+
+/* #ep4-fade (z-index 206): быстрое чёрное затемнение между сценами эпизода 4
+   ([Смена кадра] после паузы SCENE_PAUSE на подписи локации); длительность
+   совпадает с CUT_FADE = 380 мс в js/episode4.js. Лежит выше диалога
+   (#vn-overlay, z 60) и слоёв локаций (z 45), ниже заставки
+   #ep3-intro-overlay (z 210). */
+.ep4-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 206;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.38s ease, visibility 0s linear 0.38s;
+}
+
+.ep4-fade.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.38s ease, visibility 0s linear 0s;
+}
+
+.ep4-fade.instant {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-goodbye-heart,
   .intro-line.typing::after,
@@ -3020,9 +3668,730 @@ body.vn-active .ep3-map-pair {
   #ep3-metro,
   #ep3-taxi,
   #ep3-ride,
+  #ep3-stop,
+  .ep3-stop-group,
   #ep3-fade,
   .ep3-intro-screen,
+  #ep4-entrance,
+  #ep4-hall,
+  #ep4-veg,
+  #ep4-coal,
+  #ep4-cash,
+  #ep4-road,
+  .ep4-group,
+  #ep4-fade,
   .vn-summer-photo {
     transition-duration: 0.01s !important;
+  }
+
+  /* Сцена 7 «По дороге к месту встречи»: без движения фона, покачивания
+     героев и толчка Насти — статичный кадр. */
+  .ep4-loc-road .ep4-bg,
+  .ep4-loc-road .ep4-actor,
+  #vn-overlay.ep4-mode.ep4-loc-road .vn-actor,
+  #vn-overlay.ep4-mode.ep4-loc-road.vn-nudge .vn-actor-nastya img {
+    animation: none !important;
+  }
+
+  /* Сцена 6 «Остановка»: без анимации отъезда такси — машина стоит на месте,
+     а после ремарки «Ребята выгружают вещи из машины…» (класс car-leaving)
+     сразу скрывается. */
+  .vn-stop-car-img {
+    animation: none !important;
+  }
+
+  #vn-overlay.car-leaving .vn-stop-car {
+    display: none;
+  }
+}
+
+/* ===== Эпизод 5 «Встреча ребят»: сцена 1 — место встречи возле берега =====
+   Фон — присланный «Пикниковый лагерь у озера» (assets/bg/ep5_meeting.png,
+   1672×941 RGB; третий сап на траве слева внизу дорисован
+   tools/ep5_third_sup.py). Слой #ep5-meet (z 45) и VN в режиме ep5-mode +
+   ep5-loc-meet используют ту же кадровую систему, что эпизод 4: кадр 1672×941
+   вписывается как cover (--ep5-fw / --ep5-fh / --ep5-fl / --ep5-ft),
+   персонажи позиционируются в процентах кадра: --ax — центр по X, --ay —
+   линия ступней, --ah — рост в % высоты кадра.
+   Восемь героев стоят двумя читаемыми группами (не кучей): слева впереди
+   пришедшие четверо — Ваня, Ира, Андрей, Настя (шаг 9.5% кадра, рост 39%,
+   z-index 2; между парами видны просветы), правее (центры групп разведены на
+   ~10% кадра, видимый просвет между силуэтами ≈1,5% ширины — ≈17 px на 1280) — уже
+   ждущие четверо: Максим, Вера, Данил, Альбина (шаг 9%, рост 33%, z-index 1,
+   ступни чуть выше — они стоят у рюкзаков/тропинки). Ира, Андрей и Настя
+   развёрнуты к собеседникам (scaleX(-1)); Ваня, Максим, Вера, Данил и
+   Альбина — как нарисованы. Максим и Данил — в разговорных стойках, но
+   позы разные: ep4/maxim_talk.png (рука за головой, открытая улыбка) и
+   ep4/danil_talk.png (улыбка с закрытыми глазами, большой палец вверх);
+   Вера стоит спокойно (ep4/vera_stand.png: очки, тёмные шорты, без застывшего
+   шага), Альбина стоит нейтрально (ep4/albina_stand.png, белый топ, чёрные
+   джинсовые шорты, длинные волнистые волосы): их легко различить.
+   Раскладки: десктоп/альбом (по умолчанию), портрет (max-aspect-ratio: 1/1,
+   кадр сдвинут на поляну --ep5-sh: 0.395, два ряда по четыре), низкий альбом
+   (max-height: 480px, кадр чуть вверх --ep5-sv: 0.7) и широкие экраны
+   21:9+ (--ep5-sv: 0.96). */
+.ep5-layer,
+#vn-overlay.ep5-mode {
+  --ep5-fw: max(100vw, 100vh * 1.776833);
+  --ep5-fh: calc(var(--ep5-fw) / 1.776833);
+  --ep5-sh: 0.5;
+  --ep5-sv: 0.5;
+  --ep5-fl: calc((100vw - var(--ep5-fw)) * var(--ep5-sh));
+  --ep5-ft: calc((100vh - var(--ep5-fh)) * var(--ep5-sv));
+}
+
+.ep5-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: #14161c;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.ep5-layer.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+
+.ep5-layer.instant {
+  transition: none !important;
+}
+
+.ep5-frame {
+  position: absolute;
+  left: var(--ep5-fl);
+  top: var(--ep5-ft);
+  width: var(--ep5-fw);
+  height: var(--ep5-fh);
+  /* Отдельный контекст наложения: предметы .ep5-decor с z-index 1..4
+     остаются внутри кадра и не перекрывают .ep5-group (герои на паузе
+     рисуются после .ep5-frame и потому выше предметов). */
+  z-index: 0;
+}
+
+.ep5-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Сцена 2, часть 1: три сапа на воде. Каждый сап — отдельная копия
+   вырезанной доски (assets/bg/ep5_sup_board.png, 1213×388 RGBA); --bx/--by —
+   центр доски в % кадра, --bw — ширина в % ширины кадра, --br — наклон,
+   --bz — слой. Доски лежат в слое #ep5-sup (не в .ep5-group) и остаются
+   видны во время диалога: девушки рисуются поверх VN в тех же точках. */
+.ep5-board {
+  position: absolute;
+  left: calc(var(--ep5-fl) + var(--ep5-fw) * var(--bx) / 100);
+  top: calc(var(--ep5-ft) + var(--ep5-fh) * var(--by) / 100);
+  width: calc(var(--ep5-fw) * var(--bw) / 100);
+  height: auto;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(var(--br, 0deg));
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: var(--bz, 1);
+  filter: drop-shadow(0 10px 10px rgba(8, 22, 48, 0.42));
+}
+
+.ep5-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 42%, rgba(16, 18, 24, 0) 58%, rgba(16, 18, 24, 0.2) 100%),
+    linear-gradient(180deg, rgba(16, 18, 24, 0.1) 0%, rgba(16, 18, 24, 0) 16%, rgba(16, 18, 24, 0) 76%, rgba(16, 18, 24, 0.28) 100%);
+}
+
+/* Группа персонажей на слое после сцены (.done); при открытом диалоге
+   (body.vn-active) скрыта — в диалоге их рисует VN в тех же точках кадра. */
+.ep5-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.ep5-layer.done .ep5-group {
+  opacity: 1;
+}
+
+body.vn-active .ep5-group {
+  opacity: 0;
+}
+
+/* Персонаж в кадре: якорь — середина линии ступней (--ax, --ay), рост — --ah %
+   высоты кадра. Одни и те же правила для слоя и для VN. */
+.ep5-actor,
+#vn-overlay.ep5-mode .vn-actor {
+  position: absolute;
+  left: calc(var(--ep5-fl) + var(--ep5-fw) * var(--ax) / 100);
+  top: calc(var(--ep5-ft) + var(--ep5-fh) * var(--ay) / 100);
+  right: auto;
+  bottom: auto;
+  height: calc(var(--ep5-fh) * var(--ah) / 100);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.ep5-actor {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 12px rgba(24, 18, 10, 0.36));
+}
+
+/* Ира, Андрей и Настя смотрят к середине группы (отзеркалены). */
+.ep5-ira,
+.ep5-andrey,
+.ep5-nastya {
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+
+/* --- Диалог эпизода 5 (#vn-overlay.ep5-mode + ep5-loc-meet) --- */
+#vn-overlay.ep5-mode #vn-stage {
+  overflow: visible;
+}
+
+#vn-overlay.ep5-mode .vn-box {
+  z-index: 5;
+}
+
+/* Четверо уже ждущих (Максим, Вера, Данил, Альбина) видны только в ep5-mode. */
+#vn-overlay .vn-actor-maksim,
+#vn-overlay .vn-actor-vera,
+#vn-overlay .vn-actor-danil,
+#vn-overlay .vn-actor-albina {
+  display: none;
+}
+
+#vn-overlay.ep5-mode .vn-actor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 1;
+  z-index: auto;
+}
+
+/* Сцена 2 «Переправа»: в части 1 в кадре только девушки (Вера, Альбина,
+   Настя, Ира), в частях 2–3 — только парни (Ваня, Андрей, Максим, Данил);
+   лишние четверо скрываются классами состава ep5-cast-girls / ep5-cast-guys.
+   В сцене 1 (без cast) видны все восемь. */
+#vn-overlay.ep5-mode.ep5-cast-girls .vn-actor-vanya,
+#vn-overlay.ep5-mode.ep5-cast-girls .vn-actor-andrey,
+#vn-overlay.ep5-mode.ep5-cast-girls .vn-actor-maksim,
+#vn-overlay.ep5-mode.ep5-cast-girls .vn-actor-danil,
+#vn-overlay.ep5-mode.ep5-cast-guys .vn-actor-ira,
+#vn-overlay.ep5-mode.ep5-cast-guys .vn-actor-nastya,
+#vn-overlay.ep5-mode.ep5-cast-guys .vn-actor-vera,
+#vn-overlay.ep5-mode.ep5-cast-guys .vn-actor-albina {
+  display: none;
+}
+
+#vn-overlay.ep5-mode .vn-actor-vanya,
+#vn-overlay.ep5-mode .vn-actor-ira {
+  aspect-ratio: 220 / 504;
+}
+
+#vn-overlay.ep5-mode .vn-actor-andrey,
+#vn-overlay.ep5-mode .vn-actor-nastya {
+  aspect-ratio: 246 / 504;
+}
+
+#vn-overlay.ep5-mode .vn-actor-maksim,
+#vn-overlay.ep5-mode .vn-actor-vera {
+  aspect-ratio: 360 / 504;
+}
+
+#vn-overlay.ep5-mode .vn-actor-danil,
+#vn-overlay.ep5-mode .vn-actor-albina {
+  aspect-ratio: 340 / 504;
+}
+
+#vn-overlay.ep5-mode .vn-actor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 12px rgba(24, 18, 10, 0.42));
+}
+
+#vn-overlay.ep5-mode #vn-actor-ira img,
+#vn-overlay.ep5-mode #vn-actor-andrey img,
+#vn-overlay.ep5-mode #vn-actor-nastya img {
+  transform: scaleX(-1);
+}
+
+/* Активный говорящий ярче, остальные семеро приглушены. */
+#vn-overlay.ep5-mode.who-ira .vn-actor:not(.vn-actor-ira),
+#vn-overlay.ep5-mode.who-vanya .vn-actor:not(.vn-actor-vanya),
+#vn-overlay.ep5-mode.who-andrey .vn-actor:not(.vn-actor-andrey),
+#vn-overlay.ep5-mode.who-nastya .vn-actor:not(.vn-actor-nastya),
+#vn-overlay.ep5-mode.who-maksim .vn-actor:not(.vn-actor-maksim),
+#vn-overlay.ep5-mode.who-danil .vn-actor:not(.vn-actor-danil),
+#vn-overlay.ep5-mode.who-vera .vn-actor:not(.vn-actor-vera),
+#vn-overlay.ep5-mode.who-albina .vn-actor:not(.vn-actor-albina) {
+  filter: brightness(0.74) saturate(0.9);
+}
+
+/* В эпизоде 5 Ира и Ваня тоже приглушаются как все (перекрываем старую
+   парную подсветку #vn-overlay.who-ira #vn-actor-vanya и наоборот). */
+#vn-overlay.ep5-mode.who-ira #vn-actor-vanya,
+#vn-overlay.ep5-mode.who-vanya #vn-actor-ira {
+  filter: brightness(0.74) saturate(0.9);
+}
+
+/* --- Координаты персонажей в % кадра 1672×941: десктоп / альбом ---
+   Две читаемые группы (не куча): центры групп разведены на ~10% кадра (Настя
+   45.5 → Максим 56), видимый просвет между силуэтами ≈1,5% ширины кадра
+   (≈17 px на 1280):
+   • слева впереди (пришедшие, z-index 2, рост 39%, шаг 9.5%): Ваня 17,
+     Ира 26.5, Андрей 36, Настя 45.5 — на траве левее подстилок, между
+     героями видны просветы, у каждого своя поза;
+   • правее (уже ждущие, z-index 1, рост 33%, шаг 9%, ступни чуть выше —
+     85.5–86%): Максим 56, Вера 65, Данил 74, Альбина 83 — на фоне рюкзаков,
+     подстилок и тропинки к воде; Максим (рука за головой) и Данил (большой
+     палец вверх) — в разных разговорных стойках, Вера стоит спокойно,
+     Альбина — нейтрально (белый топ и чёрные шорты): все хорошо различимы. */
+.ep5-loc-meet .ep5-vanya, #vn-overlay.ep5-loc-meet .vn-actor-vanya { --ax: 17; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-meet .ep5-ira, #vn-overlay.ep5-loc-meet .vn-actor-ira { --ax: 26.5; --ay: 96; --ah: 39; z-index: 2; }
+.ep5-loc-meet .ep5-andrey, #vn-overlay.ep5-loc-meet .vn-actor-andrey { --ax: 36; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-meet .ep5-nastya, #vn-overlay.ep5-loc-meet .vn-actor-nastya { --ax: 45.5; --ay: 96; --ah: 39; z-index: 2; }
+.ep5-loc-meet .ep5-maksim, #vn-overlay.ep5-loc-meet .vn-actor-maksim { --ax: 56; --ay: 85.5; --ah: 33; z-index: 1; }
+.ep5-loc-meet .ep5-vera, #vn-overlay.ep5-loc-meet .vn-actor-vera { --ax: 65; --ay: 86; --ah: 33; z-index: 1; }
+.ep5-loc-meet .ep5-danil, #vn-overlay.ep5-loc-meet .vn-actor-danil { --ax: 74; --ay: 85.5; --ah: 33; z-index: 1; }
+.ep5-loc-meet .ep5-albina, #vn-overlay.ep5-loc-meet .vn-actor-albina { --ax: 83; --ay: 86; --ah: 33; z-index: 1; }
+
+/* --- Сцена 2 «Переправа», часть 1 — «Берег с сапами» (ep5-loc-sup) ---
+   Три сапа на воде: 1 — слева дальше (Вера), 2 — справа дальше (Альбина),
+   3 — впереди по центру (Настя и Ира вдвоём). Доски — .ep5-board-1/2/3
+   в слое #ep5-sup, героини — в слое .ep5-group и в VN в тех же точках. */
+.ep5-loc-sup .ep5-board-1 { --bx: 25; --by: 49; --bw: 27; --br: -5deg; --bz: 1; }
+.ep5-loc-sup .ep5-board-2 { --bx: 71; --by: 41; --bw: 26; --br: 4deg; --bz: 1; }
+.ep5-loc-sup .ep5-board-3 { --bx: 49; --by: 69; --bw: 31; --br: -2deg; --bz: 3; }
+.ep5-loc-sup .ep5-vera, #vn-overlay.ep5-loc-sup .vn-actor-vera { --ax: 25.5; --ay: 51.5; --ah: 33; z-index: 2; }
+.ep5-loc-sup .ep5-albina, #vn-overlay.ep5-loc-sup .vn-actor-albina { --ax: 70.5; --ay: 43.5; --ah: 33; z-index: 2; }
+.ep5-loc-sup .ep5-ira, #vn-overlay.ep5-loc-sup .vn-actor-ira { --ax: 45.2; --ay: 72.2; --ah: 33.5; z-index: 4; }
+.ep5-loc-sup .ep5-nastya, #vn-overlay.ep5-loc-sup .vn-actor-nastya { --ax: 52.2; --ay: 72.2; --ah: 33.5; z-index: 4; }
+
+/* --- Сцена 2, часть 2 — «Тропинка к берегу» (ep5-loc-trail) ---
+   Четверо парней с вещами идут по тропинке (присланный фон ep5_trail.png):
+   Ваня 32.5, Андрей 42.5, Максим 52.8, Данил 63; рост 37.5–38%, ступни
+   94.0–95.4% — на песке, не на воде. --- */
+.ep5-loc-trail .ep5-vanya, #vn-overlay.ep5-loc-trail .vn-actor-vanya { --ax: 32.5; --ay: 94.6; --ah: 38; z-index: 2; }
+.ep5-loc-trail .ep5-andrey, #vn-overlay.ep5-loc-trail .vn-actor-andrey { --ax: 42.5; --ay: 95.4; --ah: 38; z-index: 3; }
+.ep5-loc-trail .ep5-maksim, #vn-overlay.ep5-loc-trail .vn-actor-maksim { --ax: 52.8; --ay: 94.0; --ah: 37.5; z-index: 1; }
+.ep5-loc-trail .ep5-danil, #vn-overlay.ep5-loc-trail .vn-actor-danil { --ax: 63.0; --ay: 94.9; --ah: 38; z-index: 2; }
+
+/* --- Сцена 2, часть 3 — «Новый участок берега» (ep5-loc-shore) ---
+   Присланный конечный берег (ep5_shore.png): парни вышли из тропинки и
+   стоят на песке у воды — Ваня 43, Андрей 51.3, Максим 59.6, Данил 67.9;
+   рост 38–39%, ступни 92.2–93.6% (на песке, не в воде). --- */
+.ep5-loc-shore .ep5-vanya, #vn-overlay.ep5-loc-shore .vn-actor-vanya { --ax: 43.0; --ay: 92.8; --ah: 39; z-index: 2; }
+.ep5-loc-shore .ep5-andrey, #vn-overlay.ep5-loc-shore .vn-actor-andrey { --ax: 51.3; --ay: 93.6; --ah: 39; z-index: 3; }
+.ep5-loc-shore .ep5-maksim, #vn-overlay.ep5-loc-shore .vn-actor-maksim { --ax: 59.6; --ay: 92.2; --ah: 38; z-index: 1; }
+.ep5-loc-shore .ep5-danil, #vn-overlay.ep5-loc-shore .vn-actor-danil { --ax: 67.9; --ay: 93.2; --ah: 38.5; z-index: 2; }
+
+/* --- Предметы на песке «Нового участка берега» (31.12.2026): три сапа,
+   мангал и три полотенца. Лежат внутри .ep5-frame в координатах кадра
+   1672×941: --dx/--dy — центр в % кадра, --dw — ширина в % ширины кадра,
+   --dr — наклон, --df — зеркало, --dz — порядок внутри кадра. Кадр
+   вписывается как cover, поэтому предметы едут и масштабируются вместе с
+   фоном; .ep5-group и VN-актёры рисуются поверх (z-index кадра ниже).
+   Слева у кромки воды — три сапа (копии ep5_sup_board.png: два у самой воды,
+   третий ближе к берегу, отзеркален). На песке левее группы (x ≈ 8–33%,
+   y ≈ 80–90%) — три больших полотенца (коралловое, бирюзовое и жёлтое в
+   клетку; ep5_shore_towel_a/b/c.png, tools/ep5_shore_decor.py) одним общим
+   ковриком внахлёст, как плед в прошлой сцене; они сдвинуты назад и влево,
+   чтобы парни на них не стояли (до Вани ≈ 5% кадра). Справа — мангал
+   (ep5_shore_grill.png). Верх мангала поднят выше кромки окна диалога,
+   поэтому он виден и во время реплик, и на паузе crossingDone. */
+.ep5-decor {
+  position: absolute;
+  left: calc(var(--dx) * 1%);
+  top: calc(var(--dy) * 1%);
+  width: calc(var(--dw) * 1%);
+  height: auto;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(var(--dr, 0deg)) scaleX(var(--df, 1));
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 5px 5px rgba(24, 18, 10, 0.34));
+  z-index: var(--dz, 1);
+}
+
+.ep5-shore-board-1 { --dx: 9.5; --dy: 69.5; --dw: 16.0; --dr: -7deg; --dz: 1; }
+.ep5-shore-board-2 { --dx: 16.5; --dy: 73.6; --dw: 16.0; --dr: 4deg; --dz: 2; }
+.ep5-shore-board-3 { --dx: 26.5; --dy: 64.5; --dw: 15.0; --dr: -4deg; --df: -1; --dz: 1; }
+.ep5-shore-grill { --dx: 82.5; --dy: 75.2; --dw: 9.6; --dz: 3; }
+.ep5-shore-towel-a { --dx: 13.0; --dy: 85.0; --dw: 10.2; --dr: -3deg; --dz: 4; }
+.ep5-shore-towel-b { --dx: 20.5; --dy: 84.8; --dw: 10.2; --dr: 1.5deg; --dz: 4; }
+.ep5-shore-towel-c { --dx: 28.0; --dy: 85.1; --dw: 10.2; --dr: -2deg; --df: -1; --dz: 4; }
+
+/* --- Портрет (телефон вертикально): кадр сдвинут на поляну (видно 29.2–55.2%
+   ширины кадра), восемь героев в два ряда по четыре: передние (Ваня, Ира,
+   Андрей, Настя; рост 24%, ступни 91%) и задние (Максим, Вера, Данил, Альбина;
+   рост 21.5%, ступни 81%) — головы задних выглядывают над передними, окно
+   диалога закрывает только ступни. --- */
+@media (max-aspect-ratio: 1/1) {
+  #vn-overlay.ep5-loc-meet, .ep5-layer.ep5-loc-meet { --ep5-sh: 0.395; }
+
+  .ep5-loc-meet .ep5-vanya, #vn-overlay.ep5-loc-meet .vn-actor-vanya { --ax: 32.6; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-meet .ep5-ira, #vn-overlay.ep5-loc-meet .vn-actor-ira { --ax: 37.8; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-meet .ep5-andrey, #vn-overlay.ep5-loc-meet .vn-actor-andrey { --ax: 43.0; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-meet .ep5-nastya, #vn-overlay.ep5-loc-meet .vn-actor-nastya { --ax: 48.2; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-meet .ep5-maksim, #vn-overlay.ep5-loc-meet .vn-actor-maksim { --ax: 34.9; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-meet .ep5-vera, #vn-overlay.ep5-loc-meet .vn-actor-vera { --ax: 40.1; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-meet .ep5-danil, #vn-overlay.ep5-loc-meet .vn-actor-danil { --ax: 45.3; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-meet .ep5-albina, #vn-overlay.ep5-loc-meet .vn-actor-albina { --ax: 50.5; --ay: 81; --ah: 21.5; z-index: 1; }
+
+  /* Сцена 2, «Берег с сапами»: окно 37–63% кадра (--ep5-sh: 0.5), три сапа
+     друг под другом (дальний — Вера, средний — Альбина, передний — Настя и
+     Ира), доски 22 / 22 / 25% ширины кадра — целиком в окне (x 562..937 px
+     при видимых 555..945 px), девушки ростом 20.5% кадра (≈173 px на 390×844). */
+  #vn-overlay.ep5-loc-sup, .ep5-layer.ep5-loc-sup { --ep5-sh: 0.5; }
+  .ep5-loc-sup .ep5-board-1 { --bx: 48.5; --by: 29.0; --bw: 22; --br: -4deg; --bz: 1; }
+  .ep5-loc-sup .ep5-board-2 { --bx: 51.5; --by: 45.8; --bw: 22; --br: 3deg; --bz: 1; }
+  .ep5-loc-sup .ep5-board-3 { --bx: 50.0; --by: 65.5; --bw: 25; --br: -2deg; --bz: 3; }
+  .ep5-loc-sup .ep5-vera, #vn-overlay.ep5-loc-sup .vn-actor-vera { --ax: 47.8; --ay: 30.8; --ah: 20.5; z-index: 2; }
+  .ep5-loc-sup .ep5-albina, #vn-overlay.ep5-loc-sup .vn-actor-albina { --ax: 51.3; --ay: 47.6; --ah: 20.5; z-index: 2; }
+  .ep5-loc-sup .ep5-ira, #vn-overlay.ep5-loc-sup .vn-actor-ira { --ax: 46.7; --ay: 67.5; --ah: 20.5; z-index: 4; }
+  .ep5-loc-sup .ep5-nastya, #vn-overlay.ep5-loc-sup .vn-actor-nastya { --ax: 52.2; --ay: 67.5; --ah: 20.5; z-index: 4; }
+
+  /* Сцена 2, «Тропинка к берегу»: окно 31–57% кадра (--ep5-sh: 0.42), парни
+     в ряд на тропинке, рост 25% кадра. */
+  #vn-overlay.ep5-loc-trail, .ep5-layer.ep5-loc-trail { --ep5-sh: 0.42; }
+  .ep5-loc-trail .ep5-vanya, #vn-overlay.ep5-loc-trail .vn-actor-vanya { --ax: 37.4; --ay: 88.8; --ah: 25; z-index: 2; }
+  .ep5-loc-trail .ep5-andrey, #vn-overlay.ep5-loc-trail .vn-actor-andrey { --ax: 42.2; --ay: 89.4; --ah: 25; z-index: 3; }
+  .ep5-loc-trail .ep5-maksim, #vn-overlay.ep5-loc-trail .vn-actor-maksim { --ax: 47.0; --ay: 88.2; --ah: 24.5; z-index: 1; }
+  .ep5-loc-trail .ep5-danil, #vn-overlay.ep5-loc-trail .vn-actor-danil { --ax: 51.8; --ay: 89.0; --ah: 25; z-index: 2; }
+
+  /* Сцена 2, «Новый участок берега»: окно 37–63% кадра (--ep5-sh: 0.5) —
+     песок и вода, парни на песке у воды, рост 25% кадра. */
+  #vn-overlay.ep5-loc-shore, .ep5-layer.ep5-loc-shore { --ep5-sh: 0.5; }
+  .ep5-loc-shore .ep5-vanya, #vn-overlay.ep5-loc-shore .vn-actor-vanya { --ax: 40.6; --ay: 88.6; --ah: 25; z-index: 2; }
+  .ep5-loc-shore .ep5-andrey, #vn-overlay.ep5-loc-shore .vn-actor-andrey { --ax: 45.5; --ay: 89.2; --ah: 25; z-index: 3; }
+  .ep5-loc-shore .ep5-maksim, #vn-overlay.ep5-loc-shore .vn-actor-maksim { --ax: 50.4; --ay: 88.0; --ah: 24.5; z-index: 1; }
+  .ep5-loc-shore .ep5-danil, #vn-overlay.ep5-loc-shore .vn-actor-danil { --ax: 55.3; --ay: 89.0; --ah: 25; z-index: 2; }
+
+  /* Предметы на песке в портрете (видно 37–63% ширины кадра): три сапа и
+     мангал — у кромки воды за головами парней (y 49–67%), три больших
+     полотенца — одним ковриком в нижней полосе песка под ступнями
+     (y 90–99%), поэтому все семь предметов видны и не прячутся за окном. */
+  .ep5-loc-shore .ep5-shore-board-1 { --dx: 42.7; --dy: 56.2; --dw: 9.4; --dr: -10deg; }
+  .ep5-loc-shore .ep5-shore-board-2 { --dx: 50.0; --dy: 52.8; --dw: 10.2; --dr: 3deg; }
+  .ep5-loc-shore .ep5-shore-board-3 { --dx: 57.3; --dy: 56.8; --dw: 9.2; --dr: 10deg; }
+  .ep5-loc-shore .ep5-shore-grill { --dx: 50.2; --dy: 58.5; --dw: 8.0; }
+  .ep5-loc-shore .ep5-shore-towel-a { --dx: 42.0; --dy: 95.2; --dw: 9.2; --dr: -2deg; }
+  .ep5-loc-shore .ep5-shore-towel-b { --dx: 50.0; --dy: 95.0; --dw: 9.2; --dr: 1deg; }
+  .ep5-loc-shore .ep5-shore-towel-c { --dx: 58.0; --dy: 95.3; --dw: 9.2; --dr: -1.5deg; }
+}
+
+/* --- Низкий альбом (телефон боком, max-height: 480px): кадр сдвинут вверх
+   (--ep5-sv: 0.7), ступни передних (ay 93.8) не обрезаны нижней кромкой. --- */
+@media (max-height: 480px) {
+  .ep5-layer,
+  #vn-overlay.ep5-mode {
+    --ep5-sv: 0.7;
+  }
+
+  .ep5-loc-meet .ep5-vanya, #vn-overlay.ep5-loc-meet .vn-actor-vanya { --ax: 17; --ay: 93.8; --ah: 39; }
+  .ep5-loc-meet .ep5-ira, #vn-overlay.ep5-loc-meet .vn-actor-ira { --ax: 26.5; --ay: 93.8; --ah: 39; }
+  .ep5-loc-meet .ep5-andrey, #vn-overlay.ep5-loc-meet .vn-actor-andrey { --ax: 36; --ay: 93.8; --ah: 39; }
+  .ep5-loc-meet .ep5-nastya, #vn-overlay.ep5-loc-meet .vn-actor-nastya { --ax: 45.5; --ay: 93.8; --ah: 39; }
+  .ep5-loc-meet .ep5-maksim, #vn-overlay.ep5-loc-meet .vn-actor-maksim { --ax: 56; --ay: 85.5; --ah: 33; }
+  .ep5-loc-meet .ep5-vera, #vn-overlay.ep5-loc-meet .vn-actor-vera { --ax: 65; --ay: 86; --ah: 33; }
+  .ep5-loc-meet .ep5-danil, #vn-overlay.ep5-loc-meet .vn-actor-danil { --ax: 74; --ay: 85.5; --ah: 33; }
+  .ep5-loc-meet .ep5-albina, #vn-overlay.ep5-loc-meet .vn-actor-albina { --ax: 83; --ay: 86; --ah: 33; }
+
+  /* Сцена 2 в низком альбоме: кадр сдвинут вверх (--ep5-sv: 0.7), поэтому
+     ступни парней подняты до 91.2–93.2% (видимая нижняя кромка кадра — 94.6%). */
+  .ep5-loc-sup .ep5-board-2 { --by: 43; }
+  .ep5-loc-sup .ep5-vera, #vn-overlay.ep5-loc-sup .vn-actor-vera { --ax: 25.5; --ay: 51.5; --ah: 33; z-index: 2; }
+  .ep5-loc-sup .ep5-albina, #vn-overlay.ep5-loc-sup .vn-actor-albina { --ax: 70.5; --ay: 47.5; --ah: 31; z-index: 2; }
+  .ep5-loc-sup .ep5-ira, #vn-overlay.ep5-loc-sup .vn-actor-ira { --ax: 45.2; --ay: 72.2; --ah: 33.5; z-index: 4; }
+  .ep5-loc-sup .ep5-nastya, #vn-overlay.ep5-loc-sup .vn-actor-nastya { --ax: 52.2; --ay: 72.2; --ah: 33.5; z-index: 4; }
+  .ep5-loc-trail .ep5-vanya, #vn-overlay.ep5-loc-trail .vn-actor-vanya { --ax: 32.5; --ay: 92.4; --ah: 37; }
+  .ep5-loc-trail .ep5-andrey, #vn-overlay.ep5-loc-trail .vn-actor-andrey { --ax: 42.5; --ay: 93.2; --ah: 37; }
+  .ep5-loc-trail .ep5-maksim, #vn-overlay.ep5-loc-trail .vn-actor-maksim { --ax: 52.8; --ay: 91.8; --ah: 36.5; }
+  .ep5-loc-trail .ep5-danil, #vn-overlay.ep5-loc-trail .vn-actor-danil { --ax: 63.0; --ay: 92.8; --ah: 37; }
+  .ep5-loc-shore .ep5-vanya, #vn-overlay.ep5-loc-shore .vn-actor-vanya { --ax: 43.0; --ay: 91.8; --ah: 38; }
+  .ep5-loc-shore .ep5-andrey, #vn-overlay.ep5-loc-shore .vn-actor-andrey { --ax: 51.3; --ay: 92.6; --ah: 38; }
+  .ep5-loc-shore .ep5-maksim, #vn-overlay.ep5-loc-shore .vn-actor-maksim { --ax: 59.6; --ay: 91.2; --ah: 37; }
+  .ep5-loc-shore .ep5-danil, #vn-overlay.ep5-loc-shore .vn-actor-danil { --ax: 67.9; --ay: 92.2; --ah: 37.5; }
+
+  /* В низком альбоме предметы «Нового участка берега» остаются на базовых
+     местах: кадр сдвинут вверх (--ep5-sv: 0.7), видимая нижняя кромка —
+     94.6%, а самый низкий предмет (полотенца на 85%) заканчивается на ~90.5%. */
+}
+
+/* --- Широкие экраны (21:9 и шире, высота > 480px): кадр 16:9 обрезается по
+   высоте — сдвигаем его вверх (--ep5-sv: 0.96), чтобы ступни героев (ay до 96%)
+   остались в кадре. --- */
+@media (min-aspect-ratio: 19/10) and (min-height: 481px) {
+  .ep5-layer,
+  #vn-overlay.ep5-mode {
+    --ep5-sv: 0.96;
+  }
+
+  /* Сцена 2, «Берег с сапами»: на 21:9+ кадр 16:9 выше экрана (fh ≈ 945 px
+     при 1680×720), поэтому для сапов кадр сдвигается умереннее (--ep5-sv:
+     0.6), а сапы и девушки чуть уменьшены и подняты: задние головы (Альбина)
+     не режутся сверху, передний сап и ноги Насти и Иры остаются выше окна
+     диалога. */
+  .ep5-layer.ep5-loc-sup,
+  #vn-overlay.ep5-loc-sup {
+    --ep5-sv: 0.6;
+  }
+  .ep5-loc-sup .ep5-board-1 { --by: 48; --bw: 25; }
+  .ep5-loc-sup .ep5-board-2 { --by: 40; --bw: 24; }
+  .ep5-loc-sup .ep5-board-3 { --by: 64.5; --bw: 29; }
+  .ep5-loc-sup .ep5-vera, #vn-overlay.ep5-loc-sup .vn-actor-vera { --ax: 25.5; --ay: 50; --ah: 30; }
+  .ep5-loc-sup .ep5-albina, #vn-overlay.ep5-loc-sup .vn-actor-albina { --ax: 70.5; --ay: 46; --ah: 29.5; }
+  .ep5-loc-sup .ep5-ira, #vn-overlay.ep5-loc-sup .vn-actor-ira { --ax: 45.2; --ay: 67.2; --ah: 29; }
+  .ep5-loc-sup .ep5-nastya, #vn-overlay.ep5-loc-sup .vn-actor-nastya { --ax: 52.2; --ay: 67.2; --ah: 29; }
+}
+
+/* #ep5-fade (z-index 206): задел на будущее — быстрое чёрное затемнение между
+   сценами эпизода 5 (CUT_FADE = 380 мс в js/episode5.js); в сцене 1 не
+   используется (единственная сцена, переход из эпизода 4 идёт через
+   #ep4-fade), лежит выше диалога (#vn-overlay, z 60) и слоёв (z 45), ниже
+   заставки #ep3-intro-overlay (z 210). */
+.ep5-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 206;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.38s ease, visibility 0s linear 0.38s;
+}
+
+.ep5-fade.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.38s ease, visibility 0s linear 0s;
+}
+
+.ep5-fade.instant {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep5-layer,
+  .ep5-group,
+  #ep5-fade {
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* ===== Подсказка «Поверните телефон» ===== */
+/* Видна только на телефоне в вертикальной ориентации: портрет + сенсорный ввод
+   (pointer: coarse, hover: none). На десктопе и в альбоме скрыта.
+   pointer-events: none — подсказка ничего не перехватывает (QA-прогоны и
+   случайные тапы проходят под ней), а при повороте телефона исчезает сама. */
+.rotate-hint {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 45% at 18% 12%, rgba(245, 140, 192, 0.22) 0%, transparent 70%),
+    radial-gradient(70% 45% at 84% 88%, rgba(124, 196, 255, 0.20) 0%, transparent 70%),
+    linear-gradient(165deg, #15131f 0%, #0d0c14 52%, #08080e 100%);
+}
+
+@media (orientation: portrait) and (pointer: coarse) and (hover: none) {
+  .rotate-hint {
+    display: flex;
+  }
+}
+
+.rotate-hint-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 420px;
+}
+
+.rotate-hint-art {
+  position: relative;
+  width: clamp(176px, 54vw, 250px);
+  aspect-ratio: 1 / 1;
+}
+
+.rotate-hint-ring {
+  position: absolute;
+  inset: 9%;
+  border: 2px dashed rgba(245, 140, 192, 0.38);
+  border-radius: 50%;
+  animation: rotateHintRing 18s linear infinite;
+}
+
+.rotate-hint-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #f58cc0;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(245, 140, 192, 0.55));
+}
+
+.rotate-hint-arc {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 0;
+  animation: rotateHintArrow 2.8s ease-in-out infinite;
+}
+
+.rotate-hint-head {
+  animation: rotateHintArrow 2.8s ease-in-out infinite;
+}
+
+.rotate-hint-arrow-b {
+  animation-delay: 1.4s;
+}
+
+.rotate-hint-phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  height: 46%;
+  margin: -23% 0 0 -13%;
+  border: 3px solid #fbc4de;
+  border-radius: 16%;
+  background: linear-gradient(160deg, #2b2438 0%, #17131f 100%);
+  box-shadow: 0 0 24px rgba(245, 140, 192, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: rotateHintPhone 3.2s ease-in-out infinite;
+}
+
+.rotate-hint-screen {
+  position: absolute;
+  inset: 11% 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  border-radius: 10%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, rgba(124, 196, 255, 0.10) 100%);
+}
+
+.rotate-hint-heart {
+  font-size: clamp(13px, 4.2vw, 20px);
+  line-height: 1;
+  animation: rotateHintHeart 1.6s ease-in-out infinite, rotateHintHeartTurn 3.2s ease-in-out infinite;
+}
+
+.rotate-hint-heart-a {
+  color: #ff6b9c;
+  text-shadow: 0 0 8px rgba(255, 107, 156, 0.8);
+}
+
+.rotate-hint-heart-b {
+  color: #7cc4ff;
+  text-shadow: 0 0 8px rgba(124, 196, 255, 0.8);
+  animation-delay: 0.8s, 0s;
+}
+
+.rotate-hint-title {
+  margin-top: 8px;
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  font-size: clamp(24px, 7.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #ffd9ea;
+  text-shadow: 0 0 20px rgba(245, 140, 192, 0.55), 0 2px 0 #4a2440;
+}
+
+.rotate-hint-sub {
+  margin-top: 10px;
+  max-width: 15em;
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  font-size: clamp(21px, 6vw, 30px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #c4e2ff;
+  text-shadow: 0 0 14px rgba(124, 196, 255, 0.35);
+}
+
+@keyframes rotateHintRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateHintPhone {
+  0%, 12% { transform: rotate(0deg); }
+  42%, 74% { transform: rotate(90deg); }
+  94%, 100% { transform: rotate(0deg); }
+}
+
+/* Телефон поворачивается на 90°, а сердечки на экране — на −90° (свойство
+   rotate поверх пульсации scale): в горизонтальной фазе они остаются
+   вертикальными, как на референсе. */
+@keyframes rotateHintHeartTurn {
+  0%, 12% { rotate: 0deg; }
+  42%, 74% { rotate: -90deg; }
+  94%, 100% { rotate: 0deg; }
+}
+
+@keyframes rotateHintArrow {
+  0%, 100% { opacity: 0.25; }
+  18%, 46% { opacity: 1; }
+  60% { opacity: 0.25; }
+}
+
+@keyframes rotateHintHeart {
+  0%, 100% { transform: scale(0.86); opacity: 0.7; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-hint-ring,
+  .rotate-hint-arc,
+  .rotate-hint-head,
+  .rotate-hint-heart {
+    animation: none !important;
+  }
+
+  .rotate-hint-phone {
+    animation: none !important;
+    transform: rotate(90deg);
+  }
+
+  .rotate-hint-heart {
+    animation: none !important;
+    rotate: -90deg;
   }
 }

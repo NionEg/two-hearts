@@ -8,6 +8,32 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="menu-active">
+  <!-- Подсказка «Поверните телефон»: показывается только на телефоне в вертикальной
+       ориентации (css: orientation: portrait + pointer: coarse + hover: none).
+       На десктопе и в горизонтальной ориентации скрыта; ничего не перехватывает
+       (pointer-events: none) и исчезает сама, как только телефон повернут. -->
+  <div id="rotate-hint" class="rotate-hint" role="status" aria-live="polite">
+    <div class="rotate-hint-card">
+      <div class="rotate-hint-art" aria-hidden="true">
+        <span class="rotate-hint-ring"></span>
+        <span class="rotate-hint-phone">
+          <span class="rotate-hint-screen">
+            <span class="rotate-hint-heart rotate-hint-heart-a">♥</span>
+            <span class="rotate-hint-heart rotate-hint-heart-b">♥</span>
+          </span>
+        </span>
+        <svg class="rotate-hint-arrows" viewBox="0 0 220 220" aria-hidden="true">
+          <path class="rotate-hint-arc rotate-hint-arrow-a" d="M177 63 A82 82 0 0 1 177 157"/>
+          <path class="rotate-hint-arc rotate-hint-arrow-b" d="M43 157 A82 82 0 0 1 43 63"/>
+          <path class="rotate-hint-head rotate-hint-arrow-a" d="M166 146 L177 157 L188 146"/>
+          <path class="rotate-hint-head rotate-hint-arrow-b" d="M32 74 L43 63 L54 74"/>
+        </svg>
+      </div>
+      <div class="rotate-hint-title">Поверните телефон</div>
+      <div class="rotate-hint-sub">Горизонтально игра выглядит красивее всего ♥</div>
+    </div>
+  </div>
+
   <!-- Главное меню (по макету two hearts): скрапбук с полароидами и кнопками.
        Музыка меню — assets/audio/two_hearts.mp3 (зациклена, см. js/menu.js). -->
   <div id="menu-screen" class="menu-screen no-stick" role="region" aria-label="Главное меню">
@@ -254,8 +280,13 @@
        507×337, 9 кадров по 160 мс; копия в assets/bg/src/). Показывается под
        чёрным затемнением (#ep3-fade) после сцены 4; диалог ep3_scene5 идёт в
        режиме rideMode (класс vn-ride у #vn-overlay: спрайты героев скрыты,
-       поверх гифки — только окно диалога). После сцены 5 гифка продолжает
-       идти, вверху слева — подпись «Поездка» (без подзаголовка, .no-sub). -->
+       поверх гифки — только окно диалога). С момента, когда экран стал чёрным
+       перед сценой 5, играет зацикленный «Sunny Drive» (assets/audio/
+       sunny_drive.mp3, N.audio.syncTrack(TRACK_RIDE) в afterRideFade()),
+       сменивший «Sunny Stroll». После сцены 5 гифка продолжает идти, вверху
+       слева — подпись «Поездка» (без подзаголовка, .no-sub) на паузу
+       SCENE_PAUSE, затем #ep3-fade и переход к сцене 6 «Остановка»
+       (#ep3-stop). -->
   <div id="ep3-ride" class="ep3-ride" aria-hidden="true">
     <div id="ep3-ride-frame" class="ep3-ride-frame">
       <img id="ep3-ride-bg" class="ep3-ride-bg" src="assets/bg/ep3_taxi_ride.gif" alt="" draggable="false">
@@ -271,10 +302,336 @@
     </div>
   </div>
 
-  <!-- Быстрое чёрное затемнение между сценами 3–5 эпизода 3 (js/episode3.js):
-       [Смена кадра] между «Ожиданием такси» и «Погрузкой вещей» и [Затемнение
-       экрана] перед «Поездкой». Лежит поверх диалога (#vn-overlay, z 60) и
-       фонов (z 45), но под заставкой #ep3-intro-overlay (z 210). -->
+  <!-- Сцена 6 эпизода 3 «Остановка» (js/episode3.js): присланная «Пиксельная
+       остановка в солнечный день» (assets/bg/ep3_bus_stop.png, 1672×941).
+       Показывается под чёрным затемнением #ep3-fade после подписи «Поездка»
+       (пауза SCENE_PAUSE = 1600 мс); в этот момент «Sunny Drive» сменяется
+       зацикленным «Sunny Arrival» (assets/audio/sunny_arrival.mp3). На фоне
+       идёт диалог ep3_scene6 в квартете (Ваня, Ира, Андрей, Настя); такси
+       #vn-stop-car внутри #vn-overlay стоит у остановки с первого кадра сцены
+       (без анимации подъезда) и уезжает влево на ремарке «Ребята выгружают
+       вещи из машины…». После сцены 6 остановка остаётся с подписью
+       «Остановка» (без подзаголовка, .no-sub) и квартетом в позах последней
+       ремарки (.ep3-stop-group). -->
+  <div id="ep3-stop" class="ep3-stop" aria-hidden="true">
+    <div id="ep3-stop-frame" class="ep3-stop-frame">
+      <img id="ep3-stop-bg" class="ep3-stop-bg" src="assets/bg/ep3_bus_stop.png" alt="" draggable="false">
+    </div>
+    <div class="ep3-stop-shade" aria-hidden="true"></div>
+    <div class="ep3-stop-group" aria-hidden="true">
+      <div class="ep3-stop-pair ep3-stop-pair-left">
+        <img class="ep3-stop-actor ep3-stop-vanya" src="assets/dialog/ep3/vanya_7.png" alt="" draggable="false">
+        <img class="ep3-stop-actor ep3-stop-ira" src="assets/dialog/ep3/ira_7.png" alt="" draggable="false">
+      </div>
+      <div class="ep3-stop-pair ep3-stop-pair-right">
+        <img class="ep3-stop-actor ep3-stop-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+        <img class="ep3-stop-actor ep3-stop-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      </div>
+    </div>
+    <div id="ep3-stop-caption" class="ep2-caption ep3-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep3-stop-caption-title" class="ep2-caption-title">Остановка</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep3-stop-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===== Эпизод 4 «Поход в «Пятёрочку»» + дорога к месту встречи (js/episode4.js, js/content/dialog4.js) =====
+       Шесть локаций: пять по присланным фонам 1672×941 (assets/bg/ep4_store_*.png, копии
+       в assets/bg/src/): entrance — вход в «Пятёрочку» (сцены 1 и 6), hall — общий
+       зал с акциями, veg — овощи и фрукты, coal — отдел с углём, cash — зона касс
+       и выхода; и road — дорога после магазина (assets/bg/ep4_road.png 1672×941,
+       сцена 7 «По дороге к месту встречи»). Показываются под чёрным затемнением
+       (#ep3-fade из финала эпизода 3 и #ep4-fade между сценами); диалог
+       (#vn-overlay, z 60) идёт поверх слоёв (z 45). На каждом слое — фон в кадре
+       1672×941 (.ep4-frame, cover-вписывание), лёгкая виньетка, группа персонажей
+       .ep4-group (видна после сцены, класс .done; при открытом диалоге скрыта —
+       body.vn-active) и подпись локации (.ep2-caption.no-sub). Персонажи стоят в
+       процентах кадра (--ax — центр по X, --ay — линия ступней по Y, --ah — рост;
+       css/style.css): ноги на полу/проходе/дороге, а не на стендах. В группе — те
+       же летние спрайты, что в эпизоде 3 (assets/dialog/ep3/): на входе, в общем
+       зале, у касс и на дороге — все четверо (vanya_0, ira_1, andrey_1, nastya_1),
+       в овощном отделе — только Ира и Настя, у угля — только Ваня и Андрей.
+       На дороге (эпизод 4, сцена 7) фон медленно плывёт, фигурки слегка
+       покачиваются в такт шагам; анимации отключаются в prefers-reduced-motion. -->
+  <div id="ep4-entrance" class="ep4-layer ep4-loc ep4-loc-entrance" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_store_entrance.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-entrance-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-entrance-caption-title" class="ep2-caption-title">Вход в «Пятёрочку»</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-entrance-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <div id="ep4-hall" class="ep4-layer ep4-loc ep4-loc-hall" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_store_hall.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-hall-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-hall-caption-title" class="ep2-caption-title">Общий зал</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-hall-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <div id="ep4-veg" class="ep4-layer ep4-loc ep4-loc-veg" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_store_veg.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-veg-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-veg-caption-title" class="ep2-caption-title">Овощной отдел</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-veg-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <div id="ep4-coal" class="ep4-layer ep4-loc ep4-loc-coal" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_store_coal.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-coal-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-coal-caption-title" class="ep2-caption-title">Отдел с углём</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-coal-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <div id="ep4-cash" class="ep4-layer ep4-loc ep4-loc-cash" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_store_cash.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-cash-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-cash-caption-title" class="ep2-caption-title">Касса</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-cash-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <div id="ep4-road" class="ep4-layer ep4-loc ep4-loc-road" aria-hidden="true">
+    <div class="ep4-frame"><img class="ep4-bg" src="assets/bg/ep4_road.png" alt="" draggable="false"></div>
+    <div class="ep4-shade" aria-hidden="true"></div>
+    <div class="ep4-group" aria-hidden="true">
+      <img class="ep4-actor ep4-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep4-actor ep4-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep4-road-caption" class="ep2-caption ep4-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep4-road-caption-title" class="ep2-caption-title">По дороге к месту встречи</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep4-road-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Быстрое чёрное затемнение между сценами эпизода 4 (js/episode4.js):
+       [Смена кадра] после паузы SCENE_PAUSE = 1600 мс (после сцены 6 «Возле
+       магазина» — ROAD_PAUSE = 1800 мс) на подписи локации; перед сценой 7
+       «По дороге к месту встречи» под этим затемнением включается «Sunny
+       Arrival». Лежит выше диалога (#vn-overlay, z 60) и слоёв локаций (z 45),
+       ниже заставки (#ep3-intro-overlay, z 210); длительность — CUT_FADE =
+       380 мс. -->
+  <div id="ep4-fade" class="ep4-fade" aria-hidden="true"></div>
+
+  <!-- ===== Эпизод 5 «Встреча ребят» (js/episode5.js, js/content/dialog5.js) =====
+       Сцена 1 «Встреча ребят»: место встречи возле берега — присланный фон
+       «Пикниковый лагерь у озера» (assets/bg/ep5_meeting.png, 1672×941 RGB;
+       третий сап на траве слева внизу дорисован tools/ep5_third_sup.py —
+       по сценарию сапов три: два арендовали Данил с Максимом, свой взял Ваня).
+       Показывается из финала эпизода 4 (подпись «По дороге к месту встречи» и
+       группа на дороге, фаза walkDone): пауза NEXT_PAUSE = 1800 мс → чёрное
+       затемнение #ep4-fade (CUT_FADE = 380 мс) → под чёрным экраном дорога
+       сменяется местом встречи (#ep5-meet.show), затемнение тает, «Sunny
+       Arrival» продолжает звучать без смены трека и открывается ep5_scene1.
+       На слое: фон в кадре 1672×941 (.ep5-frame, cover-вписывание, как у ep4),
+       лёгкая виньетка, группа из восьми героев .ep5-group в тех же точках
+       кадра, что и актёры в диалоге (--ax — центр по X, --ay — линия ступней,
+       --ah — рост): две читаемые группы (центры разведены на ~10% кадра,
+       видимый просвет ≈1,5% ширины) — слева впереди
+       пришедшие Ваня, Ира, Андрей, Настя (ep3/vanya_0, ira_1, andrey_1,
+       nastya_1; Ира, Андрей и Настя развёрнуты к середине), правее уже ждущие
+       Максим, Вера, Данил, Альбина (ep4/maxim_talk — разговорная стойка,
+       рука за головой и улыбка; ep4/vera_stand — стоит спокойно, без
+       застывшего шага, в очках и тёмных шортах, чтобы не путать с Альбиной;
+       ep4/danil_talk — разговорная стойка, улыбка с закрытыми глазами и
+       большой палец вверх, не как у Максима; ep4/albina_stand —
+       нейтральная, белый топ и чёрные джинсовые шорты, длинные волнистые
+       волосы).
+       После сцены — подпись «Место встречи возле берега» (.ep2-caption.
+       ep5-caption.no-sub, без подзаголовка) и группа на паузе NEXT_PAUSE =
+       1800 мс; в диалоге группа скрыта (body.vn-active), героев рисует VN в
+       режиме ep5-mode + ep5-loc-meet. Затем #ep5-fade (CUT_FADE = 380 мс) и
+       сцена 2 «Переправа»: #ep5-sup («Берег с сапами», девушки на трёх
+       сапах) → #ep5-trail («Тропинка к берегу», четверо парней) → #ep5-shore
+       («Новый участок берега», парни у воды; финал crossingDone). Между
+       под-сценами — пауза SCENE_PAUSE = 1600 мс и то же затемнение #ep5-fade. -->
+  <div id="ep5-meet" class="ep5-layer ep5-loc ep5-loc-meet" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-meet-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-meet-caption-title" class="ep2-caption-title">Место встречи возле берега</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-meet-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 2 «Переправа», часть 1 «Берег с сапами» (js/episode5.js):
+       вода — процедурный пиксельный фон assets/bg/ep5_sup_water.png
+       (tools/ep5_crossing.py), три сапа — вырезанная из присланного
+       «Сап на воде» доска assets/bg/ep5_sup_board.png (три копии .ep5-board-1/2/3
+       с CSS-координатами --bx/--by/--bw/--br): Вера на первом, Альбина на
+       втором, Настя и Ира вдвоём на третьем. Доски остаются видны и во время
+       диалога (девушек рисует VN в том же кадре); группа .ep5-group — для
+       финального кадра подписи «Берег с сапами». -->
+  <div id="ep5-sup" class="ep5-layer ep5-loc ep5-loc-sup" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_sup_water.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <img class="ep5-board ep5-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <img class="ep5-board ep5-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <img class="ep5-board ep5-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-sup-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-sup-caption-title" class="ep2-caption-title">Берег с сапами</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-sup-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 2 «Переправа», часть 2 «Тропинка к берегу» (js/episode5.js):
+       присланный фон assets/bg/ep5_trail.png (1672×941), в кадре только
+       парни: Ваня, Андрей, Максим и Данил (VN ep5-mode + ep5-cast-guys +
+       ep5-loc-trail). После сцены — подпись «Тропинка к берегу». -->
+  <div id="ep5-trail" class="ep5-layer ep5-loc ep5-loc-trail" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_trail.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-trail-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-trail-caption-title" class="ep2-caption-title">Тропинка к берегу</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-trail-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 2 «Переправа», часть 3 «Новый участок берега» (js/episode5.js):
+       присланный конечный берег assets/bg/ep5_shore.png (1672×941, исходник
+       assets/bg/src/ep5_shore_source.png). Четверо парней выходят к воде и
+       ищут место для вещей; после сцены — подпись «Новый участок берега» и
+       фаза crossingDone (девушки на сапах приплывают в следующей сцене).
+       На песке — 3 сапа у кромки воды слева (три копии
+       assets/bg/ep5_sup_board.png), 3 больших полотенца одним ковриком на
+       песке левее парней (assets/bg/ep5_shore_towel_a/b/c.png, чтобы ребята
+       на них не стояли) и мангал справа (assets/bg/ep5_shore_grill.png,
+       tools/ep5_shore_decor.py); позиции — в % кадра (css/style.css,
+       .ep5-shore-*), предметы лежат под героями (z-index внутри .ep5-frame). -->
+  <div id="ep5-shore" class="ep5-layer ep5-loc ep5-loc-shore" aria-hidden="true">
+    <div class="ep5-frame">
+      <img class="ep5-bg" src="assets/bg/ep5_shore.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-board ep5-shore-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-grill" src="assets/bg/ep5_shore_grill.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-a" src="assets/bg/ep5_shore_towel_a.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-b" src="assets/bg/ep5_shore_towel_b.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-shore-towel ep5-shore-towel-c" src="assets/bg/ep5_shore_towel_c.png" alt="" draggable="false">
+    </div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-shore-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-shore-caption-title" class="ep2-caption-title">Новый участок берега</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-shore-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Быстрое чёрное затемнение эпизода 5 (js/episode5.js): CUT_FADE = 380 мс,
+       как у #ep4-fade; лежит выше диалога (#vn-overlay, z 60) и слоёв (z 45),
+       ниже заставки #ep3-intro-overlay (z 210). -->
+  <div id="ep5-fade" class="ep5-fade" aria-hidden="true"></div>
+
+  <!-- Быстрое чёрное затемнение между сценами 3–6 эпизода 3 (js/episode3.js):
+       [Смена кадра] между «Ожиданием такси» и «Погрузкой вещей», [Затемнение
+       экрана] перед «Поездкой» и перед «Остановкой». Лежит поверх диалога
+       (#vn-overlay, z 60) и фонов (z 45), но под заставкой #ep3-intro-overlay
+       (z 210). -->
   <div id="ep3-fade" class="ep3-fade" aria-hidden="true"></div>
 
   <div id="app">
@@ -335,6 +692,27 @@
           <img id="vn-img-nastya" alt="" draggable="false">
         </div>
       </div>
+      <!-- Эпизод 5 «Встреча ребят» (класс ep5-mode + ep5-loc-meet у #vn-overlay):
+           ещё четверо героев — уже ждущие на месте встречи возле берега Максим,
+           Вера, Данил и Альбина. Одиночные спрайты из assets/dialog/ep4/
+           (у Максима — рука за головой и улыбка, у Данила — улыбка и большой
+           палец вверх: позы разные; у Веры — vera_stand.png, у Альбины —
+           albina_stand.png; в vn.js — story.meetFrames), в остальных сценах
+           слоты скрыты (CSS). -->
+      <div id="vn-pair-meet" class="vn-pair vn-pair-meet" aria-hidden="true">
+        <div id="vn-actor-maksim" class="vn-actor vn-actor-maksim">
+          <img id="vn-img-maksim" alt="" draggable="false">
+        </div>
+        <div id="vn-actor-vera" class="vn-actor vn-actor-vera">
+          <img id="vn-img-vera" alt="" draggable="false">
+        </div>
+        <div id="vn-actor-danil" class="vn-actor vn-actor-danil">
+          <img id="vn-img-danil" alt="" draggable="false">
+        </div>
+        <div id="vn-actor-albina" class="vn-actor vn-actor-albina">
+          <img id="vn-img-albina" alt="" draggable="false">
+        </div>
+      </div>
       <div id="vn-actor-action" class="vn-actor vn-actor-action" aria-hidden="true">
         <img id="vn-img-action" alt="" draggable="false">
       </div>
@@ -368,6 +746,17 @@
            (desktop/портрет/альбом). -->
       <div id="vn-car" class="vn-car" aria-hidden="true">
         <img id="vn-img-car" class="vn-car-img" src="assets/bg/ep3_taxi_car.png" alt="" draggable="false">
+      </div>
+      <!-- Сцена 6 «Остановка» (scene.stopCarMode → класс vn-stopcar у #vn-overlay):
+           то же вырезанное жёлтое такси «Яндекс Такси» с открытым багажником
+           (assets/bg/ep3_taxi_car.png, 1669×942 RGBA), но ПОД спрайтами героев
+           (.vn-pair в режиме vn-stopcar — z-index 2) и над фоном остановки:
+           машина стоит у остановки с первого кадра сцены (без анимации
+           подъезда), сдвинута ближе к зрителю (низ скрыт за окном диалога) и
+           на ремарке «Ребята выгружают вещи из машины…» уезжает влево
+           (класс car-leaving → vnStopCarOut, js/episode3.js: leaveStopCar()). -->
+      <div id="vn-stop-car" class="vn-stop-car" aria-hidden="true">
+        <img id="vn-img-stop-car" class="vn-stop-car-img" src="assets/bg/ep3_taxi_car.png" alt="" draggable="false">
       </div>
     </div>
     <div id="vn-box" class="vn-box">
@@ -415,6 +804,8 @@
   <script src="js/content/dialog.js"></script>
   <script src="js/content/dialog2.js"></script>
   <script src="js/content/dialog3.js"></script>
+  <script src="js/content/dialog4.js"></script>
+  <script src="js/content/dialog5.js"></script>
   <script src="js/content/quests.js"></script>
   <script src="js/save.js"></script>
   <script src="js/input.js"></script>
@@ -425,6 +816,8 @@
   <script src="js/menu.js"></script>
   <script src="js/episode2.js"></script>
   <script src="js/episode3.js"></script>
+  <script src="js/episode4.js"></script>
+  <script src="js/episode5.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

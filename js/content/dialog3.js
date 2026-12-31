@@ -3,13 +3,14 @@
 
   const N = (window.NASH2026 = window.NASH2026 || {});
 
-  // Сюжетный диалог эпизода 3 «Лето»: сцены 1–5 по «Диалог/Episode 3/scene 1..5.txt»:
+  // Сюжетный диалог эпизода 3 «Лето»: сцены 1–6 по «Диалог/Episode 3/scene 1..6.txt»:
   //   сцена 1 «Дом» (43 реплики), сцена 2 «Встреча у метро» (22 реплики +
   //   5 ремарок), сцена 3 «Ожидание такси» (15 реплик + 4 ремарки),
   //   сцена 4 «Погрузка вещей» (9 реплик + 6 ремарок, carMode — машина
-  //   поверх спрайтов, Андрей за такси) и сцена 5 «Поездка»
+  //   поверх спрайтов, Андрей за такси), сцена 5 «Поездка»
   //   (4 реплики + 2 ремарки, rideMode — без спрайтов героев, на фоне
-  //   анимированной поездки в такси).
+  //   анимированной поездки в такси) и сцена 6 «Остановка» (22 реплики +
+  //   4 ремарки, stopCarMode — такси у остановки, уезжает по fx: "carLeave").
   //
   // Сцена 1 «Дом»:
   //   • Фон сцены — карта «Уютная пиксельная спальня с медалями»
@@ -117,6 +118,30 @@
   //     Позы/mood у строк всё же заданы (0..7 и 0..5) — на случай отладки;
   //     friends: true на ремарке 0. После сцены 5 на фоне гифки остаётся
   //     подпись «Поездка» (без подзаголовка, .no-sub).
+  //
+  // Сцена 6 «Остановка» (ep3_scene6, 26 строк: 22 реплики + 4 ремарки; текст —
+  // «Диалог/Episode 3/scene 6.txt», дословно из присланного сценария
+  // «Сцена_Остановка.txt» с шапкой «СЦЕНА 6. ОСТАНОВКА»):
+  //   • Фон — присланная «Пиксельная остановка в солнечный день»
+  //     (assets/bg/ep3_bus_stop.png, 1672×941), слой #ep3-stop.
+  //   • Тот же квартет (summerMode + quartetMode); friends: true на ремарке 0
+  //     «Машина останавливается возле остановки…» — все четверо на сцене с
+  //     первой строки.
+  //   • stopCarMode: true → класс vn-stopcar у #vn-overlay: поверх фона, но ПОД
+  //     спрайтами героев, показывается вырезанное жёлтое такси с открытым
+  //     багажником (#vn-stop-car, assets/bg/ep3_taxi_car.png). Машина стоит у
+  //     остановки с первого кадра сцены (без анимации подъезда; сдвинута ближе
+  //     к зрителю — низ скрыт за окном диалога) и на ремарке 5 «Ребята
+  //     выгружают вещи из машины. Ваня достаёт телефон и набирает Максима.»
+  //     (fx: "carLeave") уезжает влево (vnStopCarOut, js/episode3.js:
+  //     leaveStopCar()) — до конца сцены её нет.
+  //   • Телефонный звонок Максиму — строки 5–18 (ремарка «Ваня достаёт
+  //     телефон…» … ремарка «Ваня завершает звонок и убирает телефон.»): у Вани
+  //     поле vanya: "vanya_phone.png" (как в сцене 2); на строках 19+ снова
+  //     vanya_<mood>.png. Максим — who: "maksim", имя «Максим», цвет #ffc857.
+  //   • После сцены 6 — подпись «Остановка» (без подзаголовка, .no-sub) на
+  //     фоне остановки; внизу — квартет в позах последней ремарки; саундтрек
+  //     сцены — зацикленный «Sunny Arrival» (assets/audio/sunny_arrival.mp3).
 
   const scenes = [
     {
@@ -283,6 +308,52 @@
         { kind: "talk", who: "ira", mood: 6, text: "Да, самое интересное ещё впереди.", andrey: 1, nastya: 1 },
         { kind: "action", text: "Машина трогается с места. За окном начинают проплывать городские улицы.", mood: 4, andrey: 1, nastya: 1 }
       ]
+    },
+    {
+      id: "ep3_scene6",
+      label: "Остановка",
+      place: "Остановка",
+      summerMode: true,
+      quartetMode: true,
+      // Сцена 6 «Остановка»: пиксельная остановка в солнечный день (#ep3-stop),
+      // квартет Ваня/Ира + Андрей/Настя и такси с открытым багажником
+      // (#vn-stop-car, stopCarMode → класс vn-stopcar): стоит у остановки с
+      // первого кадра сцены (низ скрыт за окном диалога) и уезжает влево по
+      // хуку fx: "carLeave" на ремарке 5 «Ребята выгружают вещи из машины.
+      // Ваня достаёт телефон и набирает Максима.» (js/episode3.js: leaveStopCar()).
+      // Звонок Максиму — строки 5–18: у Вани vanya_phone.png, Максим говорит
+      // в трубке (who: maksim, имя «Максим», цвет #ffc857). После сцены 6 —
+      // подпись «Остановка» и квартет на фоне остановки.
+      stopCarMode: true,
+      nextToast: "Остановка",
+      lines: [
+        { kind: "action", text: "Машина останавливается возле остановки. Ребята выходят из неё и начинают доставать вещи из багажника.", mood: 0, andrey: 0, nastya: 0, friends: true },
+        { kind: "talk", who: "andrey", mood: 4, text: "Ну всё, приехали.", andrey: 2, nastya: 1 },
+        { kind: "talk", who: "nastya", mood: 4, text: "Наконец-то!", andrey: 1, nastya: 2 },
+        { kind: "talk", who: "ira", mood: 6, text: "Так, а куда всё это складывать?", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Пока сюда поставим. Сейчас разберёмся.", andrey: 1, nastya: 1 },
+        { kind: "action", text: "Ребята выгружают вещи из машины. Ваня достаёт телефон и набирает Максима.", mood: 0, vanya: "vanya_phone.png", fx: "carLeave", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 0, text: "Алло?", vanya: "vanya_phone.png", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Макс, привет. Мы уже приехали.", vanya: "vanya_phone.png", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 1, text: "О, отлично! Вы где сейчас?", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Да вот, на остановке стоим, вещи выгрузили.", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 4, text: "Слушай, тут небольшая проблема…", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 4, text: "Какая ещё проблема?", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 4, text: "Мы уголь не купили. И овощи тоже забыли.", vanya: "vanya_phone.png", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 4, text: "Серьёзно?", vanya: "vanya_phone.png", andrey: 3, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 4, text: "Ага. Можете по пути зайти в «Пятёрочку»? Купить уголь и овощи.", vanya: "vanya_phone.png", andrey: 3, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Ладно, без проблем. Сейчас зайдём.", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "maksim", mood: 1, text: "Спасибо! Тогда ждём вас.", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Давай, скоро будем.", vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "action", text: "Ваня завершает звонок и убирает телефон.", mood: 0, vanya: "vanya_phone.png", andrey: 1, nastya: 1 },
+        { kind: "talk", who: "ira", mood: 4, text: "Ну что там?", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "У нас небольшое дополнительное задание. Надо зайти в «Пятёрочку».", andrey: 3, nastya: 3 },
+        { kind: "talk", who: "andrey", mood: 4, text: "А что купить?", andrey: 2, nastya: 1 },
+        { kind: "talk", who: "vanya", mood: 1, text: "Уголь и овощи. Максим сказал, что они забыли их купить.", andrey: 0, nastya: 1 },
+        { kind: "talk", who: "nastya", mood: 4, text: "Ну, значит, сначала магазин, потом отдых.", andrey: 1, nastya: 2 },
+        { kind: "talk", who: "ira", mood: 6, text: "Главное, чтобы больше ничего не забыли.", andrey: 5, nastya: 1 },
+        { kind: "action", text: "Ребята собирают вещи и начинают обсуждать, кто пойдёт за покупками.", mood: 7, andrey: 1, nastya: 1 }
+      ]
     }
   ];
 
@@ -332,7 +403,7 @@
       andrey_phone: { name: "Андрей (по телефону)", color: "#8ee6a2" },
       nastya: { name: "Настя", color: "#c79bff" }
     },
-    order: ["ep3_scene1", "ep3_scene2", "ep3_scene3", "ep3_scene4", "ep3_scene5"],
+    order: ["ep3_scene1", "ep3_scene2", "ep3_scene3", "ep3_scene4", "ep3_scene5", "ep3_scene6"],
     scenes: scenes,
     moodFrames: moodFrames,
     friendsFrames: friendsFrames,

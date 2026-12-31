@@ -32,6 +32,12 @@
     vanyaImg: '',
     andreyImg: '',
     nastyaImg: '',
+    // Эпизод 5 «Встреча ребят»: уже ждущие на месте встречи (статичные
+    // одиночные спрайты из assets/dialog/ep4/, см. dialog5.js meetFrames).
+    maksimImg: '',
+    danilImg: '',
+    veraImg: '',
+    albinaImg: '',
     els: null,
     story: null,
     doneCb: null,
@@ -68,11 +74,21 @@
         actorVanya: byId('vn-actor-vanya'),
         actorAndrey: byId('vn-actor-andrey'),
         actorNastya: byId('vn-actor-nastya'),
+        // Эпизод 5 «Встреча ребят»: ещё четверо героев (Максим, Вера, Данил,
+        // Альбина) — слоты .vn-actor-maksim / -vera / -danil / -albina.
+        actorMaksim: byId('vn-actor-maksim'),
+        actorVera: byId('vn-actor-vera'),
+        actorDanil: byId('vn-actor-danil'),
+        actorAlbina: byId('vn-actor-albina'),
         actorAction: byId('vn-actor-action'),
         iraImg: byId('vn-img-ira'),
         vanyaImg: byId('vn-img-vanya'),
         andreyImg: byId('vn-img-andrey'),
         nastyaImg: byId('vn-img-nastya'),
+        maksimImg: byId('vn-img-maksim'),
+        veraImg: byId('vn-img-vera'),
+        danilImg: byId('vn-img-danil'),
+        albinaImg: byId('vn-img-albina'),
         actionImg: byId('vn-img-action'),
         // Эпизод 3, сцена 1: полароид фото-момента (#vn-summer-photo) —
         // показывается классом photo-mode на оверлее (поле snapshot реплики).
@@ -95,7 +111,9 @@
       };
       if (!els.overlay) return;
 
-      [els.iraImg, els.vanyaImg, els.andreyImg, els.nastyaImg, els.actionImg, els.summerPhotoImg].forEach(function (img) {
+      [els.iraImg, els.vanyaImg, els.andreyImg, els.nastyaImg,
+        els.maksimImg, els.veraImg, els.danilImg, els.albinaImg,
+        els.actionImg, els.summerPhotoImg].forEach(function (img) {
         if (!img) return;
         img.addEventListener('load', function () { img.style.visibility = 'visible'; });
         img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
@@ -162,6 +180,19 @@
           (ff[k] || []).forEach(function (f) { load(base + f); });
         });
       }
+      // Эпизод 5: статичные фигуры уже ждущих (meetFrames) и возможные
+      // пофильмовые переопределения полей maksim/danil/vera/albina.
+      const mf5 = story && story.meetFrames;
+      if (mf5) {
+        ['maksim', 'vera', 'danil', 'albina'].forEach(function (k) {
+          if (mf5[k]) load(base + mf5[k]);
+        });
+      }
+      (scene.lines || []).forEach(function (line) {
+        ['maksim', 'vera', 'danil', 'albina'].forEach(function (k) {
+          if (line[k]) load(base + line[k]);
+        });
+      });
     },
 
     firstSolo: function (scene, who) {
@@ -212,6 +243,12 @@
       this.vanyaImg = this.firstSolo(scene, 'vanya') || '';
       this.andreyImg = '';
       this.nastyaImg = '';
+      // Эпизод 5 «Встреча ребят»: статичные фигуры уже ждущих (meetFrames).
+      const mf5 = story && story.meetFrames ? story.meetFrames : null;
+      this.maksimImg = (mf5 && mf5.maksim) || '';
+      this.veraImg = (mf5 && mf5.vera) || '';
+      this.danilImg = (mf5 && mf5.danil) || '';
+      this.albinaImg = (mf5 && mf5.albina) || '';
       this.preload(scene);
 
       // Мир за оверлеем: камера на локацию сцены, пара замирает, ввод очищен.
@@ -249,8 +286,50 @@
       // #vn-car (#vn-img-car, assets/bg/ep3_taxi_car.png) лежит поверх спрайтов
       // героев, но под окном диалога (#vn-box) — Андрей стоит за машиной.
       el.overlay.classList.toggle('vn-car', !!scene.carMode);
+      // Эпизод 3, сцена 6 «Остановка» (scene.stopCarMode): вырезанное такси
+      // #vn-stop-car (#vn-img-stop-car, assets/bg/ep3_taxi_car.png) стоит за
+      // героями (класс vn-stopcar; .vn-pair получает z-index 2); класс
+      // car-leaving добавляет js/episode3.js по хуку fx: "carLeave" — машина
+      // уезжает влево (CSS vnStopCarOut).
+      el.overlay.classList.toggle('vn-stopcar', !!scene.stopCarMode);
+      // Эпизод 4 «Поход в «Пятёрочку»» (scene.storeMode / story.storeMode,
+      // поле loc у сцены): персонажи стоят на полу своей локации, а не по
+      // краям экрана, — класс ep4-mode и ep4-loc-<loc> (entrance | hall | veg |
+      // coal | cash | road) включают раскладку и видимый состав сцены из
+      // css/style.css (на входе, в общем зале, у касс и на дороге — все
+      // четверо, в овощном отделе — Ира и Настя, у угля — Ваня и Андрей; ноги
+      // на проходе/полу/дороге, не на стендах). На дороге (road) к группе
+      // применяются лёгкие анимации шага, а ремарка с fx: "nudge" получает
+      // класс vn-nudge (js/episode4.js, onStoryLine).
+      const store = !!(scene.storeMode || story.storeMode);
+      el.overlay.classList.toggle('ep4-mode', store);
+      el.overlay.classList.toggle('ep4-loc-entrance', store && scene.loc === 'entrance');
+      el.overlay.classList.toggle('ep4-loc-hall', store && scene.loc === 'hall');
+      el.overlay.classList.toggle('ep4-loc-veg', store && scene.loc === 'veg');
+      el.overlay.classList.toggle('ep4-loc-coal', store && scene.loc === 'coal');
+      el.overlay.classList.toggle('ep4-loc-cash', store && scene.loc === 'cash');
+      el.overlay.classList.toggle('ep4-loc-road', store && scene.loc === 'road');
+      // Эпизод 5 «Встреча ребят» (scene.meetMode / story.meetMode, поле loc
+      // у сцены): восемь фигур в кадре 1672×941 локации «место встречи возле
+      // берега» — класс ep5-mode и ep5-loc-meet (см. css/style.css): Ваня,
+      // Ира, Андрей и Настя впереди слева, Максим, Вера, Данил и Альбина
+      // правее и чуть позади. В других сценах новые слоты скрыты (CSS).
+      const meet = !!(scene.meetMode || story.meetMode);
+      el.overlay.classList.toggle('ep5-mode', meet);
+      el.overlay.classList.toggle('ep5-loc-meet', meet && scene.loc === 'meet');
+      // Эпизод 5, сцена 2 «Переправа»: три локации (sup — сапы на воде,
+      // trail — тропинка к берегу, shore — новый участок берега) и состав
+      // сцены (cast: "girls" — только девушки, "guys" — только парни).
+      // ep5-cast-* скрывает лишних четверых (CSS), сцена 1 идёт без cast —
+      // видны все восемь.
+      el.overlay.classList.toggle('ep5-loc-sup', meet && scene.loc === 'sup');
+      el.overlay.classList.toggle('ep5-loc-trail', meet && scene.loc === 'trail');
+      el.overlay.classList.toggle('ep5-loc-shore', meet && scene.loc === 'shore');
+      el.overlay.classList.toggle('ep5-cast-girls', meet && scene.cast === 'girls');
+      el.overlay.classList.toggle('ep5-cast-guys', meet && scene.cast === 'guys');
       el.overlay.classList.remove('vn-switching', 'action-mode', 'photo-mode', 'who-ira', 'who-vanya',
-        'who-andrey', 'who-nastya', 'friends-on');
+        'who-andrey', 'who-nastya', 'who-maksim', 'who-danil', 'who-vera', 'who-albina',
+        'friends-on', 'car-leaving', 'vn-nudge');
       // Полароид фото-момента эпизода 3: сбрасываем прошлую картинку, чтобы
       // при повторном прохождении снова сработало мягкое проявление.
       if (el.summerPhotoImg) {
@@ -327,12 +406,19 @@
           this.nastyaImg = fp.nastya[line.nastya];
         }
       }
+      // Эпизод 5: статичные фигуры уже ждущих (meetFrames из start()) и
+      // необязательные переопределения кадра у отдельной реплики.
+      if (line.maksim) this.maksimImg = line.maksim;
+      if (line.vera) this.veraImg = line.vera;
+      if (line.danil) this.danilImg = line.danil;
+      if (line.albina) this.albinaImg = line.albina;
 
       // --- Режим сцены и активный говорящий ---
       if (legacyAction) {
         // Эпизоды 1–2: совместная поза (пара на одной картинке) по центру,
         // сольные спрайты прячем, панель — без имени (рассказчик).
-        el.overlay.classList.remove('photo-mode', 'who-ira', 'who-vanya', 'who-andrey', 'who-nastya', 'friends-on');
+        el.overlay.classList.remove('photo-mode', 'who-ira', 'who-vanya', 'who-andrey', 'who-nastya',
+          'who-maksim', 'who-danil', 'who-vera', 'who-albina', 'friends-on');
         el.overlay.classList.add('action-mode');
         this.setImage(el.actionImg, base + line.img);
       } else {
@@ -342,6 +428,12 @@
         el.overlay.classList.toggle('who-vanya', talk && who === 'vanya');
         el.overlay.classList.toggle('who-andrey', talk && who === 'andrey');
         el.overlay.classList.toggle('who-nastya', talk && who === 'nastya');
+        // Эпизод 5 «Встреча ребят»: ещё четверо говорящих — Максим, Данил,
+        // Вера, Альбина (классы who-* для подсветки активного на ep5-mode).
+        el.overlay.classList.toggle('who-maksim', talk && who === 'maksim');
+        el.overlay.classList.toggle('who-danil', talk && who === 'danil');
+        el.overlay.classList.toggle('who-vera', talk && who === 'vera');
+        el.overlay.classList.toggle('who-albina', talk && who === 'albina');
         // Эпизод 3, сцена 2: Андрей и Настя появляются в кадре по полю friends
         // (с ремарки «Через некоторое время в кадре появляются Андрей и Настя.»)
         // и остаются на сцене до конца сцены.
@@ -353,6 +445,11 @@
         this.setImage(el.vanyaImg, base + this.vanyaImg);
         if (el.andreyImg && this.andreyImg) this.setImage(el.andreyImg, base + this.andreyImg);
         if (el.nastyaImg && this.nastyaImg) this.setImage(el.nastyaImg, base + this.nastyaImg);
+        // Эпизод 5: статичные фигуры уже ждущих (видны только в ep5-mode).
+        if (el.maksimImg && this.maksimImg) this.setImage(el.maksimImg, base + this.maksimImg);
+        if (el.veraImg && this.veraImg) this.setImage(el.veraImg, base + this.veraImg);
+        if (el.danilImg && this.danilImg) this.setImage(el.danilImg, base + this.danilImg);
+        if (el.albinaImg && this.albinaImg) this.setImage(el.albinaImg, base + this.albinaImg);
 
         // Эпизод 3, сцена 1: фото-момент. pose — пара одной картинкой БЕЗ ФОНА
         // (pair_kiss.png) вместо двух фигурок (класс action-mode показывает
@@ -516,7 +613,20 @@
         self.sceneId = null;
         self.friendsOn = false;
         const el = self.els;
-        el.overlay.classList.remove('vn-evening', 'vn-portraits', 'vn-photo', 'vn-summer', 'who-ira', 'who-vanya', 'who-andrey', 'who-nastya', 'vn-quartet', 'vn-ride', 'vn-car', 'friends-on', 'action-mode', 'photo-mode', 'vn-switching');
+        el.overlay.classList.remove('vn-evening', 'vn-portraits', 'vn-photo', 'vn-summer', 'who-ira', 'who-vanya', 'who-andrey', 'who-nastya', 'vn-quartet', 'vn-ride', 'vn-car', 'vn-stopcar', 'car-leaving', 'friends-on', 'action-mode', 'photo-mode', 'vn-switching', 'vn-nudge');
+        // Эпизод 4: снимаем режим магазина и локацию (ep4-mode / ep4-loc-*).
+        el.overlay.classList.remove('ep4-mode', 'ep4-loc-entrance', 'ep4-loc-hall', 'ep4-loc-veg', 'ep4-loc-coal', 'ep4-loc-cash', 'ep4-loc-road');
+        // Эпизод 5: снимаем режим встречи возле берега (ep5-mode / ep5-loc-*),
+        // состав сцены (ep5-cast-*) и подсветку новых говорящих; картинки уже
+        // ждущих героев сбрасываем.
+        el.overlay.classList.remove('ep5-mode', 'ep5-loc-meet', 'ep5-loc-sup', 'ep5-loc-trail',
+          'ep5-loc-shore', 'ep5-cast-girls', 'ep5-cast-guys',
+          'who-maksim', 'who-danil', 'who-vera', 'who-albina');
+        [el.maksimImg, el.veraImg, el.danilImg, el.albinaImg].forEach(function (img) {
+          if (!img) return;
+          img.removeAttribute('data-src');
+          img.removeAttribute('src');
+        });
         if (el.summerPhotoImg) {
           el.summerPhotoImg.removeAttribute('data-src');
           el.summerPhotoImg.removeAttribute('src');
