@@ -28,8 +28,7 @@
   //   ep5_scene3_table   — «Столик с шашлыками»: обед (22 строки), тот же берег
   //                        + пиксельный столик ep5_table_food.png;
   //   ep5_scene3_music   — «Музыка и отдых» (14 строк): тот же берег и столик,
-  //                        на ремарке «Начинает играть музыка…» (fx: "musicUp")
-  //                        «Sunny Arrival» становится громче;
+  //                        «Sunny Arrival» звучит на обычной громкости;
   //   ep5_scene3_sup     — «Прогулка на сапах» (24 строки): озеро
   //                        ep5_sup_water.png, три доски; Ваня и Ира, Данил и
   //                        Альбина, Вера и Максим; на ремарке «Вера и Максим
@@ -38,8 +37,8 @@
   //                        сапе;
   //   ep5_scene3_evening — «Вечер на берегу» (20 строк: 17 реплик + 3
   //                        ремарки; «Конец истории.» убран): вечерний берег,
-  //                        сборы и прощание; на ремарке «Финальный кадр…»
-  //                        (fx: "musicFade") музыка плавно затихает (8 с).
+  //                        сборы и прощание; музыка звучит на обычной громкости
+  //                        до конца эпизода.
   //                        После закрытия диалога (фаза restDone) финальный
   //                        кадр «Вечер на берегу» стоит THANKS_PAUSE = 2500 мс,
   //                        затем экран плавно темнеет (#ep5-thanks,
@@ -54,8 +53,9 @@
   // 1800 мс → #ep5-fade (CUT_FADE = 380 мс) → ep5_scene2_sup. После каждой
   // следующей под-сцены — пауза SCENE_PAUSE = 1600 мс на подписи локации,
   // затем то же затемнение и следующая под-сцена. Финал — фаза restDone
-  // (подпись «Вечер на берегу», группа на вечернем берегу, музыка затихла)
-  // и финальный экран «Спасибо тебе за этот год!!!» (thanksDone).
+  // (подпись «Вечер на берегу», группа на вечернем берегу, музыка звучит
+  // на прежней громкости) и финальный экран «Спасибо тебе за этот год!!!»
+  // (thanksDone).
   //
   // В сохранении (save.data.story) — id всех девяти под-сцен. Ветка
   // сохранения: start() находит первую непройденную под-сцену и сразу
@@ -63,9 +63,8 @@
   //
   // Саундтрек один на весь эпизод — зацикленный «Sunny Arrival»
   // (assets/audio/sunny_arrival.mp3): syncTrack вызывается только в start();
-  // если трек уже играет, это no-op. Громкость — через N.audio.fadeMusic():
-  // в частях 1–2 сцены 3 приглушена (QUIET_SCALE), с ремарки «Начинает играть
-  // музыка…» — полная, на финальном кадре — 0 за FINAL_FADE_MS.
+  // если трек уже играет, это no-op. Громкость не меняется — обычная
+  // MUSIC_VOLUME = 0.6, как «Sunny Arrival» на «Остановке» в эпизоде 3.
   //
   // Весь эпизод идёт поверх замороженного мира: N.episode2.active остаётся
   // true (HUD, кнопки и стик мира скрыты, world.update не двигает пару).
@@ -92,8 +91,6 @@
   const NEXT_PAUSE = 1800;  // мс — пауза после сцены 1 перед сценой 2
   const SCENE_PAUSE = 1600; // мс — пауза между под-сценами
   const CUT_FADE = 380;     // мс — чёрное затемнение #ep5-fade (CSS 0.38s)
-  const QUIET_SCALE = 0.35; // доля громкости «Sunny Arrival» в частях 1–2 сцены 3
-  const FINAL_FADE_MS = 8000; // мс — затухание музыки на финальном кадре
   const THANKS_TEXT = 'Спасибо тебе за этот год!!!'; // финальный экран эпизода 5
   const THANKS_PAUSE = 2500;  // мс — пауза на финальном кадре до затемнения
   const THANKS_FADE = 1200;   // мс — плавное затемнение #ep5-thanks (CSS 1.2s)
@@ -149,8 +146,6 @@
     NEXT_PAUSE: NEXT_PAUSE,
     SCENE_PAUSE: SCENE_PAUSE,
     CUT_FADE: CUT_FADE,
-    QUIET_SCALE: QUIET_SCALE,
-    FINAL_FADE_MS: FINAL_FADE_MS,
     THANKS_TEXT: THANKS_TEXT,
     THANKS_PAUSE: THANKS_PAUSE,
     THANKS_FADE: THANKS_FADE,
@@ -159,15 +154,14 @@
     LOCS: LOCS,
     active: false,
     transferred: false,
-    fadeFromShot: false,
     // idle | leaving / leavingNext (под чёрным экраном показана локация,
     // открывается первая непройденная под-сцена) | scene1 | scene2Sup |
     // scene2Trail | scene2Shore | scene3Prep | scene3Table | scene3Music |
     // scene3Sup | scene3Evening | stageDone1..stageDone8 (подпись и группа на
     // локации, идёт пауза) | nextFade (экран темнеет) | nextLeaving (под
     // чёрным показана следующая локация) | restDone (финал сцены 3: подпись
-    // «Вечер на берегу», группа на вечернем берегу, музыка затихла, идёт
-    // пауза THANKS_PAUSE перед финальным экраном) | thanksFade (#ep5-thanks
+    // «Вечер на берегу», группа на вечернем берегу, идёт пауза THANKS_PAUSE
+    // перед финальным экраном) | thanksFade (#ep5-thanks
     // проявляется, экран темнеет) | thanksTyping (на чёрном печатается
     // «Спасибо тебе за этот год!!!») | thanksDone (текст на экране целиком).
     phase: 'idle',
@@ -208,17 +202,6 @@
   function setCaption(loc, text) {
     const t = api.els.captionTitles[loc];
     if (t) t.textContent = text || '';
-  }
-
-  // Громкость «Sunny Arrival» по под-сцене: части 1–2 сцены 3 — приглушённо,
-  // часть 3 стартует так же тихо (громче становится на ремарке fx: "musicUp"),
-  // вода и вечер — полная громкость.
-  function applyStageMusic(index) {
-    const a = N.audio;
-    if (!a || typeof a.fadeMusic !== 'function') return;
-    if (index <= TABLE_INDEX) a.fadeMusic(QUIET_SCALE, 1200);
-    else if (index === MUSIC_INDEX) a.fadeMusic(QUIET_SCALE, 0);
-    else if (index <= EVENING_INDEX) a.fadeMusic(1, 600);
   }
 
   // Посимвольная печать на финальном экране (та же механика, что в
@@ -396,24 +379,17 @@
     api.transferred = true;
   }
 
-  // Хук строк диалога (N.dialogStory5.onLine ← vn.setLine): звук и передача сапа.
+  // Хук строк диалога (N.dialogStory5.onLine ← vn.setLine): передача сапа.
+  // Громкость музыки не меняется — «Sunny Arrival» всё время звучит ровно.
   function onStoryLine(line) {
     if (!line || !line.fx) return;
-    const a = N.audio;
-    if (line.fx === 'musicUp') {
-      if (a && typeof a.fadeMusic === 'function') a.fadeMusic(1, 900);
-    } else if (line.fx === 'musicFade') {
-      api.fadeFromShot = true;
-      if (a && typeof a.fadeMusic === 'function') a.fadeMusic(0, FINAL_FADE_MS);
-    } else if (line.fx === 'transfer') {
-      applyTransfer();
-    }
+    if (line.fx === 'transfer') applyTransfer();
   }
 
-    // Под-сцена stageIndex закрылась (или уже пройдена): подпись + группа на
-    // слое; после паузы (NEXT_PAUSE после сцены 1, SCENE_PAUSE между остальными)
+  // Под-сцена stageIndex закрылась (или уже пройдена): подпись + группа на
+  // слое; после паузы (NEXT_PAUSE после сцены 1, SCENE_PAUSE между остальными)
   // — затемнение и следующая под-сцена; после последней — финал restDone
-  // (эпизод остаётся на экране, музыка затихает).
+  // (эпизод остаётся на экране, музыка звучит как раньше).
   function stageDone(index) {
     if (api.stageIndex !== index) return;
     clearTimers();
@@ -422,12 +398,6 @@
     clearInput();
     if (index >= STAGES.length - 1) {
       api.phase = 'restDone';
-      const a = N.audio;
-      // Если затухание уже запущено с «Финального кадра» (fx: "musicFade"),
-      // не перезапускаем его — 0 за 8 с отсчитывается от финального кадра.
-      if (!api.fadeFromShot && a && typeof a.fadeMusic === 'function') {
-        a.fadeMusic(0, FINAL_FADE_MS);
-      }
       // Пауза на финальном кадре → затемнение → «Спасибо тебе за этот год!!!».
       scheduleThanks();
       return;
@@ -460,7 +430,6 @@
     api.stageIndex = next;
     api.phase = 'nextLeaving';
     showLoc(st.loc);
-    applyStageMusic(next);
     if (fade) fade.classList.remove('show');
     if (!startStage(next, st.phase)) stageDone(next);
   }
@@ -468,9 +437,9 @@
   // Запуск эпизода 5 из js/episode4.js (afterNextFade(): экран уже чёрный —
   // #ep4-fade поверх, под ним показывается место встречи и открывается
   // первая ещё не пройденная под-сцена). Трек «Sunny Arrival» продолжает
-  // звучать без смены (громкость сбрасывается на полную); если все под-сцены
-  // уже пройдены (сохранение) — сразу restDone (подпись «Вечер на берегу» и
-  // группа на вечернем берегу, музыка затихает).
+  // звучать без смены и без изменения громкости; если все под-сцены уже
+  // пройдены (сохранение) — сразу restDone (подпись «Вечер на берегу» и
+  // группа на вечернем берегу, музыка звучит как раньше).
   function start() {
     if (api.active) return true;
     init();
@@ -478,11 +447,9 @@
     if (!el.layers.meet) return false;
     api.active = true;
     api.transferred = false;
-    api.fadeFromShot = false;
     clearTimers();
     resetAll();
     clearInput();
-    if (N.audio && typeof N.audio.fadeMusic === 'function') N.audio.fadeMusic(1, 0);
     if (N.audio && typeof N.audio.syncTrack === 'function') N.audio.syncTrack(TRACK);
 
     // Первая непройденная под-сцена (0..8); если все пройдены — финал.
@@ -500,7 +467,6 @@
     const st = STAGES[first];
     api.stageIndex = first;
     showLoc(st.loc);
-    applyStageMusic(first);
     api.phase = first === MEET_INDEX ? 'leaving' : 'leavingNext';
     if (!startStage(first, st.phase)) stageDone(first);
     return true;

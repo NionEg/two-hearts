@@ -35,10 +35,6 @@
     _inited: false,
     _sfxInited: false,
     _hiddenPause: false,
-    // Плавная громкость (эпизод 5, сцена 3 «Отдых у озера»): множитель 0..1
-    // к MUSIC_VOLUME и таймер перехода; fadeMusic(scale, ms).
-    musicScale: 1,
-    _fadeTimer: null,
 
     init: function () {
       if (this._inited) return;
@@ -118,7 +114,6 @@
       this.error = null;
       this.blocked = false;
       el.loop = true;
-      el.volume = MUSIC_VOLUME * this.musicScale;
       el.src = src;
       try { el.currentTime = 0; } catch (e) {}
       try { el.load(); } catch (e) {}
@@ -234,13 +229,7 @@
         return;
       }
 
-      // Новый трек всегда начинается с полной громкости (musicScale = 1):
-      // приглушение/затухание сцены 3 эпизода 5 не наследуется следующим треком.
-      if (this.track !== next || !this.el) {
-        if (this._fadeTimer) { clearInterval(this._fadeTimer); this._fadeTimer = null; }
-        this.musicScale = 1;
-        this._load(next);
-      }
+      if (this.track !== next || !this.el) this._load(next);
       this._tryPlay();
     },
 
@@ -256,42 +245,7 @@
     // Полная остановка (например, перед финальным экраном).
     stop: function () {
       this.wanted = '';
-      if (this._fadeTimer) { clearInterval(this._fadeTimer); this._fadeTimer = null; }
-      this.musicScale = 1;
       this._pauseAndReset();
-    },
-
-    // Плавно меняет громкость музыки: scale 0..1 — доля от MUSIC_VOLUME (0.6),
-    // ms — длительность перехода. Предыдущий переход отменяется; scale = 0
-    // оставляет трек играть беззвучно (финальный кадр «Отдыха у озера»).
-    fadeMusic: function (scale, ms, done) {
-      this.init();
-      const target = Math.max(0, Math.min(1, Number(scale)));
-      if (!isFinite(target)) return;
-      this.musicScale = target;
-      if (this._fadeTimer) { clearInterval(this._fadeTimer); this._fadeTimer = null; }
-      const el = this.el;
-      const goal = MUSIC_VOLUME * target;
-      if (!el || !(ms > 0)) {
-        if (el) el.volume = goal;
-        if (typeof done === 'function') done();
-        return;
-      }
-      const self = this;
-      const start = el.volume;
-      const nowFn = function () {
-        return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-      };
-      const t0 = nowFn();
-      this._fadeTimer = setInterval(function () {
-        const k = Math.min(1, (nowFn() - t0) / ms);
-        el.volume = Math.max(0, Math.min(1, start + (goal - start) * k));
-        if (k >= 1) {
-          clearInterval(self._fadeTimer);
-          self._fadeTimer = null;
-          if (typeof done === 'function') done();
-        }
-      }, 40);
     },
 
     isPlaying: function () {

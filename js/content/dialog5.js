@@ -326,7 +326,7 @@
         { kind: "talk", who: "vanya", mood: 1, andrey: 1, nastya: 1, text: "А что, у тебя есть варианты получше?" },
         { kind: "talk", who: "danil", mood: 1, andrey: 1, nastya: 1, text: "Главное, чтобы всем нравилось. А то сейчас начнётся спор на полчаса." },
         { kind: "talk", who: "maksim", mood: 1, andrey: 1, nastya: 1, text: "Да включайте уже что-нибудь." },
-        { kind: "action", mood: 1, andrey: 1, nastya: 1, text: "Начинает играть музыка. Ребята продолжают общаться, смеяться и отдыхать.", fx: "musicUp" },
+        { kind: "action", mood: 1, andrey: 1, nastya: 1, text: "Начинает играть музыка. Ребята продолжают общаться, смеяться и отдыхать." },
         { kind: "talk", who: "nastya", mood: 1, andrey: 1, nastya: 2, text: "Вот теперь вообще идеально." },
         { kind: "talk", who: "ira", mood: 1, andrey: 1, nastya: 1, text: "Согласна. Даже уходить отсюда не хочется." },
         { kind: "talk", who: "albina", mood: 1, andrey: 1, nastya: 1, text: "Так мы вроде и не собираемся пока." },
@@ -400,7 +400,7 @@
         { kind: "talk", who: "albina", mood: 1, andrey: 1, nastya: 1, text: "Ну всё, тогда до встречи!" },
         { kind: "talk", who: "danil", mood: 1, andrey: 1, nastya: 1, text: "Давайте, не пропадайте!" },
         { kind: "action", mood: 1, andrey: 1, nastya: 1, text: "Ребята прощаются друг с другом. Постепенно компания расходится в разные стороны, оставляя позади берег, на котором они провели этот замечательный день." },
-        { kind: "action", mood: 1, andrey: 1, nastya: 1, text: "Финальный кадр: спокойный берег озера, вечернее солнце отражается в воде. Музыка постепенно затихает.", fx: "musicFade" }
+        { kind: "action", mood: 1, andrey: 1, nastya: 1, text: "Финальный кадр: спокойный берег озера, вечернее солнце отражается в воде. Музыка постепенно затихает." }
       ]
     }
   ];
