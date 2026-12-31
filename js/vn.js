@@ -325,8 +325,19 @@
       el.overlay.classList.toggle('ep5-loc-sup', meet && scene.loc === 'sup');
       el.overlay.classList.toggle('ep5-loc-trail', meet && scene.loc === 'trail');
       el.overlay.classList.toggle('ep5-loc-shore', meet && scene.loc === 'shore');
+      // Эпизод 5, сцена 3 «Отдых у озера»: локации prep / table / music /
+      // water / evening и состав water-сцены: pairs — три пары на сапах,
+      // transfer — Андрей и Настя на переднем сапе (переключает
+      // js/episode5.js по хуку fx: "transfer").
+      el.overlay.classList.toggle('ep5-loc-prep', meet && scene.loc === 'prep');
+      el.overlay.classList.toggle('ep5-loc-table', meet && scene.loc === 'table');
+      el.overlay.classList.toggle('ep5-loc-music', meet && scene.loc === 'music');
+      el.overlay.classList.toggle('ep5-loc-water', meet && scene.loc === 'water');
+      el.overlay.classList.toggle('ep5-loc-evening', meet && scene.loc === 'evening');
       el.overlay.classList.toggle('ep5-cast-girls', meet && scene.cast === 'girls');
       el.overlay.classList.toggle('ep5-cast-guys', meet && scene.cast === 'guys');
+      el.overlay.classList.toggle('ep5-cast-pairs', meet && scene.cast === 'pairs');
+      el.overlay.classList.toggle('ep5-cast-transfer', meet && scene.cast === 'transfer');
       el.overlay.classList.remove('vn-switching', 'action-mode', 'photo-mode', 'who-ira', 'who-vanya',
         'who-andrey', 'who-nastya', 'who-maksim', 'who-danil', 'who-vera', 'who-albina',
         'friends-on', 'car-leaving', 'vn-nudge');
@@ -621,6 +632,8 @@
         // ждущих героев сбрасываем.
         el.overlay.classList.remove('ep5-mode', 'ep5-loc-meet', 'ep5-loc-sup', 'ep5-loc-trail',
           'ep5-loc-shore', 'ep5-cast-girls', 'ep5-cast-guys',
+          'ep5-loc-prep', 'ep5-loc-table', 'ep5-loc-music', 'ep5-loc-water', 'ep5-loc-evening',
+          'ep5-cast-pairs', 'ep5-cast-transfer',
           'who-maksim', 'who-danil', 'who-vera', 'who-albina');
         [el.maksimImg, el.veraImg, el.danilImg, el.albinaImg].forEach(function (img) {
           if (!img) return;

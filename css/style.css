@@ -4048,6 +4048,172 @@ body.vn-active .ep5-group {
 .ep5-shore-towel-b { --dx: 20.5; --dy: 84.8; --dw: 10.2; --dr: 1.5deg; --dz: 4; }
 .ep5-shore-towel-c { --dx: 28.0; --dy: 85.1; --dw: 10.2; --dr: -2deg; --df: -1; --dz: 4; }
 
+/* ===== Сцена 3 «Отдых у озера» (части 1–5) =====
+   Те же кадр 1672×941 и слои .ep5-layer; фоны: ep5_meeting.png (части 1–3, 5),
+   ep5_sup_water.png + три доски (часть 4). Столик с шашлыками, овощами и
+   чипсами — .ep5-table-food (assets/bg/ep5_table_food.png, 320×168 RGBA,
+   tools/ep5_scene3_decor.py), внутри .ep5-frame (под героями). */
+
+/* Столик на подстилках между левой группой парней и правой группой девушек
+   (центр 50%, ширина 19% кадра; виден в просвете и на паузе после сцены). */
+.ep5-table-food { --dx: 50; --dy: 71.5; --dw: 18.5; --dz: 3; }
+
+/* --- Часть 1 «Обустроенный берег» (ep5-loc-prep): парни у мангала слева
+   (Ваня 17, Максим 26.5, Данил 36, Андрей 45.5; рост 39%, ступни 95.5%),
+   девушки с овощами справа (Настя 56, Ира 65, Вера 74, Альбина 83; рост 35%,
+   ступни 94.6%). --- */
+.ep5-loc-prep .ep5-vanya, #vn-overlay.ep5-loc-prep .vn-actor-vanya { --ax: 17; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-prep .ep5-maksim, #vn-overlay.ep5-loc-prep .vn-actor-maksim { --ax: 26.5; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-prep .ep5-danil, #vn-overlay.ep5-loc-prep .vn-actor-danil { --ax: 36; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-prep .ep5-andrey, #vn-overlay.ep5-loc-prep .vn-actor-andrey { --ax: 45.5; --ay: 95.5; --ah: 39; z-index: 2; }
+.ep5-loc-prep .ep5-nastya, #vn-overlay.ep5-loc-prep .vn-actor-nastya { --ax: 56; --ay: 94.6; --ah: 35; z-index: 1; }
+.ep5-loc-prep .ep5-ira, #vn-overlay.ep5-loc-prep .vn-actor-ira { --ax: 65; --ay: 94.6; --ah: 35; z-index: 1; }
+.ep5-loc-prep .ep5-vera, #vn-overlay.ep5-loc-prep .vn-actor-vera { --ax: 74; --ay: 94.6; --ah: 35; z-index: 1; }
+.ep5-loc-prep .ep5-albina, #vn-overlay.ep5-loc-prep .vn-actor-albina { --ax: 83; --ay: 94.6; --ah: 35; z-index: 1; }
+
+/* --- Часть 2 «Столик с шашлыками» (ep5-loc-table) и часть 3 «Музыка и отдых»
+   (ep5-loc-music): все восемь вокруг столика — парни слева (13, 21.5, 30,
+   38.5; рост 37%, ступни 95.2%), девушки справа (61.5, 70, 78.5, 87; рост
+   35.5%, ступни 94.4%), столик в центре (50%) в просвете 41–59%. --- */
+.ep5-loc-table .ep5-vanya, #vn-overlay.ep5-loc-table .vn-actor-vanya { --ax: 13; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-table .ep5-maksim, #vn-overlay.ep5-loc-table .vn-actor-maksim { --ax: 21.5; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-table .ep5-danil, #vn-overlay.ep5-loc-table .vn-actor-danil { --ax: 30; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-table .ep5-andrey, #vn-overlay.ep5-loc-table .vn-actor-andrey { --ax: 38.5; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-table .ep5-nastya, #vn-overlay.ep5-loc-table .vn-actor-nastya { --ax: 61.5; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-table .ep5-ira, #vn-overlay.ep5-loc-table .vn-actor-ira { --ax: 70; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-table .ep5-vera, #vn-overlay.ep5-loc-table .vn-actor-vera { --ax: 78.5; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-table .ep5-albina, #vn-overlay.ep5-loc-table .vn-actor-albina { --ax: 87; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-music .ep5-vanya, #vn-overlay.ep5-loc-music .vn-actor-vanya { --ax: 13; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-music .ep5-maksim, #vn-overlay.ep5-loc-music .vn-actor-maksim { --ax: 21.5; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-music .ep5-danil, #vn-overlay.ep5-loc-music .vn-actor-danil { --ax: 30; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-music .ep5-andrey, #vn-overlay.ep5-loc-music .vn-actor-andrey { --ax: 38.5; --ay: 95.2; --ah: 37; z-index: 2; }
+.ep5-loc-music .ep5-nastya, #vn-overlay.ep5-loc-music .vn-actor-nastya { --ax: 61.5; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-music .ep5-ira, #vn-overlay.ep5-loc-music .vn-actor-ira { --ax: 70; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-music .ep5-vera, #vn-overlay.ep5-loc-music .vn-actor-vera { --ax: 78.5; --ay: 94.4; --ah: 35.5; z-index: 1; }
+.ep5-loc-music .ep5-albina, #vn-overlay.ep5-loc-music .vn-actor-albina { --ax: 87; --ay: 94.4; --ah: 35.5; z-index: 1; }
+
+/* --- Часть 4 «Прогулка на сапах» (ep5-loc-water): те же три доски, что в
+   «Береге с сапами»: 1 — слева (Ваня и Ира), 2 — справа (Данил и Альбина),
+   3 — впереди по центру (Вера и Максим; после передачи — Андрей и Настя). --- */
+.ep5-loc-water .ep5-board-1 { --bx: 25; --by: 49; --bw: 27; --br: -4deg; --bz: 1; }
+.ep5-loc-water .ep5-board-2 { --bx: 71; --by: 41; --bw: 26; --br: 3deg; --bz: 1; }
+.ep5-loc-water .ep5-board-3 { --bx: 49; --by: 69; --bw: 31; --br: -2deg; --bz: 3; }
+.ep5-loc-water .ep5-vanya, #vn-overlay.ep5-loc-water .vn-actor-vanya { --ax: 21.5; --ay: 51.5; --ah: 30; z-index: 2; }
+.ep5-loc-water .ep5-ira, #vn-overlay.ep5-loc-water .vn-actor-ira { --ax: 28.5; --ay: 51.5; --ah: 30; z-index: 3; }
+.ep5-loc-water .ep5-danil, #vn-overlay.ep5-loc-water .vn-actor-danil { --ax: 67.5; --ay: 43.5; --ah: 30; z-index: 2; }
+.ep5-loc-water .ep5-albina, #vn-overlay.ep5-loc-water .vn-actor-albina { --ax: 74.5; --ay: 43.5; --ah: 30; z-index: 3; }
+.ep5-loc-water .ep5-vera, #vn-overlay.ep5-loc-water .vn-actor-vera { --ax: 42.8; --ay: 72.2; --ah: 33.5; z-index: 4; }
+.ep5-loc-water .ep5-maksim, #vn-overlay.ep5-loc-water .vn-actor-maksim { --ax: 55.2; --ay: 72.2; --ah: 33.5; z-index: 4; }
+.ep5-loc-water .ep5-andrey, #vn-overlay.ep5-loc-water .vn-actor-andrey { --ax: 45.0; --ay: 72.2; --ah: 33.5; z-index: 4; }
+.ep5-loc-water .ep5-nastya, #vn-overlay.ep5-loc-water .vn-actor-nastya { --ax: 53.0; --ay: 72.2; --ah: 33.5; z-index: 4; }
+
+/* Состав воды: пары (без Андрея и Насти) и после передачи сапа — только
+   Андрей и Настя (ep5-cast-pairs / ep5-cast-transfer в vn.js). */
+#vn-overlay.ep5-mode.ep5-cast-pairs .vn-actor-andrey,
+#vn-overlay.ep5-mode.ep5-cast-pairs .vn-actor-nastya,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-vanya,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-ira,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-danil,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-albina,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-vera,
+#vn-overlay.ep5-mode.ep5-cast-transfer .vn-actor-maksim {
+  display: none;
+}
+
+/* Группы на слое #ep5-water: на паузе после сцены видна та, что осталась
+   после ремарки с fx: "transfer" (класс transfer у слоя). */
+.ep5-layer.ep5-loc-water .ep5-group-transfer {
+  opacity: 0;
+}
+.ep5-layer.ep5-loc-water.transfer .ep5-group-pairs {
+  opacity: 0;
+}
+.ep5-layer.ep5-loc-water.transfer.done .ep5-group-transfer {
+  opacity: 1;
+}
+
+/* --- Часть 5 «Вечер на берегу» (ep5-loc-evening): тот же берег, что в части 1
+   (парни слева, девушки справа), плюс тёплый закатный градиент .ep5-sunset
+   и фильтр фона. --- */
+.ep5-loc-evening .ep5-bg {
+  filter: sepia(0.28) saturate(1.12) hue-rotate(-14deg) brightness(0.88) contrast(1.03);
+}
+.ep5-sunset {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 72% 40%, rgba(255, 214, 140, 0.55), rgba(255, 170, 90, 0.18) 55%, rgba(255, 170, 90, 0) 75%),
+    linear-gradient(180deg, rgba(255, 150, 80, 0.30) 0%, rgba(255, 140, 80, 0.12) 45%, rgba(40, 24, 70, 0.30) 100%);
+}
+.ep5-loc-evening .ep5-vanya, #vn-overlay.ep5-loc-evening .vn-actor-vanya { --ax: 17; --ay: 95.2; --ah: 39; z-index: 2; }
+.ep5-loc-evening .ep5-maksim, #vn-overlay.ep5-loc-evening .vn-actor-maksim { --ax: 26.5; --ay: 95.2; --ah: 39; z-index: 2; }
+.ep5-loc-evening .ep5-danil, #vn-overlay.ep5-loc-evening .vn-actor-danil { --ax: 36; --ay: 95.2; --ah: 39; z-index: 2; }
+.ep5-loc-evening .ep5-andrey, #vn-overlay.ep5-loc-evening .vn-actor-andrey { --ax: 45.5; --ay: 95.2; --ah: 39; z-index: 2; }
+.ep5-loc-evening .ep5-nastya, #vn-overlay.ep5-loc-evening .vn-actor-nastya { --ax: 56; --ay: 94.4; --ah: 35; z-index: 1; }
+.ep5-loc-evening .ep5-ira, #vn-overlay.ep5-loc-evening .vn-actor-ira { --ax: 65; --ay: 94.4; --ah: 35; z-index: 1; }
+.ep5-loc-evening .ep5-vera, #vn-overlay.ep5-loc-evening .vn-actor-vera { --ax: 74; --ay: 94.4; --ah: 35; z-index: 1; }
+.ep5-loc-evening .ep5-albina, #vn-overlay.ep5-loc-evening .vn-actor-albina { --ax: 83; --ay: 94.4; --ah: 35; z-index: 1; }
+
+/* Разворот героев в частях 1–3 и 5: парни слева смотрят вправо (Андрей не
+   отзеркален), девушки справа — влево (Вера и Альбина отзеркалены). На воде
+   Андрей слева смотрит вправо, к Насте. */
+.ep5-loc-prep .ep5-andrey, .ep5-loc-table .ep5-andrey, .ep5-loc-music .ep5-andrey,
+.ep5-loc-evening .ep5-andrey, .ep5-loc-water .ep5-andrey {
+  transform: translate(-50%, -100%) scaleX(1);
+}
+.ep5-loc-prep .ep5-vera, .ep5-loc-prep .ep5-albina,
+.ep5-loc-table .ep5-vera, .ep5-loc-table .ep5-albina,
+.ep5-loc-music .ep5-vera, .ep5-loc-music .ep5-albina,
+.ep5-loc-evening .ep5-vera, .ep5-loc-evening .ep5-albina {
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+#vn-overlay.ep5-mode.ep5-loc-prep #vn-actor-andrey img,
+#vn-overlay.ep5-mode.ep5-loc-table #vn-actor-andrey img,
+#vn-overlay.ep5-mode.ep5-loc-music #vn-actor-andrey img,
+#vn-overlay.ep5-mode.ep5-loc-evening #vn-actor-andrey img,
+#vn-overlay.ep5-mode.ep5-loc-water #vn-actor-andrey img {
+  transform: none;
+}
+#vn-overlay.ep5-mode.ep5-loc-prep #vn-actor-vera img,
+#vn-overlay.ep5-mode.ep5-loc-prep #vn-actor-albina img,
+#vn-overlay.ep5-mode.ep5-loc-table #vn-actor-vera img,
+#vn-overlay.ep5-mode.ep5-loc-table #vn-actor-albina img,
+#vn-overlay.ep5-mode.ep5-loc-music #vn-actor-vera img,
+#vn-overlay.ep5-mode.ep5-loc-music #vn-actor-albina img,
+#vn-overlay.ep5-mode.ep5-loc-evening #vn-actor-vera img,
+#vn-overlay.ep5-mode.ep5-loc-evening #vn-actor-albina img {
+  transform: scaleX(-1);
+}
+
+/* Музыкальные ноты над берегом в части 3 (чисто CSS; при reduced-motion
+   стоят на месте). */
+.ep5-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ep5-note {
+  position: absolute;
+  font-family: "Pixelify Sans", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 32px);
+  line-height: 1;
+  color: #ffe08a;
+  text-shadow: 0 2px 0 rgba(40, 24, 8, 0.55);
+  opacity: 0.9;
+  animation: ep5NoteFloat 3.6s ease-in-out infinite;
+}
+.ep5-note-1 { left: 67%; top: 33%; color: #ffe08a; animation-delay: 0s; }
+.ep5-note-2 { left: 72%; top: 27%; color: #9fe0ff; animation-delay: -1.2s; }
+.ep5-note-3 { left: 63%; top: 24%; color: #ffb3d9; animation-delay: -2.4s; }
+@keyframes ep5NoteFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.55; }
+  50% { transform: translateY(-14px) rotate(7deg); opacity: 0.95; }
+}
+
 /* --- Портрет (телефон вертикально): кадр сдвинут на поляну (видно 29.2–55.2%
    ширины кадра), восемь героев в два ряда по четыре: передние (Ваня, Ира,
    Андрей, Настя; рост 24%, ступни 91%) и задние (Максим, Вера, Данил, Альбина;
@@ -4105,6 +4271,63 @@ body.vn-active .ep5-group {
   .ep5-loc-shore .ep5-shore-towel-a { --dx: 42.0; --dy: 95.2; --dw: 9.2; --dr: -2deg; }
   .ep5-loc-shore .ep5-shore-towel-b { --dx: 50.0; --dy: 95.0; --dw: 9.2; --dr: 1deg; }
   .ep5-loc-shore .ep5-shore-towel-c { --dx: 58.0; --dy: 95.3; --dw: 9.2; --dr: -1.5deg; }
+
+  /* Сцена 3 «Отдых у озера» в портрете: берег (части 1–3, 5) — окно 29.2–55.2%
+     кадра (--ep5-sh: 0.395), два ряда по четыре: спереди парни, сзади
+     девушки; вода (часть 4) — окно 37–63% (--ep5-sh: 0.5), три доски друг
+     под другом, на каждой по двое. */
+  #vn-overlay.ep5-loc-prep, .ep5-layer.ep5-loc-prep,
+  #vn-overlay.ep5-loc-evening, .ep5-layer.ep5-loc-evening,
+  #vn-overlay.ep5-loc-table, .ep5-layer.ep5-loc-table,
+  #vn-overlay.ep5-loc-music, .ep5-layer.ep5-loc-music { --ep5-sh: 0.395; }
+  #vn-overlay.ep5-loc-water, .ep5-layer.ep5-loc-water { --ep5-sh: 0.5; }
+
+  .ep5-loc-prep .ep5-vanya, #vn-overlay.ep5-loc-prep .vn-actor-vanya,
+  .ep5-loc-table .ep5-vanya, #vn-overlay.ep5-loc-table .vn-actor-vanya,
+  .ep5-loc-music .ep5-vanya, #vn-overlay.ep5-loc-music .vn-actor-vanya,
+  .ep5-loc-evening .ep5-vanya, #vn-overlay.ep5-loc-evening .vn-actor-vanya { --ax: 32.6; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-prep .ep5-maksim, #vn-overlay.ep5-loc-prep .vn-actor-maksim,
+  .ep5-loc-table .ep5-maksim, #vn-overlay.ep5-loc-table .vn-actor-maksim,
+  .ep5-loc-music .ep5-maksim, #vn-overlay.ep5-loc-music .vn-actor-maksim,
+  .ep5-loc-evening .ep5-maksim, #vn-overlay.ep5-loc-evening .vn-actor-maksim { --ax: 37.8; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-prep .ep5-danil, #vn-overlay.ep5-loc-prep .vn-actor-danil,
+  .ep5-loc-table .ep5-danil, #vn-overlay.ep5-loc-table .vn-actor-danil,
+  .ep5-loc-music .ep5-danil, #vn-overlay.ep5-loc-music .vn-actor-danil,
+  .ep5-loc-evening .ep5-danil, #vn-overlay.ep5-loc-evening .vn-actor-danil { --ax: 43.0; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-prep .ep5-andrey, #vn-overlay.ep5-loc-prep .vn-actor-andrey,
+  .ep5-loc-table .ep5-andrey, #vn-overlay.ep5-loc-table .vn-actor-andrey,
+  .ep5-loc-music .ep5-andrey, #vn-overlay.ep5-loc-music .vn-actor-andrey,
+  .ep5-loc-evening .ep5-andrey, #vn-overlay.ep5-loc-evening .vn-actor-andrey { --ax: 48.2; --ay: 91; --ah: 24; z-index: 2; }
+  .ep5-loc-prep .ep5-nastya, #vn-overlay.ep5-loc-prep .vn-actor-nastya,
+  .ep5-loc-table .ep5-nastya, #vn-overlay.ep5-loc-table .vn-actor-nastya,
+  .ep5-loc-music .ep5-nastya, #vn-overlay.ep5-loc-music .vn-actor-nastya,
+  .ep5-loc-evening .ep5-nastya, #vn-overlay.ep5-loc-evening .vn-actor-nastya { --ax: 34.9; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-prep .ep5-ira, #vn-overlay.ep5-loc-prep .vn-actor-ira,
+  .ep5-loc-table .ep5-ira, #vn-overlay.ep5-loc-table .vn-actor-ira,
+  .ep5-loc-music .ep5-ira, #vn-overlay.ep5-loc-music .vn-actor-ira,
+  .ep5-loc-evening .ep5-ira, #vn-overlay.ep5-loc-evening .vn-actor-ira { --ax: 40.1; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-prep .ep5-vera, #vn-overlay.ep5-loc-prep .vn-actor-vera,
+  .ep5-loc-table .ep5-vera, #vn-overlay.ep5-loc-table .vn-actor-vera,
+  .ep5-loc-music .ep5-vera, #vn-overlay.ep5-loc-music .vn-actor-vera,
+  .ep5-loc-evening .ep5-vera, #vn-overlay.ep5-loc-evening .vn-actor-vera { --ax: 45.3; --ay: 81; --ah: 21.5; z-index: 1; }
+  .ep5-loc-prep .ep5-albina, #vn-overlay.ep5-loc-prep .vn-actor-albina,
+  .ep5-loc-table .ep5-albina, #vn-overlay.ep5-loc-table .vn-actor-albina,
+  .ep5-loc-music .ep5-albina, #vn-overlay.ep5-loc-music .vn-actor-albina,
+  .ep5-loc-evening .ep5-albina, #vn-overlay.ep5-loc-evening .vn-actor-albina { --ax: 50.5; --ay: 81; --ah: 21.5; z-index: 1; }
+
+  .ep5-loc-table .ep5-table-food, .ep5-loc-music .ep5-table-food { --dx: 50; --dy: 96.2; --dw: 14; --dr: 0deg; }
+
+  .ep5-loc-water .ep5-board-1 { --bx: 48.5; --by: 29.0; --bw: 22; --br: -4deg; --bz: 1; }
+  .ep5-loc-water .ep5-board-2 { --bx: 51.5; --by: 45.8; --bw: 22; --br: 3deg; --bz: 1; }
+  .ep5-loc-water .ep5-board-3 { --bx: 50.0; --by: 65.5; --bw: 25; --br: -2deg; --bz: 3; }
+  .ep5-loc-water .ep5-vanya, #vn-overlay.ep5-loc-water .vn-actor-vanya { --ax: 45.6; --ay: 30.6; --ah: 20.5; z-index: 2; }
+  .ep5-loc-water .ep5-ira, #vn-overlay.ep5-loc-water .vn-actor-ira { --ax: 51.4; --ay: 30.6; --ah: 20.5; z-index: 3; }
+  .ep5-loc-water .ep5-danil, #vn-overlay.ep5-loc-water .vn-actor-danil { --ax: 48.6; --ay: 47.4; --ah: 20.5; z-index: 2; }
+  .ep5-loc-water .ep5-albina, #vn-overlay.ep5-loc-water .vn-actor-albina { --ax: 54.4; --ay: 47.4; --ah: 20.5; z-index: 3; }
+  .ep5-loc-water .ep5-vera, #vn-overlay.ep5-loc-water .vn-actor-vera { --ax: 47.0; --ay: 67.2; --ah: 20.5; z-index: 4; }
+  .ep5-loc-water .ep5-maksim, #vn-overlay.ep5-loc-water .vn-actor-maksim { --ax: 53.0; --ay: 67.2; --ah: 20.5; z-index: 4; }
+  .ep5-loc-water .ep5-andrey, #vn-overlay.ep5-loc-water .vn-actor-andrey { --ax: 47.2; --ay: 67.2; --ah: 20.5; z-index: 4; }
+  .ep5-loc-water .ep5-nastya, #vn-overlay.ep5-loc-water .vn-actor-nastya { --ax: 52.8; --ay: 67.2; --ah: 20.5; z-index: 4; }
 }
 
 /* --- Низкий альбом (телефон боком, max-height: 480px): кадр сдвинут вверх
@@ -4143,6 +4366,41 @@ body.vn-active .ep5-group {
   /* В низком альбоме предметы «Нового участка берега» остаются на базовых
      местах: кадр сдвинут вверх (--ep5-sv: 0.7), видимая нижняя кромка —
      94.6%, а самый низкий предмет (полотенца на 85%) заканчивается на ~90.5%. */
+
+  /* Сцена 3 «Отдых у озера»: ступни береговых локаций подняты до 93.8%
+     (видимая нижняя кромка кадра — 94.6%); на воде всё в кадре без правок. */
+  .ep5-loc-prep .ep5-vanya, #vn-overlay.ep5-loc-prep .vn-actor-vanya,
+  .ep5-loc-prep .ep5-maksim, #vn-overlay.ep5-loc-prep .vn-actor-maksim,
+  .ep5-loc-prep .ep5-danil, #vn-overlay.ep5-loc-prep .vn-actor-danil,
+  .ep5-loc-prep .ep5-andrey, #vn-overlay.ep5-loc-prep .vn-actor-andrey,
+  .ep5-loc-evening .ep5-vanya, #vn-overlay.ep5-loc-evening .vn-actor-vanya,
+  .ep5-loc-evening .ep5-maksim, #vn-overlay.ep5-loc-evening .vn-actor-maksim,
+  .ep5-loc-evening .ep5-danil, #vn-overlay.ep5-loc-evening .vn-actor-danil,
+  .ep5-loc-evening .ep5-andrey, #vn-overlay.ep5-loc-evening .vn-actor-andrey { --ay: 93.8; }
+  .ep5-loc-prep .ep5-nastya, #vn-overlay.ep5-loc-prep .vn-actor-nastya,
+  .ep5-loc-prep .ep5-ira, #vn-overlay.ep5-loc-prep .vn-actor-ira,
+  .ep5-loc-prep .ep5-vera, #vn-overlay.ep5-loc-prep .vn-actor-vera,
+  .ep5-loc-prep .ep5-albina, #vn-overlay.ep5-loc-prep .vn-actor-albina,
+  .ep5-loc-evening .ep5-nastya, #vn-overlay.ep5-loc-evening .vn-actor-nastya,
+  .ep5-loc-evening .ep5-ira, #vn-overlay.ep5-loc-evening .vn-actor-ira,
+  .ep5-loc-evening .ep5-vera, #vn-overlay.ep5-loc-evening .vn-actor-vera,
+  .ep5-loc-evening .ep5-albina, #vn-overlay.ep5-loc-evening .vn-actor-albina { --ay: 93.4; }
+  .ep5-loc-table .ep5-vanya, #vn-overlay.ep5-loc-table .vn-actor-vanya,
+  .ep5-loc-table .ep5-maksim, #vn-overlay.ep5-loc-table .vn-actor-maksim,
+  .ep5-loc-table .ep5-danil, #vn-overlay.ep5-loc-table .vn-actor-danil,
+  .ep5-loc-table .ep5-andrey, #vn-overlay.ep5-loc-table .vn-actor-andrey,
+  .ep5-loc-music .ep5-vanya, #vn-overlay.ep5-loc-music .vn-actor-vanya,
+  .ep5-loc-music .ep5-maksim, #vn-overlay.ep5-loc-music .vn-actor-maksim,
+  .ep5-loc-music .ep5-danil, #vn-overlay.ep5-loc-music .vn-actor-danil,
+  .ep5-loc-music .ep5-andrey, #vn-overlay.ep5-loc-music .vn-actor-andrey { --ay: 93.8; }
+  .ep5-loc-table .ep5-nastya, #vn-overlay.ep5-loc-table .vn-actor-nastya,
+  .ep5-loc-table .ep5-ira, #vn-overlay.ep5-loc-table .vn-actor-ira,
+  .ep5-loc-table .ep5-vera, #vn-overlay.ep5-loc-table .vn-actor-vera,
+  .ep5-loc-table .ep5-albina, #vn-overlay.ep5-loc-table .vn-actor-albina,
+  .ep5-loc-music .ep5-nastya, #vn-overlay.ep5-loc-music .vn-actor-nastya,
+  .ep5-loc-music .ep5-ira, #vn-overlay.ep5-loc-music .vn-actor-ira,
+  .ep5-loc-music .ep5-vera, #vn-overlay.ep5-loc-music .vn-actor-vera,
+  .ep5-loc-music .ep5-albina, #vn-overlay.ep5-loc-music .vn-actor-albina { --ay: 93.4; }
 }
 
 /* --- Широкие экраны (21:9 и шире, высота > 480px): кадр 16:9 обрезается по
@@ -4170,6 +4428,24 @@ body.vn-active .ep5-group {
   .ep5-loc-sup .ep5-albina, #vn-overlay.ep5-loc-sup .vn-actor-albina { --ax: 70.5; --ay: 46; --ah: 29.5; }
   .ep5-loc-sup .ep5-ira, #vn-overlay.ep5-loc-sup .vn-actor-ira { --ax: 45.2; --ay: 67.2; --ah: 29; }
   .ep5-loc-sup .ep5-nastya, #vn-overlay.ep5-loc-sup .vn-actor-nastya { --ax: 52.2; --ay: 67.2; --ah: 29; }
+
+  /* Сцена 3, «Прогулка на сапах»: как и «Берег с сапами», кадр сдвигается
+     умереннее (--ep5-sv: 0.6), доски и пары чуть подняты и уменьшены. */
+  .ep5-layer.ep5-loc-water,
+  #vn-overlay.ep5-loc-water {
+    --ep5-sv: 0.6;
+  }
+  .ep5-loc-water .ep5-board-1 { --by: 48; --bw: 25; }
+  .ep5-loc-water .ep5-board-2 { --by: 40; --bw: 24; }
+  .ep5-loc-water .ep5-board-3 { --by: 64.5; --bw: 29; }
+  .ep5-loc-water .ep5-vanya, #vn-overlay.ep5-loc-water .vn-actor-vanya,
+  .ep5-loc-water .ep5-ira, #vn-overlay.ep5-loc-water .vn-actor-ira { --ay: 50.5; --ah: 30; }
+  .ep5-loc-water .ep5-danil, #vn-overlay.ep5-loc-water .vn-actor-danil,
+  .ep5-loc-water .ep5-albina, #vn-overlay.ep5-loc-water .vn-actor-albina { --ay: 42.5; --ah: 27.5; }
+  .ep5-loc-water .ep5-vera, #vn-overlay.ep5-loc-water .vn-actor-vera,
+  .ep5-loc-water .ep5-maksim, #vn-overlay.ep5-loc-water .vn-actor-maksim,
+  .ep5-loc-water .ep5-andrey, #vn-overlay.ep5-loc-water .vn-actor-andrey,
+  .ep5-loc-water .ep5-nastya, #vn-overlay.ep5-loc-water .vn-actor-nastya { --ay: 67.2; --ah: 29; }
 }
 
 /* #ep5-fade (z-index 206): задел на будущее — быстрое чёрное затемнение между
@@ -4202,6 +4478,49 @@ body.vn-active .ep5-group {
   .ep5-layer,
   .ep5-group,
   #ep5-fade {
+    transition-duration: 0.01s !important;
+  }
+  .ep5-note {
+    animation: none !important;
+  }
+}
+
+/* Финальный экран эпизода 5 «Спасибо тебе за этот год!!!» (#ep5-thanks):
+   чёрный .intro-overlay (z 210) поднят выше #ep5-fade (206) до z-index 212 и не
+   перехватывает ввод (pointer-events: none); проявляется за 1.2 с
+   (THANKS_FADE в js/episode5.js), текст — .ep5-thanks-line, белый моноширинный
+   по центру, печатается по символу (150 мс, как .intro-date в заставках
+   эпизода 3), переносится на узких экранах. */
+#ep5-thanks {
+  z-index: 212;
+  pointer-events: none;
+  transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+}
+#ep5-thanks.show {
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+#ep5-thanks.instant {
+  transition: none !important;
+}
+.ep5-thanks-box {
+  width: min(92vw, 1000px);
+  text-align: center;
+}
+.ep5-thanks-line {
+  margin: 0 auto;
+  min-height: 1.35em;
+  font-size: clamp(22px, 4.6vmin, 50px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.09em;
+  text-indent: 0.09em;
+  white-space: pre-wrap;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ep5-thanks {
     transition-duration: 0.01s !important;
   }
 }

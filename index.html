@@ -623,10 +623,186 @@
     </div>
   </div>
 
+  <!-- Сцена 3 «Отдых у озера» (js/episode5.js + js/content/dialog5.js): пять
+       локаций по частям сценария, фон — тот же присланный «Пикниковый лагерь
+       у озера» (assets/bg/ep5_meeting.png) для берега и вода ep5_sup_water.png
+       с тремя досками ep5_sup_board.png для сапов. Столик с шашлыками,
+       овощами и чипсами — пиксельный декор assets/bg/ep5_table_food.png
+       (tools/ep5_scene3_decor.py) внутри .ep5-frame слоёв #ep5-table и
+       #ep5-music. Вечер (#ep5-evening) — тот же берег с тёплым закатным
+       градиентом .ep5-sunset (CSS). На воде (#ep5-water) две группы: пары на
+       сапах (.ep5-group-pairs: Ваня и Ира, Данил и Альбина, Вера и Максим) и
+       Андрей с Настей на переднем сапе (.ep5-group-transfer) — после ремарки
+       «Вера и Максим возвращаются к берегу и передают сап Андрею и Насте…»
+       (fx: "transfer") группа меняется классом transfer. -->
+  <div id="ep5-prep" class="ep5-layer ep5-loc ep5-loc-prep" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-prep-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-prep-caption-title" class="ep2-caption-title">Обустроенный берег</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-prep-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 3, часть 2 «Шашлыки готовы»: тот же берег, на подстилках — столик
+       с шашлыками, овощами и чипсами (ep5_table_food.png); все восемь героев
+       вокруг стола: парни слева, девушки справа. -->
+  <div id="ep5-table" class="ep5-layer ep5-loc ep5-loc-table" aria-hidden="true">
+    <div class="ep5-frame">
+      <img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-table-food" src="assets/bg/ep5_table_food.png" alt="" draggable="false">
+    </div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-table-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-table-caption-title" class="ep2-caption-title">Столик с шашлыками</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-table-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 3, часть 3 «Музыка и отдых»: тот же стол и берег, поверх кадра —
+       несколько музыкальных нот (.ep5-notes, чисто CSS-анимация; в
+       prefers-reduced-motion без движения). Громкость «Sunny Arrival» растёт
+       на ремарке «Начинает играть музыка…» (fx: "musicUp"). -->
+  <div id="ep5-music" class="ep5-layer ep5-loc ep5-loc-music" aria-hidden="true">
+    <div class="ep5-frame">
+      <img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false">
+      <img class="ep5-decor ep5-table-food" src="assets/bg/ep5_table_food.png" alt="" draggable="false">
+    </div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-notes" aria-hidden="true">
+      <span class="ep5-note ep5-note-1">♪</span>
+      <span class="ep5-note ep5-note-2">♫</span>
+      <span class="ep5-note ep5-note-3">♪</span>
+    </div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_0.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-music-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-music-caption-title" class="ep2-caption-title">Музыка и отдых</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-music-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 3, часть 4 «Прогулка на сапах»: озеро ep5_sup_water.png и три доски
+       ep5_sup_board.png (.ep5-board-1/2/3): слева Ваня и Ира, справа Данил и
+       Альбина, впереди по центру Вера и Максим; после fx: "transfer" на третьей
+       доске — Андрей и Настя (.ep5-group-transfer). -->
+  <div id="ep5-water" class="ep5-layer ep5-loc ep5-loc-water" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_sup_water.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <img class="ep5-board ep5-board-1" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <img class="ep5-board ep5-board-2" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <img class="ep5-board ep5-board-3" src="assets/bg/ep5_sup_board.png" alt="" draggable="false">
+    <div class="ep5-group ep5-group-pairs" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+    </div>
+    <div class="ep5-group ep5-group-transfer" aria-hidden="true">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_1.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-water-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-water-caption-title" class="ep2-caption-title">Прогулка на сапах</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-water-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Сцена 3, часть 5 «Завершение отдыха»: вечерний берег — тот же
+       ep5_meeting.png с тёплым закатным градиентом .ep5-sunset; группа из
+       восьми героев, подпись «Вечер на берегу». На ремарке «Финальный кадр…»
+       (fx: "musicFade") «Sunny Arrival» плавно затихает (N.audio.fadeMusic(0, 8000),
+       отсчёт от финального кадра); строка «Конец истории.» из диалога убрана.
+       После закрытия диалога (фаза restDone) финальный кадр стоит 2,5 с
+       (THANKS_PAUSE), затем экран плавно темнеет оверлеем #ep5-thanks (1,2 с)
+       и на чёрном посимвольно печатается «Спасибо тебе за этот год!!!»
+       (фазы thanksFade → thanksTyping → thanksDone; текст остаётся). -->
+  <div id="ep5-evening" class="ep5-layer ep5-loc ep5-loc-evening" aria-hidden="true">
+    <div class="ep5-frame"><img class="ep5-bg" src="assets/bg/ep5_meeting.png" alt="" draggable="false"></div>
+    <div class="ep5-shade" aria-hidden="true"></div>
+    <div class="ep5-sunset" aria-hidden="true"></div>
+    <div class="ep5-group" aria-hidden="true">
+      <img class="ep5-actor ep5-vanya" src="assets/dialog/ep3/vanya_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-ira" src="assets/dialog/ep3/ira_4.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-andrey" src="assets/dialog/ep3/andrey_1.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-nastya" src="assets/dialog/ep3/nastya_4.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-maksim" src="assets/dialog/ep4/maxim_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-vera" src="assets/dialog/ep4/vera_stand.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-danil" src="assets/dialog/ep4/danil_talk.png" alt="" draggable="false">
+      <img class="ep5-actor ep5-albina" src="assets/dialog/ep4/albina_stand.png" alt="" draggable="false">
+    </div>
+    <div id="ep5-evening-caption" class="ep2-caption ep5-caption no-sub" role="status" aria-live="polite">
+      <span class="ep2-caption-icon" aria-hidden="true"></span>
+      <span class="ep2-caption-body">
+        <span id="ep5-evening-caption-title" class="ep2-caption-title">Вечер на берегу</span>
+        <span class="ep2-caption-rule" aria-hidden="true"></span>
+        <span id="ep5-evening-caption-text" class="ep2-caption-text"></span>
+      </span>
+    </div>
+  </div>
+
   <!-- Быстрое чёрное затемнение эпизода 5 (js/episode5.js): CUT_FADE = 380 мс,
        как у #ep4-fade; лежит выше диалога (#vn-overlay, z 60) и слоёв (z 45),
        ниже заставки #ep3-intro-overlay (z 210). -->
   <div id="ep5-fade" class="ep5-fade" aria-hidden="true"></div>
+
+  <!-- Финальный экран эпизода 5 (js/episode5.js): после финального кадра
+       «Вечер на берегу» (пауза THANKS_PAUSE = 2500 мс) экран плавно темнеет
+       (#ep5-thanks, .intro-overlay, 1.2 с) и на чёрном по центру посимвольно
+       печатается «Спасибо тебе за этот год!!!» (150 мс на символ, как даты и
+       «Друзья» в заставках эпизода 3; курсор .typing::after). Текст остаётся
+       на экране. Строки «Конец истории.» в диалоге больше нет. -->
+  <div id="ep5-thanks" class="intro-overlay ep5-thanks no-stick" role="status" aria-live="polite" aria-hidden="true">
+    <div class="ep5-thanks-box">
+      <div id="ep5-thanks-line" class="intro-line ep5-thanks-line"></div>
+    </div>
+  </div>
 
   <!-- Быстрое чёрное затемнение между сценами 3–6 эпизода 3 (js/episode3.js):
        [Смена кадра] между «Ожиданием такси» и «Погрузкой вещей», [Затемнение
